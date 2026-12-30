@@ -1,0 +1,6 @@
+{
+  "name": "Nkore-Kiga Studio",
+  "description": "Offline-first Runyankore-Rukiga dictionary (local SQLite), custom G2P and formant TTS engine, offline ASR studio, bidirectional translator, oral literature library, grammar center, and 3D heritage showcase.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

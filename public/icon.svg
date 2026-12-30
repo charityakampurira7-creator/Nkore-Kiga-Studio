@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9a3412"/>
+      <stop offset="52%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#1e3a5f"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="184" fill="none" stroke="url(#gold)" stroke-width="10" stroke-opacity="0.45"/>
+  <!-- Stylized Bagyendanwa Royal Drum -->
+  <ellipse cx="256" cy="176" rx="112" ry="38" fill="#fef3c7" stroke="#92400e" stroke-width="8"/>
+  <path d="M144 176 L176 346 Q256 382 336 346 L368 176 Z" fill="#b45309" stroke="#fde68a" stroke-width="6"/>
+  <path d="M158 214 L182 340 M196 220 L212 350 M236 222 L242 356 M276 222 L270 356 M316 220 L300 350 M354 214 L330 340" stroke="#fef3c7" stroke-width="4" stroke-opacity="0.72"/>
+  <path d="M144 176 Q256 224 368 176" fill="none" stroke="#92400e" stroke-width="6"/>
+  <text x="256" y="428" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="700" fill="#fef3c7" letter-spacing="4">NK</text>
+</svg>
