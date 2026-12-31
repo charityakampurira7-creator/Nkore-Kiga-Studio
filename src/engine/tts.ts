@@ -1,32 +1,92 @@
-import { AppSettings, G2PToken } from '../types';
-import { analyzeText, VOWEL_FORMANTS } from './g2p';
+import { analyzeText } from './g2p';
+import {
+  bucketSpeed,
+  getCachedTtsAudio,
+  getCachedTtsAudioAnySpeed,
+  makeTtsCacheKey,
+  saveCachedTtsAudio,
+} from './ttsCache';
+import type { AppSettings, DialectMode } from '../types';
 
-let activeCtx: AudioContext | null = null;
-let stopTimer: number | null = null;
-let activeNodes: AudioNode[] = [];
-let speakingFlag = false;
+export type VoiceSource = 'ai-cache' | 'ai-live' | 'device-fallback' | 'error';
 
-interface VoicePreset {
-  baseF0: number;
-  formantScale: number;
-  breathiness: number;
+export interface SpeakResult {
+  ok: boolean;
+  source: VoiceSource;
+  voice?: string;
+  pronunciationGuide: string;
+  error?: string;
 }
 
-const VOICE_PRESETS: Record<AppSettings['ttsVoiceProfile'], VoicePreset> = {
-  elder: { baseF0: 118, formantScale: 0.94, breathiness: 0.08 },
-  narrator: { baseF0: 146, formantScale: 1.0, breathiness: 0.05 },
-  teacher: { baseF0: 168, formantScale: 1.04, breathiness: 0.04 },
-  bright: { baseF0: 205, formantScale: 1.12, breathiness: 0.05 },
+export const VOICE_PERSONAS: Record<
+  AppSettings['ttsVoiceProfile'],
+  { voice: string; label: string; description: string }
+> = {
+  narrator: {
+    voice: 'Kore',
+    label: 'Narrator (Kore)',
+    description: 'Balanced, clear Runyankore–Rukiga reading voice',
+  },
+  elder: {
+    voice: 'Charon',
+    label: 'Elder (Charon)',
+    description: 'Warm, grounded voice for proverbs and folktales',
+  },
+  teacher: {
+    voice: 'Zephyr',
+    label: 'Teacher (Zephyr)',
+    description: 'Crisp, measured articulation for lessons and drills',
+  },
+  bright: {
+    voice: 'Puck',
+    label: 'Bright (Puck)',
+    description: 'Lively, expressive voice for songs and children’s riddles',
+  },
 };
 
-function getAudioContext(): AudioContext {
-  if (!activeCtx || activeCtx.state === 'closed') {
-    const AudioCtor =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    activeCtx = new AudioCtor();
+const TTS_FETCH_TIMEOUT_MS = 25000;
+const STATUS_FETCH_TIMEOUT_MS = 4000;
+
+let activeAudio: HTMLAudioElement | null = null;
+let activeObjectUrl: string | null = null;
+let activeAbort: AbortController | null = null;
+let activeOnDone: (() => void) | null = null;
+let speakingFlag = false;
+
+function runDoneOnce() {
+  const cb = activeOnDone;
+  activeOnDone = null;
+  speakingFlag = false;
+  if (cb) {
+    try {
+      cb();
+    } catch {
+      // Ignore callback errors
+    }
   }
-  return activeCtx;
+}
+
+function cleanupAudioElement() {
+  if (activeAudio) {
+    try {
+      activeAudio.onended = null;
+      activeAudio.onerror = null;
+      activeAudio.pause();
+      activeAudio.removeAttribute('src');
+      activeAudio.load();
+    } catch {
+      // Ignore cleanup errors
+    }
+    activeAudio = null;
+  }
+  if (activeObjectUrl) {
+    try {
+      URL.revokeObjectURL(activeObjectUrl);
+    } catch {
+      // Ignore revoke errors
+    }
+    activeObjectUrl = null;
+  }
 }
 
 export function isSpeaking(): boolean {
@@ -34,450 +94,533 @@ export function isSpeaking(): boolean {
 }
 
 export function stopSpeaking(): void {
-  speakingFlag = false;
-  if (stopTimer !== null) {
-    window.clearTimeout(stopTimer);
-    stopTimer = null;
-  }
-  for (const node of activeNodes) {
+  if (activeAbort) {
     try {
-      if ('stop' in node && typeof (node as AudioScheduledSourceNode).stop === 'function') {
-        (node as AudioScheduledSourceNode).stop();
-      }
-      node.disconnect();
+      activeAbort.abort();
     } catch {
-      // Ignore already-stopped nodes
+      // Ignore abort errors
     }
+    activeAbort = null;
   }
-  activeNodes = [];
+  cleanupAudioElement();
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     try {
       window.speechSynthesis.cancel();
     } catch {
-      // Ignore synthesis cancel errors
+      // Ignore speechSynthesis cancel errors
     }
   }
+  runDoneOnce();
 }
 
-interface AcousticSegment {
-  token: G2PToken;
-  start: number;
-  duration: number;
-  f0Start: number;
-  f0End: number;
-  isQuestionTail: boolean;
+function mapDialect(dialect: DialectMode): 'runyankore' | 'rukiga' {
+  return dialect === 'rukiga' ? 'rukiga' : 'runyankore';
 }
 
-function buildSchedule(text: string, settings: AppSettings): {
-  segments: AcousticSegment[];
-  totalDuration: number;
-} {
-  const preset = VOICE_PRESETS[settings.ttsVoiceProfile];
-  const speed = Math.max(0.5, Math.min(1.8, settings.ttsSpeed || 1));
-  const pitchMul = Math.max(0.65, Math.min(1.5, settings.ttsPitch || 1));
-  const vowelContrast = Math.max(1.0, Math.min(2.6, settings.ttsVowelContrast || 1.9));
-  const isQuestion = text.trim().endsWith('?');
-  const baseF0 = preset.baseF0 * pitchMul;
-
-  const words = analyzeText(text, settings.dialect);
-  const segments: AcousticSegment[] = [];
-  let cursor = 0.04;
-
-  const totalTokens = Math.max(
-    1,
-    words.reduce((acc, w) => acc + w.tokens.length, 0)
-  );
-  let seen = 0;
-
-  words.forEach((word, wi) => {
-    word.tokens.forEach((token) => {
-      const progress = seen / totalTokens;
-      seen += 1;
-
-      let baseSec = 0.085;
-      if (token.kind === 'vowel-short') {
-        baseSec = 0.095;
-      } else if (token.kind === 'vowel-long') {
-        baseSec = 0.095 * vowelContrast;
-      } else if (token.kind === 'diphthong') {
-        baseSec = 0.145;
-      } else if (token.kind === 'boundary') {
-        baseSec = 0.025;
-      } else {
-        baseSec = 0.068 * token.durationFactor;
-      }
-      const duration = baseSec / speed;
-
-      // Natural Bantu declarative downdrift or rising question contour
-      let f0Start = baseF0 * (1.06 - progress * 0.14);
-      let f0End = baseF0 * (1.04 - progress * 0.16);
-      const isQuestionTail = isQuestion && progress > 0.72;
-      if (isQuestionTail) {
-        const tailT = (progress - 0.72) / 0.28;
-        f0Start = baseF0 * (0.95 + tailT * 0.22);
-        f0End = baseF0 * (1.02 + tailT * 0.34);
-      }
-
-      segments.push({
-        token,
-        start: cursor,
-        duration,
-        f0Start,
-        f0End,
-        isQuestionTail,
-      });
-      cursor += duration;
-    });
-
-    if (wi < words.length - 1) {
-      cursor += 0.075 / speed;
-    }
-  });
-
-  return { segments, totalDuration: cursor + 0.08 };
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
 }
 
-function createNoiseBuffer(ctx: BaseAudioContext, seconds = 0.4): AudioBuffer {
-  const sampleRate = ctx.sampleRate;
-  const length = Math.max(1, Math.floor(sampleRate * seconds));
-  const buffer = ctx.createBuffer(1, length, sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < length; i++) {
-    data[i] = Math.random() * 2 - 1;
-  }
-  return buffer;
+function cleanWordGuide(rawGuide: string): string {
+  return rawGuide
+    .replace(/[-–—]/g, '')
+    .replace(/bh/gi, (m) => (m[0] === 'B' ? 'B' : 'b'))
+    .replace(/zh/gi, (m) => (m[0] === 'Z' ? 'J' : 'j'))
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
-function renderSegmentsToContext(
-  ctx: BaseAudioContext,
-  segments: AcousticSegment[],
-  settings: AppSettings,
-  trackNodes: boolean
-): void {
-  const preset = VOICE_PRESETS[settings.ttsVoiceProfile];
-  const noiseBuffer = createNoiseBuffer(ctx, 0.5);
-  const master = ctx.createGain();
-  master.gain.value = 0.34;
+export function buildPhoneticSpeechText(text: string, dialect: DialectMode): string {
+  const trimmed = text.trim();
+  if (!trimmed) return '';
 
-  const warmFilter = ctx.createBiquadFilter();
-  warmFilter.type = 'lowpass';
-  warmFilter.frequency.value = 3900;
-  warmFilter.Q.value = 0.7;
+  const analyses = analyzeText(trimmed, dialect);
+  if (!analyses.length) return trimmed;
 
-  master.connect(warmFilter);
-  warmFilter.connect(ctx.destination);
-
-  if (trackNodes) {
-    activeNodes.push(master, warmFilter);
+  // Preserve sentence punctuation so speech rhythm and question intonation remain natural
+  const tokenRegex = /[A-Za-z’']+|[?!.,;:—–-]+/g;
+  const rawTokens = trimmed.match(tokenRegex);
+  if (!rawTokens) {
+    return analyses.map((w) => cleanWordGuide(w.pronunciationGuide)).join(' ');
   }
 
-  for (const seg of segments) {
-    const { token, start, duration, f0Start, f0End } = seg;
-    if (token.kind === 'boundary' || duration < 0.01) continue;
-
-    const isVoicedVowel =
-      token.kind === 'vowel-short' ||
-      token.kind === 'vowel-long' ||
-      token.kind === 'diphthong';
-
-    if (isVoicedVowel) {
-      const f1Val = (token.f1 ?? VOWEL_FORMANTS.a[0]) * preset.formantScale;
-      const f2Val = (token.f2 ?? VOWEL_FORMANTS.a[1]) * preset.formantScale;
-      const f3Val = (token.f3 ?? VOWEL_FORMANTS.a[2]) * preset.formantScale;
-
-      const osc = ctx.createOscillator();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(f0Start, start);
-      osc.frequency.linearRampToValueAtTime(f0End, start + duration);
-
-      // Gentle vibrato on long vowels
-      if (token.kind === 'vowel-long') {
-        const lfo = ctx.createOscillator();
-        const lfoGain = ctx.createGain();
-        lfo.frequency.value = 5.2;
-        lfoGain.gain.value = 2.4;
-        lfo.connect(lfoGain);
-        lfoGain.connect(osc.frequency);
-        lfo.start(start);
-        lfo.stop(start + duration + 0.02);
-        if (trackNodes) activeNodes.push(lfo, lfoGain);
-      }
-
-      const env = ctx.createGain();
-      env.gain.setValueAtTime(0.0001, start);
-      env.gain.linearRampToValueAtTime(0.75, start + Math.min(0.022, duration * 0.25));
-      env.gain.setValueAtTime(0.68, start + Math.max(0.025, duration * 0.75));
-      env.gain.exponentialRampToValueAtTime(0.0001, start + duration + 0.015);
-
-      const f1 = ctx.createBiquadFilter();
-      f1.type = 'bandpass';
-      f1.Q.value = 7.5;
-      const f2 = ctx.createBiquadFilter();
-      f2.type = 'bandpass';
-      f2.Q.value = 10;
-      const f3 = ctx.createBiquadFilter();
-      f3.type = 'bandpass';
-      f3.Q.value = 12;
-
-      f1.frequency.setValueAtTime(f1Val, start);
-      f2.frequency.setValueAtTime(f2Val, start);
-      f3.frequency.setValueAtTime(f3Val, start);
-
-      // Diphthong glide toward final target vowel
-      if (token.kind === 'diphthong' && token.grapheme.length >= 2) {
-        const target = VOWEL_FORMANTS[token.grapheme[1]] ?? VOWEL_FORMANTS.i;
-        f1.frequency.linearRampToValueAtTime(
-          target[0] * preset.formantScale,
-          start + duration * 0.9
-        );
-        f2.frequency.linearRampToValueAtTime(
-          target[1] * preset.formantScale,
-          start + duration * 0.9
-        );
-        f3.frequency.linearRampToValueAtTime(
-          target[2] * preset.formantScale,
-          start + duration * 0.9
-        );
-      }
-
-      const g1 = ctx.createGain();
-      g1.gain.value = 1.05;
-      const g2 = ctx.createGain();
-      g2.gain.value = 0.72;
-      const g3 = ctx.createGain();
-      g3.gain.value = 0.28;
-
-      osc.connect(f1);
-      osc.connect(f2);
-      osc.connect(f3);
-      f1.connect(g1);
-      f2.connect(g2);
-      f3.connect(g3);
-      g1.connect(env);
-      g2.connect(env);
-      g3.connect(env);
-      env.connect(master);
-
-      // Subtle breathiness for naturalness
-      if (preset.breathiness > 0) {
-        const breath = ctx.createBufferSource();
-        breath.buffer = noiseBuffer;
-        const bFilter = ctx.createBiquadFilter();
-        bFilter.type = 'bandpass';
-        bFilter.frequency.value = f2Val;
-        bFilter.Q.value = 2;
-        const bGain = ctx.createGain();
-        bGain.gain.setValueAtTime(preset.breathiness, start);
-        bGain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-        breath.connect(bFilter);
-        bFilter.connect(bGain);
-        bGain.connect(master);
-        breath.start(start);
-        breath.stop(start + duration + 0.01);
-        if (trackNodes) activeNodes.push(breath, bFilter, bGain);
-      }
-
-      osc.start(start);
-      osc.stop(start + duration + 0.02);
-      if (trackNodes) {
-        activeNodes.push(osc, env, f1, f2, f3, g1, g2, g3);
+  let wordIdx = 0;
+  const rebuilt: string[] = [];
+  for (const tok of rawTokens) {
+    if (/^[?!.,;:—–-]+$/.test(tok)) {
+      if (rebuilt.length > 0) {
+        rebuilt[rebuilt.length - 1] += tok;
       }
       continue;
     }
+    const analysis = analyses[wordIdx++];
+    const cleaned = analysis ? cleanWordGuide(analysis.pronunciationGuide) : tok;
+    rebuilt.push(cleaned || tok);
+  }
+  return rebuilt.join(' ').trim();
+}
 
-    // Consonant synthesis
-    const ipa = token.ipa;
-    const isFricative = /[ʃszfhʒv]|tʃ/.test(ipa);
-    const isNasal = /[mnɲ]/.test(ipa);
-    const isGlide = /[wj]/.test(ipa);
-    const isTap = ipa === 'ɾ';
+export async function checkAiVoiceStatus(): Promise<{ available: boolean; model?: string }> {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return { available: false };
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), STATUS_FETCH_TIMEOUT_MS);
+  try {
+    const res = await fetch('/api/tts/status', {
+      method: 'GET',
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    if (!res.ok) return { available: false };
+    const data = (await res.json()) as { available?: boolean; model?: string };
+    return { available: Boolean(data.available), model: data.model };
+  } catch {
+    return { available: false };
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
-    if (isFricative) {
-      const noise = ctx.createBufferSource();
-      noise.buffer = noiseBuffer;
-      const filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.value = ipa.includes('ʃ') || ipa.includes('tʃ')
-        ? 2900
-        : ipa.includes('s') || ipa.includes('z')
-          ? 4300
-          : ipa.includes('f') || ipa.includes('v')
-            ? 2100
-            : 1200;
-      filter.Q.value = ipa.includes('tʃ') ? 2.4 : 3.2;
+async function fetchAiTtsWav(
+  text: string,
+  settings: AppSettings,
+  pronunciationGuide: string,
+  externalSignal?: AbortSignal
+): Promise<{ blob: Blob; voice: string; model: string; speedBucket: number }> {
+  const dialect = mapDialect(settings.dialect);
+  const speed = bucketSpeed(settings.ttsSpeed);
+  const voiceProfile = settings.ttsVoiceProfile;
 
-      const env = ctx.createGain();
-      env.gain.setValueAtTime(0.0001, start);
-      env.gain.linearRampToValueAtTime(ipa === 'h' ? 0.22 : 0.3, start + Math.min(0.012, duration * 0.25));
-      env.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TTS_FETCH_TIMEOUT_MS);
 
-      noise.connect(filter);
-      filter.connect(env);
-      env.connect(master);
-      noise.start(start);
-      noise.stop(start + duration + 0.01);
-      if (trackNodes) activeNodes.push(noise, filter, env);
-    } else if (isNasal) {
-      const osc = ctx.createOscillator();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(f0Start * 0.96, start);
-      const lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.value = ipa === 'ɲ' ? 920 : ipa === 'n' ? 580 : 420;
-      const env = ctx.createGain();
-      env.gain.setValueAtTime(0.0001, start);
-      env.gain.linearRampToValueAtTime(0.55, start + 0.012);
-      env.gain.exponentialRampToValueAtTime(0.0001, start + duration + 0.01);
-      osc.connect(lp);
-      lp.connect(env);
-      env.connect(master);
-      osc.start(start);
-      osc.stop(start + duration + 0.02);
-      if (trackNodes) activeNodes.push(osc, lp, env);
-    } else if (isGlide || isTap) {
-      const osc = ctx.createOscillator();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(f0Start, start);
-      const bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.value = ipa === 'w' ? 680 : ipa === 'j' ? 1950 : 1400;
-      bp.Q.value = 3.5;
-      const env = ctx.createGain();
-      env.gain.setValueAtTime(0.0001, start);
-      env.gain.linearRampToValueAtTime(isTap ? 0.34 : 0.42, start + duration * 0.35);
-      env.gain.exponentialRampToValueAtTime(0.0001, start + duration + 0.01);
-      osc.connect(bp);
-      bp.connect(env);
-      env.connect(master);
-      osc.start(start);
-      osc.stop(start + duration + 0.02);
-      if (trackNodes) activeNodes.push(osc, bp, env);
-    } else {
-      // Plosive / soft β transient burst + subtle voice bar
-      const noise = ctx.createBufferSource();
-      noise.buffer = noiseBuffer;
-      const bp = ctx.createBiquadFilter();
-      bp.type = 'bandpass';
-      bp.frequency.value =
-        ipa.includes('k') || ipa.includes('g')
-          ? 1650
-          : ipa.includes('t') || ipa.includes('d')
-            ? 2400
-            : 950;
-      bp.Q.value = 1.8;
-      const env = ctx.createGain();
-      env.gain.setValueAtTime(0.0001, start);
-      env.gain.linearRampToValueAtTime(0.28, start + 0.008);
-      env.gain.exponentialRampToValueAtTime(0.0001, start + Math.min(0.045, duration));
-      noise.connect(bp);
-      bp.connect(env);
-      env.connect(master);
-      noise.start(start);
-      noise.stop(start + Math.min(0.055, duration + 0.01));
-      if (trackNodes) activeNodes.push(noise, bp, env);
+  const onExternalAbort = () => controller.abort();
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      clearTimeout(timer);
+      throw new DOMException('Aborted', 'AbortError');
+    }
+    externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+  }
+
+  try {
+    const res = await fetch('/api/tts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text,
+        dialect,
+        voiceProfile,
+        speed,
+        pronunciationGuide,
+      }),
+      signal: controller.signal,
+    });
+
+    if (!res.ok) {
+      let message = `Voice server returned ${res.status}`;
+      try {
+        const errBody = (await res.json()) as { error?: string };
+        if (errBody?.error) message = errBody.error;
+      } catch {
+        // Keep generic message
+      }
+      throw new Error(message);
+    }
+
+    const contentType = res.headers.get('content-type') ?? '';
+    if (!contentType.includes('audio')) {
+      throw new Error('Unexpected response format from AI voice server.');
+    }
+
+    const blob = await res.blob();
+    if (blob.size < 44) {
+      throw new Error('Received empty audio from AI voice server.');
+    }
+
+    const voice =
+      res.headers.get('x-tts-voice') ?? VOICE_PERSONAS[voiceProfile]?.voice ?? 'Kore';
+    const model = res.headers.get('x-tts-model') ?? 'gemini-3.8-flash-lite-tts';
+    return { blob, voice, model, speedBucket: speed };
+  } finally {
+    clearTimeout(timer);
+    if (externalSignal) {
+      externalSignal.removeEventListener('abort', onExternalAbort);
     }
   }
+}
+
+function playBlob(
+  blob: Blob,
+  playbackRate: number,
+  onDone?: () => void
+): Promise<boolean> {
+  return new Promise((resolve) => {
+    cleanupAudioElement();
+    const url = URL.createObjectURL(blob);
+    const audio = new Audio(url);
+    audio.preload = 'auto';
+    audio.playbackRate = clamp(playbackRate, 0.7, 1.4);
+
+    activeObjectUrl = url;
+    activeAudio = audio;
+    activeOnDone = onDone ?? null;
+    speakingFlag = true;
+
+    let settled = false;
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      cleanupAudioElement();
+      runDoneOnce();
+      resolve(ok);
+    };
+
+    audio.onended = () => finish(true);
+    audio.onerror = () => finish(false);
+
+    audio.play().catch(() => {
+      finish(false);
+    });
+  });
+}
+
+function pickClearestDeviceVoice(): SpeechSynthesisVoice | null {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return null;
+
+  const preferredLangs = ['sw', 'en-ke', 'en-ug', 'en-ng', 'en-za', 'en-gb', 'en-us'];
+
+  let best: SpeechSynthesisVoice | null = null;
+  let bestScore = -1;
+
+  for (const v of voices) {
+    const lang = (v.lang || '').toLowerCase();
+    let score = 0;
+
+    const exactIdx = preferredLangs.indexOf(lang);
+    if (exactIdx !== -1) {
+      score += 100 - exactIdx * 10;
+    } else if (lang.startsWith('sw')) {
+      score += 95;
+    } else if (lang.startsWith('en')) {
+      score += 25;
+    }
+
+    if (v.localService) {
+      score += 12;
+    }
+    if (/natural|neural|enhanced|google/i.test(v.name)) {
+      score += 8;
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      best = v;
+    }
+  }
+
+  return best ?? voices[0];
+}
+
+function speakWithDeviceFallback(
+  phoneticText: string,
+  settings: AppSettings,
+  onDone?: () => void
+): Promise<SpeakResult> {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    return Promise.resolve({
+      ok: false,
+      source: 'error',
+      pronunciationGuide: phoneticText,
+      error: 'No AI voice connection or device speech engine is available right now.',
+    });
+  }
+
+  return new Promise((resolve) => {
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // Ignore cancel errors
+    }
+
+    const utterance = new SpeechSynthesisUtterance(phoneticText);
+    const chosenVoice = pickClearestDeviceVoice();
+    if (chosenVoice) {
+      utterance.voice = chosenVoice;
+      utterance.lang = chosenVoice.lang;
+    } else {
+      utterance.lang = 'en-GB';
+    }
+    utterance.rate = clamp(settings.ttsSpeed * 0.92, 0.72, 1.35);
+    utterance.pitch = clamp(settings.ttsPitch, 0.75, 1.25);
+
+    activeOnDone = onDone ?? null;
+    speakingFlag = true;
+
+    let settled = false;
+    const finish = (ok: boolean, error?: string) => {
+      if (settled) return;
+      settled = true;
+      runDoneOnce();
+      if (ok) {
+        resolve({
+          ok: true,
+          source: 'device-fallback',
+          voice: chosenVoice?.name || 'Device Voice',
+          pronunciationGuide: phoneticText,
+        });
+      } else {
+        resolve({
+          ok: false,
+          source: 'error',
+          pronunciationGuide: phoneticText,
+          error: error ?? 'Device voice playback failed.',
+        });
+      }
+    };
+
+    utterance.onend = () => finish(true);
+    utterance.onerror = () => finish(false, 'Device voice could not read this phrase.');
+
+    try {
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      finish(false, 'Device voice engine is unavailable on this browser.');
+    }
+  });
 }
 
 export async function speakRunyankore(
   text: string,
   settings: AppSettings,
   onDone?: () => void
-): Promise<void> {
-  const cleaned = text.trim();
-  if (!cleaned) {
-    onDone?.();
-    return;
+): Promise<SpeakResult> {
+  const trimmed = text.trim();
+  if (!trimmed) {
+    return { ok: false, source: 'error', pronunciationGuide: '', error: 'Enter text to read.' };
   }
 
   stopSpeaking();
-  speakingFlag = true;
 
-  // Optional device Web Speech fallback if explicitly toggled by user
-  if (settings.ttsFallbackWebSpeech && typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    const utter = new SpeechSynthesisUtterance(cleaned);
-    utter.rate = Math.max(0.5, Math.min(1.6, settings.ttsSpeed || 1));
-    utter.pitch = Math.max(0.6, Math.min(1.6, settings.ttsPitch || 1));
-    utter.onend = () => {
-      speakingFlag = false;
-      onDone?.();
-    };
-    utter.onerror = () => {
-      speakingFlag = false;
-      onDone?.();
-    };
-    window.speechSynthesis.speak(utter);
-    return;
+  const dialect = mapDialect(settings.dialect);
+  const speed = bucketSpeed(settings.ttsSpeed);
+  const voiceProfile = settings.ttsVoiceProfile;
+  const pronunciationGuide = buildPhoneticSpeechText(trimmed, settings.dialect);
+  const exactKey = makeTtsCacheKey(trimmed, dialect, voiceProfile, speed);
+
+  // 1. Offline-first IndexedDB lookup (exact speed bucket, then any speed bucket)
+  const exactHit = await getCachedTtsAudio(exactKey);
+  if (exactHit && exactHit.blob.size >= 44) {
+    const played = await playBlob(exactHit.blob, 1, onDone);
+    if (played) {
+      return {
+        ok: true,
+        source: 'ai-cache',
+        voice: exactHit.voice,
+        pronunciationGuide,
+      };
+    }
   }
 
-  try {
-    const ctx = getAudioContext();
-    if (ctx.state === 'suspended') {
-      await ctx.resume();
+  const anyHit = await getCachedTtsAudioAnySpeed(trimmed, dialect, voiceProfile);
+  if (anyHit && anyHit.blob.size >= 44) {
+    const rate = anyHit.speedBucket > 0 ? clamp(settings.ttsSpeed / anyHit.speedBucket, 0.7, 1.4) : 1;
+    const played = await playBlob(anyHit.blob, rate, onDone);
+    if (played) {
+      return {
+        ok: true,
+        source: 'ai-cache',
+        voice: anyHit.voice,
+        pronunciationGuide,
+      };
     }
-    const { segments, totalDuration } = buildSchedule(cleaned, settings);
-    const now = ctx.currentTime;
-    const shifted = segments.map((s) => ({ ...s, start: s.start + now }));
-    renderSegmentsToContext(ctx, shifted, settings, true);
-
-    stopTimer = window.setTimeout(() => {
-      speakingFlag = false;
-      activeNodes = [];
-      onDone?.();
-    }, Math.ceil(totalDuration * 1000) + 40);
-  } catch {
-    speakingFlag = false;
-    onDone?.();
   }
-}
 
-function encodeWav(buffer: AudioBuffer): Blob {
-  const numChannels = 1;
-  const sampleRate = buffer.sampleRate;
-  const samples = buffer.getChannelData(0);
-  const byteLength = samples.length * 2;
-  const arrayBuffer = new ArrayBuffer(44 + byteLength);
-  const view = new DataView(arrayBuffer);
+  // 2. Live AI voice generation + persistent IndexedDB caching
+  let fetchError: string | undefined;
+  const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+  if (online) {
+    const abortController = new AbortController();
+    activeAbort = abortController;
+    speakingFlag = true;
+    activeOnDone = onDone ?? null;
 
-  const writeStr = (offset: number, str: string) => {
-    for (let i = 0; i < str.length; i++) {
-      view.setUint8(offset + i, str.charCodeAt(i));
+    try {
+      const { blob, voice, model, speedBucket } = await fetchAiTtsWav(
+        trimmed,
+        settings,
+        pronunciationGuide,
+        abortController.signal
+      );
+
+      // Persist in IndexedDB so this phrase replays 100% offline next time
+      void saveCachedTtsAudio({
+        key: exactKey,
+        text: trimmed,
+        dialect,
+        voiceProfile,
+        voice,
+        model,
+        speedBucket,
+        blob,
+      });
+
+      if (abortController.signal.aborted) {
+        return {
+          ok: false,
+          source: 'error',
+          pronunciationGuide,
+          error: 'Playback cancelled.',
+        };
+      }
+
+      activeAbort = null;
+      const played = await playBlob(blob, 1, onDone);
+      if (played) {
+        return {
+          ok: true,
+          source: 'ai-live',
+          voice,
+          pronunciationGuide,
+        };
+      }
+      fetchError = 'Generated audio could not be played by this browser.';
+    } catch (err) {
+      activeAbort = null;
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        runDoneOnce();
+        return {
+          ok: false,
+          source: 'error',
+          pronunciationGuide,
+          error: 'Playback cancelled.',
+        };
+      }
+      fetchError =
+        err instanceof Error
+          ? err.message
+          : 'Could not reach the Runyankore–Rukiga AI voice service.';
     }
+  } else {
+    fetchError = 'You are offline and this phrase is not saved in your offline voice cache yet.';
+  }
+
+  // 3. Clean G2P-guided device voice fallback (NEVER raw sawtooth/static noise)
+  if (settings.ttsFallbackWebSpeech) {
+    return speakWithDeviceFallback(pronunciationGuide, settings, onDone);
+  }
+
+  runDoneOnce();
+  return {
+    ok: false,
+    source: 'error',
+    pronunciationGuide,
+    error: fetchError ?? 'AI voice unavailable. Enable device voice fallback for offline uncached phrases.',
   };
-
-  writeStr(0, 'RIFF');
-  view.setUint32(4, 36 + byteLength, true);
-  writeStr(8, 'WAVE');
-  writeStr(12, 'fmt ');
-  view.setUint32(16, 16, true);
-  view.setUint16(20, 1, true); // PCM
-  view.setUint16(22, numChannels, true);
-  view.setUint32(24, sampleRate, true);
-  view.setUint32(28, sampleRate * numChannels * 2, true);
-  view.setUint16(32, numChannels * 2, true);
-  view.setUint16(34, 16, true);
-  writeStr(36, 'data');
-  view.setUint32(40, byteLength, true);
-
-  let offset = 44;
-  for (let i = 0; i < samples.length; i++) {
-    const s = Math.max(-1, Math.min(1, samples[i]));
-    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
-    offset += 2;
-  }
-
-  return new Blob([arrayBuffer], { type: 'audio/wav' });
 }
 
-/**
- * Renders the Runyankore-Rukiga G2P formant synthesis offline into a downloadable WAV Blob.
- */
 export async function exportWav(text: string, settings: AppSettings): Promise<Blob> {
-  const { segments, totalDuration } = buildSchedule(text.trim(), settings);
-  const sampleRate = 22050;
-  const length = Math.max(1024, Math.ceil(totalDuration * sampleRate));
-  const offline = new OfflineAudioContext(1, length, sampleRate);
-  renderSegmentsToContext(offline, segments, settings, false);
-  const rendered = await offline.startRendering();
-  return encodeWav(rendered);
+  const trimmed = text.trim();
+  if (!trimmed) {
+    throw new Error('Enter Runyankore or Rukiga text before exporting WAV audio.');
+  }
+
+  const dialect = mapDialect(settings.dialect);
+  const speed = bucketSpeed(settings.ttsSpeed);
+  const voiceProfile = settings.ttsVoiceProfile;
+  const exactKey = makeTtsCacheKey(trimmed, dialect, voiceProfile, speed);
+
+  const exactHit = await getCachedTtsAudio(exactKey);
+  if (exactHit && exactHit.blob.size >= 44) {
+    return exactHit.blob;
+  }
+
+  const anyHit = await getCachedTtsAudioAnySpeed(trimmed, dialect, voiceProfile);
+  if (anyHit && anyHit.blob.size >= 44) {
+    return anyHit.blob;
+  }
+
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    throw new Error(
+      'You are offline and this phrase has no cached AI voice audio yet. Connect once to generate and save it.'
+    );
+  }
+
+  const pronunciationGuide = buildPhoneticSpeechText(trimmed, settings.dialect);
+  const { blob, voice, model, speedBucket } = await fetchAiTtsWav(
+    trimmed,
+    settings,
+    pronunciationGuide
+  );
+
+  await saveCachedTtsAudio({
+    key: exactKey,
+    text: trimmed,
+    dialect,
+    voiceProfile,
+    voice,
+    model,
+    speedBucket,
+    blob,
+  });
+
+  return blob;
+}
+
+export async function precacheTtsPhrases(
+  phrases: string[],
+  settings: AppSettings,
+  onProgress?: (done: number, total: number, current: string) => void
+): Promise<{ cached: number; skipped: number; failed: number }> {
+  const dialect = mapDialect(settings.dialect);
+  const speed = bucketSpeed(settings.ttsSpeed);
+  const voiceProfile = settings.ttsVoiceProfile;
+
+  const unique = Array.from(
+    new Set(phrases.map((p) => p.trim()).filter(Boolean))
+  );
+
+  let cached = 0;
+  let skipped = 0;
+  let failed = 0;
+
+  for (let i = 0; i < unique.length; i++) {
+    const phrase = unique[i];
+    onProgress?.(i, unique.length, phrase);
+
+    const key = makeTtsCacheKey(phrase, dialect, voiceProfile, speed);
+    const existing = await getCachedTtsAudio(key);
+    if (existing && existing.blob.size >= 44) {
+      skipped++;
+      continue;
+    }
+
+    try {
+      const pronunciationGuide = buildPhoneticSpeechText(phrase, settings.dialect);
+      const { blob, voice, model, speedBucket } = await fetchAiTtsWav(
+        phrase,
+        settings,
+        pronunciationGuide
+      );
+      await saveCachedTtsAudio({
+        key,
+        text: phrase,
+        dialect,
+        voiceProfile,
+        voice,
+        model,
+        speedBucket,
+        blob,
+      });
+      cached++;
+    } catch {
+      failed++;
+    }
+  }
+
+  onProgress?.(unique.length, unique.length, '');
+  return { cached, skipped, failed };
 }

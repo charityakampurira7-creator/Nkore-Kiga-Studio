@@ -53,7 +53,7 @@ const DEFAULT_SETTINGS: AppSettings = {
   ttsPitch: 1,
   ttsVowelContrast: 1.9,
   ttsVoiceProfile: 'narrator',
-  ttsFallbackWebSpeech: false,
+  ttsFallbackWebSpeech: true,
   asrUseBrowserApi: false,
   asrSensitivity: 0.5,
   asrDialectTarget: 'unified',

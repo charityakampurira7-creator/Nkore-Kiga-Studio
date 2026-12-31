@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  CheckCircle2,
+  CloudOff,
   Cpu,
+  Database,
   Download,
+  Loader2,
   MessageCircle,
   Mic,
   Play,
+  Sparkles,
   Square,
   Trash2,
   Volume2,
@@ -12,7 +17,17 @@ import {
 } from 'lucide-react';
 import type { AppSettings, DictionaryEntry, RecordedClip } from '../types';
 import { analyzeText } from '../engine/g2p';
-import { exportWav, speakRunyankore, stopSpeaking } from '../engine/tts';
+import {
+  buildPhoneticSpeechText,
+  checkAiVoiceStatus,
+  exportWav,
+  precacheTtsPhrases,
+  speakRunyankore,
+  stopSpeaking,
+  VOICE_PERSONAS,
+  type VoiceSource,
+} from '../engine/tts';
+import { clearCachedTtsAudio, getTtsCacheStats } from '../engine/ttsCache';
 import {
   ANDROID_ASR_SPECS,
   analyzeAudioBlob,
@@ -50,6 +65,20 @@ export function SpeechStudioView({
   const [ttsText, setTtsText] = useState(TTS_PRESETS[0]);
   const [speaking, setSpeaking] = useState(false);
   const [exporting, setExporting] = useState(false);
+  const [voiceSource, setVoiceSource] = useState<VoiceSource | null>(null);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const [aiAvailable, setAiAvailable] = useState<boolean | null>(null);
+  const [cacheStats, setCacheStats] = useState<{ count: number; totalBytes: number }>({
+    count: 0,
+    totalBytes: 0,
+  });
+  const [precaching, setPrecaching] = useState(false);
+  const [precacheProgress, setPrecacheProgress] = useState<{
+    done: number;
+    total: number;
+    current: string;
+  } | null>(null);
+  const [precacheSummary, setPrecacheSummary] = useState<string | null>(null);
 
   // ASR state
   const [recording, setRecording] = useState(false);
@@ -79,6 +108,20 @@ export function SpeechStudioView({
     [ttsText, settings.dialect]
   );
 
+  const phoneticGuide = useMemo(
+    () => buildPhoneticSpeechText(ttsText, settings.dialect),
+    [ttsText, settings.dialect]
+  );
+
+  const refreshCacheStats = async () => {
+    try {
+      const stats = await getTtsCacheStats();
+      setCacheStats(stats);
+    } catch {
+      // ignore IndexedDB unavailability
+    }
+  };
+
   const refreshClips = async () => {
     try {
       const list = await listClips();
@@ -90,6 +133,8 @@ export function SpeechStudioView({
 
   useEffect(() => {
     void refreshClips();
+    void refreshCacheStats();
+    void checkAiVoiceStatus().then((status) => setAiAvailable(status.available));
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
       if (activeClipUrl) URL.revokeObjectURL(activeClipUrl);
@@ -108,16 +153,30 @@ export function SpeechStudioView({
       setSpeaking(false);
       return;
     }
+    setVoiceError(null);
     setSpeaking(true);
     try {
-      await speakRunyankore(text, settings, () => setSpeaking(false));
-    } catch {
+      const res = await speakRunyankore(text, settings, () => setSpeaking(false));
+      setVoiceSource(res.source);
+      if (!res.ok) {
+        setSpeaking(false);
+        setVoiceError(res.error ?? 'Could not play voice audio for this phrase.');
+      }
+      if (res.source === 'ai-live') {
+        void refreshCacheStats();
+      }
+    } catch (err) {
       setSpeaking(false);
+      setVoiceSource('error');
+      setVoiceError(
+        err instanceof Error ? err.message : 'Unexpected playback error.'
+      );
     }
   };
 
   const handleExportWav = async () => {
     if (!ttsText.trim()) return;
+    setVoiceError(null);
     setExporting(true);
     try {
       const blob = await exportWav(ttsText, settings);
@@ -127,9 +186,68 @@ export function SpeechStudioView({
       a.download = 'nkore-kiga-tts.wav';
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      void refreshCacheStats();
+    } catch (err) {
+      setVoiceError(
+        err instanceof Error
+          ? err.message
+          : 'Could not prepare a WAV file. Connect to the AI voice server first.'
+      );
     } finally {
       setExporting(false);
     }
+  };
+
+  const handlePrecachePack = async () => {
+    if (precaching) return;
+    setVoiceError(null);
+    setPrecacheSummary(null);
+    const phrases = Array.from(
+      new Set(
+        [
+          ...TTS_PRESETS,
+          'Oraire gye sebo?',
+          'Osiibire ota nyabo?',
+          'Ndaire kurungi.',
+          'Nsiibire gye.',
+          'Webare munonga.',
+          'Agandi? Nimarungi.',
+          'Kare sebo.',
+          'Kare nyabo.',
+          ...VOICE_DIALOGUES.map((d) => d.lines[0]?.rk).filter(Boolean),
+        ].map((p) => p.trim())
+      )
+    );
+    setPrecaching(true);
+    setPrecacheProgress({ done: 0, total: phrases.length, current: phrases[0] ?? '' });
+    try {
+      const result = await precacheTtsPhrases(
+        phrases,
+        settings,
+        (done, total, current) => {
+          setPrecacheProgress({ done, total, current });
+        }
+      );
+      await refreshCacheStats();
+      setPrecacheSummary(
+        `Saved ${result.cached} new, ${result.skipped} already offline${
+          result.failed > 0 ? `, ${result.failed} failed` : ''
+        }.`
+      );
+    } catch (err) {
+      setVoiceError(
+        err instanceof Error ? err.message : 'Failed to save offline voice pack.'
+      );
+    } finally {
+      setPrecaching(false);
+      setPrecacheProgress(null);
+    }
+  };
+
+  const handleClearCache = async () => {
+    await clearCachedTtsAudio();
+    setPrecacheSummary('Offline AI voice cache cleared.');
+    await refreshCacheStats();
   };
 
   const startRecording = async (label = 'ASR Capture', targetText = '') => {
@@ -276,18 +394,19 @@ export function SpeechStudioView({
     <div className="space-y-6">
       <div>
         <h1 className="font-display text-3xl font-bold text-[var(--ink-primary)]">
-          Offline Speech &amp; Conversation Studio
+          Speech, AI Voice &amp; Conversation Studio
         </h1>
         <p className="mt-1 text-sm text-[var(--ink-secondary)]">
-          Custom Runyankore–Rukiga G2P formant synthesizer, offline microphone ASR studio,
-          local IndexedDB clip archive, and interactive voice dialogues.
+          Natural Runyankore–Rukiga AI voices guided by uploaded phonology rules with
+          offline IndexedDB caching, offline microphone ASR studio, and interactive voice
+          dialogues.
         </p>
       </div>
 
       {/* Sub-tabs */}
       <div className="flex flex-wrap gap-2 border-b border-[var(--border-color)] pb-3">
         {[
-          { id: 'tts' as const, label: 'TTS & G2P Synthesizer', icon: Volume2 },
+          { id: 'tts' as const, label: 'AI Voice & G2P', icon: Volume2 },
           { id: 'asr' as const, label: `Offline ASR (${clips.length} clips)`, icon: Mic },
           {
             id: 'dialogues' as const,
@@ -330,7 +449,7 @@ export function SpeechStudioView({
               />
             </label>
 
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => void handleSpeak(ttsText)}
@@ -342,7 +461,7 @@ export function SpeechStudioView({
                   </>
                 ) : (
                   <>
-                    <Volume2 className="h-4 w-4" /> Synthesize &amp; Speak
+                    <Volume2 className="h-4 w-4" /> Speak Phrase
                   </>
                 )}
               </button>
@@ -353,9 +472,59 @@ export function SpeechStudioView({
                 className="btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold disabled:opacity-60"
               >
                 <Download className="h-4 w-4" />
-                {exporting ? 'Rendering WAV...' : 'Download WAV'}
+                {exporting ? 'Preparing WAV...' : 'Download WAV'}
               </button>
+              {voiceSource && (
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+                    voiceSource === 'ai-cache'
+                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'
+                      : voiceSource === 'ai-live'
+                        ? 'border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]'
+                        : voiceSource === 'device-fallback'
+                          ? 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                          : 'border-rose-500/40 bg-rose-500/10 text-rose-600 dark:text-rose-300'
+                  }`}
+                >
+                  {voiceSource === 'ai-cache' && (
+                    <>
+                      <CheckCircle2 className="h-3.5 w-3.5" /> Offline AI Cache
+                    </>
+                  )}
+                  {voiceSource === 'ai-live' && (
+                    <>
+                      <Sparkles className="h-3.5 w-3.5" /> AI Voice (Saved Offline)
+                    </>
+                  )}
+                  {voiceSource === 'device-fallback' && (
+                    <>
+                      <CloudOff className="h-3.5 w-3.5" /> Device Voice Fallback
+                    </>
+                  )}
+                  {voiceSource === 'error' && (
+                    <>
+                      <AlertCircle className="h-3.5 w-3.5" /> Playback Error
+                    </>
+                  )}
+                </span>
+              )}
             </div>
+
+            {voiceError && (
+              <div className="flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-200">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                <span>{voiceError}</span>
+              </div>
+            )}
+
+            {phoneticGuide && (
+              <div className="surface-subtle rounded-xl px-3.5 py-2.5 text-xs text-[var(--ink-secondary)]">
+                <span className="font-semibold text-[var(--accent-secondary)]">
+                  Reading Cue:{' '}
+                </span>
+                <span className="font-mono">{phoneticGuide}</span>
+              </div>
+            )}
 
             <div className="space-y-2 pt-2">
               <span className="text-xs font-medium text-[var(--ink-muted)]">
@@ -378,7 +547,7 @@ export function SpeechStudioView({
             {/* Live Formant & Syllable Visualization */}
             <div className="space-y-3 border-t border-[var(--border-color)] pt-4">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-secondary)]">
-                G2P Syllables &amp; Formant Profile (F1 / F2 / F3)
+                G2P Syllables &amp; Vowel Length Profile
               </h3>
               <div className="max-h-72 space-y-2.5 overflow-y-auto pr-1">
                 {analyses.map((a, idx) => (
@@ -441,9 +610,36 @@ export function SpeechStudioView({
 
           {/* Voice Engine Controls */}
           <div className="surface-card space-y-4 rounded-2xl p-5 lg:col-span-5">
-            <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
-              Formant Voice Controls
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-lg font-bold text-[var(--ink-primary)]">
+                AI Voice &amp; Offline Cache
+              </h2>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[11px] font-semibold ${
+                  aiAvailable === true
+                    ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'
+                    : aiAvailable === false
+                      ? 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                      : 'border-[var(--border-color)] bg-[var(--bg-subtle)] text-[var(--ink-muted)]'
+                }`}
+              >
+                {aiAvailable === true && (
+                  <>
+                    <Sparkles className="h-3 w-3" /> AI Voice Ready
+                  </>
+                )}
+                {aiAvailable === false && (
+                  <>
+                    <CloudOff className="h-3 w-3" /> Offline / Fallback Mode
+                  </>
+                )}
+                {aiAvailable === null && (
+                  <>
+                    <Loader2 className="h-3 w-3 animate-spin" /> Checking…
+                  </>
+                )}
+              </span>
+            </div>
 
             <label className="block space-y-1 text-xs font-medium text-[var(--ink-secondary)]">
               Voice Profile
@@ -456,10 +652,10 @@ export function SpeechStudioView({
                 }
                 className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--ink-primary)]"
               >
-                <option value="narrator">Narrator (balanced)</option>
-                <option value="elder">Elder (warm low formant)</option>
-                <option value="teacher">Teacher (clear articulation)</option>
-                <option value="bright">Bright (higher register)</option>
+                <option value="narrator">{VOICE_PERSONAS.narrator.label}</option>
+                <option value="elder">{VOICE_PERSONAS.elder.label}</option>
+                <option value="teacher">{VOICE_PERSONAS.teacher.label}</option>
+                <option value="bright">{VOICE_PERSONAS.bright.label}</option>
               </select>
             </label>
 
@@ -517,14 +713,83 @@ export function SpeechStudioView({
                 }
                 className="h-4 w-4 accent-[var(--accent-primary)]"
               />
-              Allow optional browser Web Speech fallback
+              Use G2P-guided device voice when offline &amp; uncached
             </label>
 
-            <div className="surface-subtle rounded-xl p-3.5 text-xs leading-relaxed text-[var(--ink-muted)]">
-              This engine synthesizes Runyankore–Rukiga phonology directly via Web Audio
-              formant filtering (short vs. doubled vowel duration, diphthongs ai/ei/oi,
-              palatalized ky/gy, nasal assimilation, and question rise intonation). Zero
-              cloud APIs required.
+            <div className="surface-subtle space-y-3 rounded-xl p-3.5 text-xs leading-relaxed text-[var(--ink-secondary)]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink-primary)]">
+                  <Database className="h-3.5 w-3.5 text-[var(--accent-secondary)]" />
+                  Offline Voice Cache
+                </span>
+                <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                  {cacheStats.count} phrases ·{' '}
+                  {cacheStats.totalBytes >= 1024 * 1024
+                    ? `${(cacheStats.totalBytes / (1024 * 1024)).toFixed(2)} MB`
+                    : `${Math.round(cacheStats.totalBytes / 1024)} KB`}
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={precaching || aiAvailable === false}
+                  onClick={() => void handlePrecachePack()}
+                  className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-50"
+                >
+                  {precaching ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      Saving {precacheProgress?.done ?? 0}/{precacheProgress?.total ?? 0}
+                    </>
+                  ) : (
+                    <>
+                      <Sparkles className="h-3.5 w-3.5" />
+                      Save Common Phrases Offline
+                    </>
+                  )}
+                </button>
+                {cacheStats.count > 0 && (
+                  <button
+                    type="button"
+                    disabled={precaching}
+                    onClick={() => void handleClearCache()}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-color)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink-muted)] hover:text-rose-500 disabled:opacity-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" /> Clear Cache
+                  </button>
+                )}
+              </div>
+
+              {precaching && precacheProgress && (
+                <div className="space-y-1">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
+                    <div
+                      className="h-full bg-[var(--accent-primary)] transition-all"
+                      style={{
+                        width: `${Math.round(
+                          (precacheProgress.done / Math.max(1, precacheProgress.total)) * 100
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                  <p className="truncate text-[11px] text-[var(--ink-muted)]">
+                    {precacheProgress.current}
+                  </p>
+                </div>
+              )}
+
+              {precacheSummary && (
+                <p className="text-[11px] font-medium text-emerald-600 dark:text-emerald-300">
+                  {precacheSummary}
+                </p>
+              )}
+
+              <p className="text-[11px] text-[var(--ink-muted)]">
+                Cached AI phrases play 100% offline on Android in clear Runyankore–Rukiga
+                pronunciation. Uncached phrases use the clean G2P-guided device voice
+                fallback unless connected to the AI voice server.
+              </p>
             </div>
           </div>
         </div>
