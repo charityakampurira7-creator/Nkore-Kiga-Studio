@@ -1,4 +1,5 @@
 import { DictionaryEntry } from '../types';
+import { KAVUNUUZI_ENTRIES, normalizeHeadword } from './kavunuuzi';
 
 type RawRow = [
   headword: string,
@@ -466,7 +467,7 @@ const RAW_DICTIONARY: RawRow[] = [
   ['bugondo', 'n.', 'cow with small spots', 'nature', '', 'N-n', 'both', '', '', SRC_K],
 ];
 
-export const DICTIONARY_SEED: DictionaryEntry[] = RAW_DICTIONARY.map((row, idx) => {
+const CURATED_SEED: DictionaryEntry[] = RAW_DICTIONARY.map((row, idx) => {
   const [
     headword,
     pos,
@@ -495,6 +496,18 @@ export const DICTIONARY_SEED: DictionaryEntry[] = RAW_DICTIONARY.map((row, idx) 
     isCustom: false,
   };
 });
+
+const seenHeadwords = new Set(CURATED_SEED.map((e) => normalizeHeadword(e.headword)));
+
+export const DICTIONARY_SEED: DictionaryEntry[] = [
+  ...CURATED_SEED,
+  ...KAVUNUUZI_ENTRIES.filter((e) => {
+    const key = normalizeHeadword(e.headword);
+    if (seenHeadwords.has(key)) return false;
+    seenHeadwords.add(key);
+    return true;
+  }),
+];
 
 export const DICTIONARY_CATEGORIES = [
   'all',

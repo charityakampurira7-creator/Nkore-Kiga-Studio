@@ -12,6 +12,7 @@ import type {
 const IDB_NAME = 'nkore_kiga_sqlite_db';
 const IDB_STORE = 'snapshots';
 const SNAPSHOT_KEY = 'primary_v1';
+const DICT_SEED_VERSION = 'kavunuuzi_full_v2';
 
 let sqlPromise: Promise<SqlJsStatic> | null = null;
 let dbInstance: Database | null = null;
@@ -198,33 +199,49 @@ function createSchema(db: Database): void {
   `);
 }
 
+function upsertSeedDictionary(db: Database): void {
+  const dictStmt = db.prepare(`
+    INSERT OR REPLACE INTO dictionary
+      (id, headword, pos, english, plural, noun_class, dialect, category, example_rk, example_en, source, ipa, verified, is_custom)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+  for (const entry of DICTIONARY_SEED) {
+    dictStmt.run([
+      String(entry.id),
+      entry.headword,
+      entry.pos,
+      entry.english,
+      entry.plural ?? null,
+      entry.nounClass ?? null,
+      entry.dialect,
+      entry.category,
+      entry.exampleRk ?? null,
+      entry.exampleEn ?? null,
+      entry.source,
+      entry.ipa ?? null,
+      entry.verified ? 1 : 0,
+      entry.isCustom ? 1 : 0,
+    ]);
+  }
+  dictStmt.free();
+  db.run("INSERT OR REPLACE INTO settings (key, value) VALUES ('dict_seed_version', ?)", [DICT_SEED_VERSION]);
+}
+
+function seedDictionaryOnly(db: Database): void {
+  db.run('BEGIN TRANSACTION');
+  try {
+    upsertSeedDictionary(db);
+    db.run('COMMIT');
+  } catch (err) {
+    db.run('ROLLBACK');
+    throw err;
+  }
+}
+
 function seedDatabase(db: Database): void {
   db.run('BEGIN TRANSACTION');
   try {
-    const dictStmt = db.prepare(`
-      INSERT OR REPLACE INTO dictionary
-        (id, headword, pos, english, plural, noun_class, dialect, category, example_rk, example_en, source, ipa, verified, is_custom)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `);
-    for (const entry of DICTIONARY_SEED) {
-      dictStmt.run([
-        String(entry.id),
-        entry.headword,
-        entry.pos,
-        entry.english,
-        entry.plural ?? null,
-        entry.nounClass ?? null,
-        entry.dialect,
-        entry.category,
-        entry.exampleRk ?? null,
-        entry.exampleEn ?? null,
-        entry.source,
-        entry.ipa ?? null,
-        entry.verified ? 1 : 0,
-        entry.isCustom ? 1 : 0,
-      ]);
-    }
-    dictStmt.free();
+    upsertSeedDictionary(db);
 
     const phStmt = db.prepare(`
       INSERT OR REPLACE INTO phonemes (id, kind, grapheme, ipa, description, dialect_note)
@@ -329,6 +346,13 @@ export async function initSqliteDb(): Promise<Database> {
           if (count === 0) {
             seedDatabase(db);
             await persistSnapshot(db);
+          } else {
+            const verRes = db.exec("SELECT value FROM settings WHERE key = 'dict_seed_version'");
+            const version = String(verRes[0]?.values[0]?.[0] ?? '');
+            if (version !== DICT_SEED_VERSION) {
+              seedDictionaryOnly(db);
+              await persistSnapshot(db);
+            }
           }
         } catch {
           db = new SQL.Database();
