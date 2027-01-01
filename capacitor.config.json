@@ -1,0 +1,13 @@
+{
+  "appId": "com.nkorekiga.studio",
+  "appName": "Nkore-Kiga Studio",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#faf6f0",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

@@ -1,0 +1,173 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install web dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build web app
+        run: |
+          npm run build
+          if [ ! -f dist/index.html ] || [ ! -f dist/sql-wasm.wasm ]; then
+            echo "Build verification failed: dist/index.html or dist/sql-wasm.wasm is missing."
+            exit 1
+          fi
+
+      - name: Strip unused source PDFs from APK bundle
+        run: find dist -type f -name '*.pdf' -delete
+
+      - name: Install Capacitor CLI and Android runtime
+        run: npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+
+      - name: Create and sync Android project
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Ensure audio permissions in AndroidManifest.xml
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          manifest_path = Path("android/app/src/main/AndroidManifest.xml")
+          if not manifest_path.exists():
+              raise FileNotFoundError(f"Missing {manifest_path}")
+
+          android_ns = "http://schemas.android.com/apk/res/android"
+          ET.register_namespace("android", android_ns)
+
+          tree = ET.parse(manifest_path)
+          root = tree.getroot()
+
+          existing = {
+              elem.get(f"{{{android_ns}}}name")
+              for elem in root.findall("uses-permission")
+          }
+
+          for perm in (
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+          ):
+              if perm not in existing:
+                  node = ET.Element("uses-permission")
+                  node.set(f"{{{android_ns}}}name", perm)
+                  root.insert(0, node)
+
+          tree.write(manifest_path, encoding="utf-8", xml_declaration=True)
+          print("Updated AndroidManifest.xml permissions successfully.")
+          EOF
+
+      - name: Apply Nkore-Kiga Studio launcher icon
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          import shutil
+          import subprocess
+
+          src = Path("public/pwa-512x512.png")
+          res_dir = Path("android/app/src/main/res")
+          if not src.exists() or not res_dir.exists():
+              print("Icon source or res directory missing; keeping default icon.")
+              raise SystemExit(0)
+
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          fg_sizes = {
+              "mipmap-mdpi": 108,
+              "mipmap-hdpi": 162,
+              "mipmap-xhdpi": 216,
+              "mipmap-xxhdpi": 324,
+              "mipmap-xxxhdpi": 432,
+          }
+
+          def resize_with_pil(target: Path, size: int) -> bool:
+              try:
+                  from PIL import Image
+                  with Image.open(src) as img:
+                      img.convert("RGBA").resize((size, size), Image.Resampling.LANCZOS).save(target, "PNG")
+                  return True
+              except Exception:
+                  return False
+
+          def resize_with_magick(target: Path, size: int) -> bool:
+              for cmd in ("magick", "convert"):
+                  if shutil.which(cmd):
+                      args = [cmd]
+                      if cmd == "magick":
+                          args.append(str(src))
+                      else:
+                          args.append(str(src))
+                      args.extend(["-resize", f"{size}x{size}", str(target)])
+                      res = subprocess.run(args, check=False)
+                      if res.returncode == 0:
+                          return True
+              return False
+
+          def write_icon(target: Path, size: int) -> None:
+              if resize_with_pil(target, size):
+                  return
+              if resize_with_magick(target, size):
+                  return
+              shutil.copy2(src, target)
+
+          for folder, size in sizes.items():
+              out_dir = res_dir / folder
+              out_dir.mkdir(parents=True, exist_ok=True)
+              write_icon(out_dir / "ic_launcher.png", size)
+              write_icon(out_dir / "ic_launcher_round.png", size)
+              write_icon(out_dir / "ic_launcher_foreground.png", fg_sizes[folder])
+
+          print("Applied launcher icons across mipmap densities.")
+          EOF
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload Nkore-Kiga Studio APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nkore-Kiga-Studio-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 90
+          if-no-files-found: error
