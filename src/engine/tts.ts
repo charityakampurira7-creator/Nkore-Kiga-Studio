@@ -8,7 +8,7 @@ import {
 } from './ttsCache';
 import type { AppSettings, DialectMode } from '../types';
 
-export type VoiceSource = 'ai-cache' | 'ai-live' | 'device-fallback' | 'error';
+export type VoiceSource = 'ai-cache' | 'ai-live' | 'native-offline' | 'device-fallback' | 'error';
 
 export interface SpeakResult {
   ok: boolean;
@@ -16,6 +16,66 @@ export interface SpeakResult {
   voice?: string;
   pronunciationGuide: string;
   error?: string;
+}
+
+interface NkoreNativeSpeechBridge {
+  isAvailable: () => boolean;
+  isTtsReady: () => boolean;
+  speak: (
+    utteranceId: string,
+    text: string,
+    rate: number,
+    pitch: number,
+    preferLang: string
+  ) => boolean;
+  stopSpeaking: () => void;
+  isSpeaking: () => boolean;
+  getVoiceLocale?: () => string;
+  getVoiceInfo?: () => string;
+  openTtsSettings?: () => void;
+  startListening?: (lang: string, preferOffline: boolean) => boolean;
+  stopListening?: () => void;
+  isSpeechRecognitionAvailable?: () => boolean;
+}
+
+declare global {
+  interface Window {
+    NkoreNativeSpeech?: NkoreNativeSpeechBridge;
+    __onNativeTtsDone?: (utteranceId: string) => void;
+    __onNativeTtsError?: (utteranceId: string, message: string) => void;
+    __onNativeSttResult?: (text: string, isFinal: boolean) => void;
+    __onNativeSttError?: (message: string) => void;
+    __onNativeSttEnd?: () => void;
+    Capacitor?: { isNativePlatform?: () => boolean };
+  }
+}
+
+export function isNativeAndroidSpeechAvailable(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return Boolean(window.NkoreNativeSpeech?.isAvailable?.());
+  } catch {
+    return false;
+  }
+}
+
+export function isCapacitorNativeApp(): boolean {
+  if (typeof window === 'undefined') return false;
+  if (isNativeAndroidSpeechAvailable()) return true;
+  if (window.location?.protocol === 'capacitor:') return true;
+  try {
+    return Boolean(window.Capacitor?.isNativePlatform?.());
+  } catch {
+    return false;
+  }
+}
+
+export function openAndroidTtsSettings(): void {
+  try {
+    window.NkoreNativeSpeech?.openTtsSettings?.();
+  } catch {
+    // Ignore on non-Android environments
+  }
 }
 
 export const VOICE_PERSONAS: Record<
@@ -90,6 +150,13 @@ function cleanupAudioElement() {
 }
 
 export function isSpeaking(): boolean {
+  if (isNativeAndroidSpeechAvailable()) {
+    try {
+      if (window.NkoreNativeSpeech?.isSpeaking?.()) return true;
+    } catch {
+      // Fall back to speakingFlag
+    }
+  }
   return speakingFlag;
 }
 
@@ -103,6 +170,13 @@ export function stopSpeaking(): void {
     activeAbort = null;
   }
   cleanupAudioElement();
+  if (isNativeAndroidSpeechAvailable()) {
+    try {
+      window.NkoreNativeSpeech?.stopSpeaking?.();
+    } catch {
+      // Ignore native stop errors
+    }
+  }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     try {
       window.speechSynthesis.cancel();
@@ -161,6 +235,9 @@ export function buildPhoneticSpeechText(text: string, dialect: DialectMode): str
 }
 
 export async function checkAiVoiceStatus(): Promise<{ available: boolean; model?: string }> {
+  if (isCapacitorNativeApp()) {
+    return { available: false };
+  }
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
     return { available: false };
   }
@@ -393,6 +470,88 @@ function speakWithDeviceFallback(
   });
 }
 
+function speakWithNativeAndroid(
+  rawText: string,
+  pronunciationGuide: string,
+  settings: AppSettings,
+  onDone?: () => void
+): Promise<SpeakResult> {
+  const bridge = window.NkoreNativeSpeech;
+  if (!bridge || !bridge.speak) {
+    return Promise.resolve({
+      ok: false,
+      source: 'error',
+      pronunciationGuide,
+      error: 'Native Android offline speech engine is unavailable.',
+    });
+  }
+
+  return new Promise((resolve) => {
+    const utteranceId = `nk-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    let voiceLocale = '';
+    try {
+      voiceLocale = (bridge.getVoiceLocale?.() ?? '').toLowerCase();
+    } catch {
+      voiceLocale = '';
+    }
+
+    // Swahili Android voices share Bantu 5-vowel phonology; English voices read our G2P cue more clearly.
+    const speechText = voiceLocale.startsWith('sw') ? rawText : pronunciationGuide || rawText;
+    const rate = clamp(settings.ttsSpeed * 0.94, 0.65, 1.5);
+    const pitch = clamp(settings.ttsPitch, 0.7, 1.3);
+
+    activeOnDone = onDone ?? null;
+    speakingFlag = true;
+
+    let settled = false;
+    const finish = (ok: boolean, error?: string) => {
+      if (settled) return;
+      settled = true;
+      runDoneOnce();
+      if (ok) {
+        resolve({
+          ok: true,
+          source: 'native-offline',
+          voice: bridge.getVoiceInfo?.() || `Android Offline Voice (${voiceLocale || 'default'})`,
+          pronunciationGuide,
+        });
+      } else {
+        resolve({
+          ok: false,
+          source: 'error',
+          pronunciationGuide,
+          error:
+            error ??
+            'Android Text-to-Speech could not play audio. Tap Voice Settings to verify an offline voice is enabled.',
+        });
+      }
+    };
+
+    window.__onNativeTtsDone = (doneId: string) => {
+      if (doneId === utteranceId) {
+        finish(true);
+      }
+    };
+    window.__onNativeTtsError = (errId: string, msg: string) => {
+      if (!errId || errId === utteranceId) {
+        finish(false, msg);
+      }
+    };
+
+    try {
+      const started = bridge.speak(utteranceId, speechText, rate, pitch, 'sw-KE');
+      if (!started) {
+        finish(
+          false,
+          'Android Text-to-Speech is not ready yet. Please tap again or check Settings > Text-to-Speech.'
+        );
+      }
+    } catch {
+      finish(false, 'Android Text-to-Speech encountered an unexpected error.');
+    }
+  });
+}
+
 export async function speakRunyankore(
   text: string,
   settings: AppSettings,
@@ -439,9 +598,16 @@ export async function speakRunyankore(
     }
   }
 
-  // 2. Live AI voice generation + persistent IndexedDB caching
+  // 1b. Standalone Android APK: speak IMMEDIATELY with native offline Android TextToSpeech
+  if (isNativeAndroidSpeechAvailable()) {
+    return speakWithNativeAndroid(trimmed, pronunciationGuide, settings, onDone);
+  }
+
+  // 2. Live AI voice generation + persistent IndexedDB caching (browser / server preview)
   let fetchError: string | undefined;
-  const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+  const online =
+    !isCapacitorNativeApp() &&
+    (typeof navigator === 'undefined' || navigator.onLine !== false);
   if (online) {
     const abortController = new AbortController();
     activeAbort = abortController;

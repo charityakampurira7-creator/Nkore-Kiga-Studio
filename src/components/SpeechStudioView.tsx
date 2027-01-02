@@ -21,6 +21,8 @@ import {
   buildPhoneticSpeechText,
   checkAiVoiceStatus,
   exportWav,
+  isNativeAndroidSpeechAvailable,
+  openAndroidTtsSettings,
   precacheTtsPhrases,
   speakRunyankore,
   stopSpeaking,
@@ -32,6 +34,7 @@ import {
   ANDROID_ASR_SPECS,
   analyzeAudioBlob,
   isBrowserSpeechRecognitionAvailable,
+  isNativeSpeechRecognitionAvailable,
   matchNearestPhrase,
   startBrowserSpeechRecognition,
   type AcousticFeatures,
@@ -345,7 +348,10 @@ export function SpeechStudioView({
         }
       };
 
-      if (settings.asrUseBrowserApi && isBrowserSpeechRecognitionAvailable()) {
+      if (
+        (settings.asrUseBrowserApi && isBrowserSpeechRecognitionAvailable()) ||
+        isNativeSpeechRecognitionAvailable()
+      ) {
         stopBrowserSrRef.current = startBrowserSpeechRecognition(
           (text) => setLiveTranscript(text),
           (err) => setRecordError(`SpeechRecognition note: ${err}`)
@@ -477,7 +483,7 @@ export function SpeechStudioView({
               {voiceSource && (
                 <span
                   className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold ${
-                    voiceSource === 'ai-cache'
+                    voiceSource === 'ai-cache' || voiceSource === 'native-offline'
                       ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:text-emerald-300'
                       : voiceSource === 'ai-live'
                         ? 'border-[var(--accent-primary)]/40 bg-[var(--accent-primary)]/10 text-[var(--accent-primary)]'
@@ -489,6 +495,11 @@ export function SpeechStudioView({
                   {voiceSource === 'ai-cache' && (
                     <>
                       <CheckCircle2 className="h-3.5 w-3.5" /> Offline AI Cache
+                    </>
+                  )}
+                  {voiceSource === 'native-offline' && (
+                    <>
+                      <CheckCircle2 className="h-3.5 w-3.5" /> Offline Android Voice
                     </>
                   )}
                   {voiceSource === 'ai-live' && (
@@ -511,9 +522,20 @@ export function SpeechStudioView({
             </div>
 
             {voiceError && (
-              <div className="flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-200">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{voiceError}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-700 dark:text-rose-200">
+                <span className="inline-flex items-start gap-2">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>{voiceError}</span>
+                </span>
+                {isNativeAndroidSpeechAvailable() && (
+                  <button
+                    type="button"
+                    onClick={openAndroidTtsSettings}
+                    className="btn-secondary rounded-lg px-2.5 py-1 text-xs font-semibold"
+                  >
+                    Open Voice Settings
+                  </button>
+                )}
               </div>
             )}
 
@@ -629,9 +651,15 @@ export function SpeechStudioView({
                   </>
                 )}
                 {aiAvailable === false && (
-                  <>
-                    <CloudOff className="h-3 w-3" /> Offline / Fallback Mode
-                  </>
+                  isNativeAndroidSpeechAvailable() ? (
+                    <>
+                      <CheckCircle2 className="h-3 w-3" /> Offline Android Voice Active
+                    </>
+                  ) : (
+                    <>
+                      <CloudOff className="h-3 w-3" /> Offline / Fallback Mode
+                    </>
+                  )
                 )}
                 {aiAvailable === null && (
                   <>

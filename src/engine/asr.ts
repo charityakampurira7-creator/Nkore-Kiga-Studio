@@ -229,8 +229,61 @@ interface SpeechRecognitionInstance {
   stop: () => void;
 }
 
+export function isNativeSpeechRecognitionAvailable(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return Boolean(window.NkoreNativeSpeech?.isSpeechRecognitionAvailable?.());
+  } catch {
+    return false;
+  }
+}
+
+export function startNativeSpeechRecognition(
+  onText: (text: string, isFinal?: boolean) => void,
+  onError: (msg: string) => void,
+  onEnd?: () => void,
+  lang = 'en-UG'
+): (() => void) | null {
+  if (typeof window === 'undefined' || !window.NkoreNativeSpeech?.startListening) {
+    onError('Offline Android speech recognition is unavailable on this device.');
+    return null;
+  }
+
+  window.__onNativeSttResult = (text: string, isFinal: boolean) => {
+    onText(text, isFinal);
+  };
+  window.__onNativeSttError = (msg: string) => {
+    onError(msg || 'Speech recognition error');
+  };
+  window.__onNativeSttEnd = () => {
+    onEnd?.();
+  };
+
+  try {
+    const started = window.NkoreNativeSpeech.startListening(lang, true);
+    if (!started) {
+      onError('Could not start offline Android speech recognition. Grant microphone permission and try again.');
+      return null;
+    }
+    return () => {
+      try {
+        window.NkoreNativeSpeech?.stopListening?.();
+      } catch {
+        // Ignore stop errors
+      }
+      window.__onNativeSttResult = undefined;
+      window.__onNativeSttError = undefined;
+      window.__onNativeSttEnd = undefined;
+    };
+  } catch {
+    onError('Could not start offline Android speech recognition.');
+    return null;
+  }
+}
+
 export function isBrowserSpeechRecognitionAvailable(): boolean {
   if (typeof window === 'undefined') return false;
+  if (isNativeSpeechRecognitionAvailable()) return true;
   const w = window as unknown as {
     SpeechRecognition?: unknown;
     webkitSpeechRecognition?: unknown;
@@ -243,13 +296,19 @@ export function startBrowserSpeechRecognition(
   onError: (msg: string) => void
 ): (() => void) | null {
   if (typeof window === 'undefined') return null;
+
+  // Prefer native offline Android SpeechRecognizer inside the standalone APK
+  if (isNativeSpeechRecognitionAvailable()) {
+    return startNativeSpeechRecognition((text) => onText(text), onError);
+  }
+
   const w = window as unknown as {
     SpeechRecognition?: new () => SpeechRecognitionInstance;
     webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
   };
   const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
   if (!Ctor) {
-    onError('Browser SpeechRecognition is unavailable on this device.');
+    onError('Speech recognition is unavailable on this device.');
     return null;
   }
 

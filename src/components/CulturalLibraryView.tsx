@@ -1,6 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
+  AlertCircle,
   BookOpen,
+  ChevronDown,
+  ChevronUp,
   Eye,
   EyeOff,
   Music,
@@ -14,7 +17,13 @@ import {
 } from 'lucide-react';
 import { RIDDLES, SONGS, FOLKTALES } from '../data/culturalData';
 import type { AppSettings, FolktaleItem, RiddleItem, SongItem } from '../types';
-import { isSpeaking, speakRunyankore, stopSpeaking } from '../engine/tts';
+import {
+  isNativeAndroidSpeechAvailable,
+  isSpeaking,
+  openAndroidTtsSettings,
+  speakRunyankore,
+  stopSpeaking,
+} from '../engine/tts';
 
 interface CulturalLibraryViewProps {
   settings: AppSettings;
@@ -26,9 +35,10 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
   const [activeTab, setActiveTab] = useState<CultureTab>('riddles');
   const [query, setQuery] = useState('');
   const [revealedIds, setRevealedIds] = useState<Record<string, boolean>>({});
-  const [selectedSongId, setSelectedSongId] = useState<string>(SONGS[0]?.id ?? '');
-  const [selectedTaleId, setSelectedTaleId] = useState<string>(FOLKTALES[0]?.id ?? '');
+  const [expandedSongId, setExpandedSongId] = useState<string | null>(null);
+  const [expandedTaleId, setExpandedTaleId] = useState<string | null>(null);
   const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [voiceNotice, setVoiceNotice] = useState<string | null>(null);
 
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -65,28 +75,36 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
         t.titleEn.toLowerCase().includes(normalizedQuery) ||
         t.moral.toLowerCase().includes(normalizedQuery) ||
         t.performer.toLowerCase().includes(normalizedQuery) ||
+        t.excerptRk.some((p) => p.toLowerCase().includes(normalizedQuery)) ||
         t.storyEn.some((p) => p.toLowerCase().includes(normalizedQuery))
     );
   }, [normalizedQuery]);
 
-  const selectedSong =
-    filteredSongs.find((s) => s.id === selectedSongId) ?? filteredSongs[0] ?? null;
-  const selectedTale =
-    filteredTales.find((t) => t.id === selectedTaleId) ?? filteredTales[0] ?? null;
-
   const handleSpeak = async (id: string, text: string) => {
-    if (speakingId === id || isSpeaking()) {
+    setVoiceNotice(null);
+    if (speakingId === id || (isSpeaking() && speakingId === id)) {
       stopSpeaking();
-      if (speakingId === id) {
-        setSpeakingId(null);
-        return;
-      }
+      setSpeakingId(null);
+      return;
+    }
+    if (isSpeaking()) {
+      stopSpeaking();
     }
     setSpeakingId(id);
     try {
-      await speakRunyankore(text, settings);
-    } finally {
+      const res = await speakRunyankore(text, settings, () => {
+        setSpeakingId((prev) => (prev === id ? null : prev));
+      });
+      if (!res.ok) {
+        setSpeakingId((prev) => (prev === id ? null : prev));
+        setVoiceNotice(
+          res.error ??
+            'No offline voice engine responded. Make sure Text-to-Speech is enabled in Android settings.'
+        );
+      }
+    } catch {
       setSpeakingId((prev) => (prev === id ? null : prev));
+      setVoiceNotice('Could not play audio on this device right now.');
     }
   };
 
@@ -96,11 +114,19 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
 
   const revealAllFiltered = () => {
     const next: Record<string, boolean> = { ...revealedIds };
-    const allOpen = filteredRiddles.every((r) => revealedIds[r.id]);
+    const allOpen = filteredRiddles.length > 0 && filteredRiddles.every((r) => revealedIds[r.id]);
     for (const r of filteredRiddles) {
       next[r.id] = !allOpen;
     }
     setRevealedIds(next);
+  };
+
+  const toggleSong = (id: string) => {
+    setExpandedSongId((prev) => (prev === id ? null : id));
+  };
+
+  const toggleTale = (id: string) => {
+    setExpandedTaleId((prev) => (prev === id ? null : id));
   };
 
   return (
@@ -109,14 +135,15 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-widest text-white/80">
-              Eby&apos;Obuzaare — Cultural Heritage Archive
+              Eby&apos;Obuzaare — Complete Cultural Heritage Archive
             </p>
             <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
               Runyankore–Rukiga Oral Literature Library
             </h1>
             <p className="max-w-2xl text-sm text-white/90">
-              Authentic riddles (ebiito), children&apos;s songs (ebyeshongoro), and traditional
-              folktales (ebigano) of the Banyankore and Bakiga, stored 100% offline.
+              Full, unabridged riddles (ebiito), children&apos;s songs (ebyeshongoro), and
+              traditional folktales (ebigano) of the Banyankore and Bakiga — tap any item to open
+              it immediately right underneath, 100% offline.
             </p>
           </div>
           <div className="grid grid-cols-3 gap-3 text-center">
@@ -139,15 +166,33 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
       <div className="surface-subtle flex items-start gap-3 rounded-xl p-4 text-xs sm:text-sm">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-[var(--color-primary)]" />
         <p className="leading-relaxed text-[var(--color-text-muted)]">
-          <strong className="text-[var(--color-text)]">Strict Runyankore–Rukiga Scope:</strong>{' '}
-          All entries are sourced strictly from Aaron Mushengyezi&apos;s{' '}
-          <em>Oral Literature for Children</em> Appendices <strong>A</strong> (Runyankore–Rukiga
-          Riddles), <strong>D</strong> (Runyankore–Rukiga Children&apos;s Songs), and{' '}
-          <strong>G</strong> (Runyankore–Rukiga Folktales). Appendices B/E/H
-          (Runyarwanda–Rufumbira) and C/F/I (Luganda) are intentionally excluded so no foreign
-          vocabulary or traditions are mixed in.
+          <strong className="text-[var(--color-text)]">Strict Runyankore–Rukiga Scope (Full Original Length):</strong>{' '}
+          All entries are preserved word-for-word from Aaron Mushengyezi&apos;s{' '}
+          <em>Oral Literature for Children</em> Appendices <strong>A</strong> (all {RIDDLES.length}{' '}
+          Runyankore–Rukiga Riddles), <strong>D</strong> (all {SONGS.length} Runyankore–Rukiga
+          Children&apos;s Songs), and <strong>G</strong> (all {FOLKTALES.length} complete
+          Runyankore–Rukiga Folktales). Appendices B/E/H (Runyarwanda–Rufumbira) and C/F/I (Luganda)
+          are intentionally excluded.
         </p>
       </div>
+
+      {voiceNotice && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-700 dark:text-rose-200">
+          <span className="inline-flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            {voiceNotice}
+          </span>
+          {isNativeAndroidSpeechAvailable() && (
+            <button
+              type="button"
+              onClick={openAndroidTtsSettings}
+              className="btn-secondary rounded-lg px-2.5 py-1 text-xs font-semibold"
+            >
+              Open Voice Settings
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-2">
@@ -159,7 +204,7 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
             }`}
           >
             <Sparkles className="h-4 w-4" />
-            Riddles (Ebiito)
+            Riddles ({RIDDLES.length})
           </button>
           <button
             type="button"
@@ -169,7 +214,7 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
             }`}
           >
             <Music className="h-4 w-4" />
-            Songs (Ebyeshongoro)
+            Songs ({SONGS.length})
           </button>
           <button
             type="button"
@@ -179,7 +224,7 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
             }`}
           >
             <ScrollText className="h-4 w-4" />
-            Folktales (Ebigano)
+            Folktales ({FOLKTALES.length})
           </button>
         </div>
 
@@ -195,12 +240,14 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
         </div>
       </div>
 
+      {/* RIDDLES — inline reveal immediately inside each card */}
       {activeTab === 'riddles' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm text-[var(--color-text-muted)]">
               Showing <strong className="text-[var(--color-text)]">{filteredRiddles.length}</strong>{' '}
-              riddles. Traditional call: <em>&ldquo;Ekiito?&rdquo; — &ldquo;Kiije!&rdquo;</em>
+              riddles. Tap any riddle to reveal its answer right underneath. Traditional call:{' '}
+              <em>&ldquo;Ekiito?&rdquo; — &ldquo;Kiije!&rdquo;</em>
             </p>
             <button
               type="button"
@@ -229,16 +276,16 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
               return (
                 <article
                   key={riddle.id}
-                  className="surface-card flex flex-col justify-between gap-4 rounded-2xl p-5"
+                  className="surface-card flex flex-col justify-between gap-3 rounded-2xl p-5"
                 >
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-3">
                       <span className="font-mono-code text-xs font-semibold text-[var(--color-primary)]">
-                        #{String(index + 1).padStart(2, '0')}
+                        #{String(index + 1).padStart(3, '0')}
                       </span>
                       <button
                         type="button"
-                        onClick={() => handleSpeak(`${riddle.id}-p`, riddle.promptRk)}
+                        onClick={() => void handleSpeak(`${riddle.id}-p`, riddle.promptRk)}
                         className="btn-ghost inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold"
                         title="Listen to riddle prompt"
                       >
@@ -250,57 +297,61 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
                         {isPlayingPrompt ? 'Stop' : 'Speak'}
                       </button>
                     </div>
-                    <h3 className="font-display text-lg font-semibold leading-snug text-[var(--color-text)]">
-                      {riddle.promptRk}
-                    </h3>
-                    <p className="text-sm text-[var(--color-text-muted)]">{riddle.promptEn}</p>
+                    <button
+                      type="button"
+                      onClick={() => toggleReveal(riddle.id)}
+                      className="w-full space-y-1 text-left"
+                    >
+                      <h3 className="font-display text-lg font-semibold leading-snug text-[var(--color-text)]">
+                        {riddle.promptRk}
+                      </h3>
+                      <p className="text-sm text-[var(--color-text-muted)]">{riddle.promptEn}</p>
+                    </button>
                   </div>
 
-                  <div className="space-y-3 border-t border-[var(--color-border)] pt-3">
-                    {revealed ? (
-                      <div className="card-gradient rounded-xl p-3">
-                        <div className="flex items-center justify-between gap-2">
-                          <div>
-                            <div className="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary)]">
-                              Answer (Eky&apos;okugarukamu)
-                            </div>
-                            <div className="mt-0.5 text-base font-bold text-[var(--color-text)]">
-                              {riddle.answerRk}
-                            </div>
-                            <div className="text-sm text-[var(--color-text-muted)]">
-                              {riddle.answerEn}
-                            </div>
+                  {revealed && (
+                    <div className="card-gradient rounded-xl p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <div className="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary)]">
+                            Answer (Eky&apos;okugarukamu)
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => handleSpeak(`${riddle.id}-a`, riddle.answerRk)}
-                            className="btn-secondary inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-                            title="Listen to answer"
-                          >
-                            {isPlayingAnswer ? (
-                              <Square className="h-3.5 w-3.5" />
-                            ) : (
-                              <Volume2 className="h-3.5 w-3.5" />
-                            )}
-                          </button>
+                          <div className="mt-0.5 text-base font-bold text-[var(--color-text)]">
+                            {riddle.answerRk}
+                          </div>
+                          <div className="text-sm text-[var(--color-text-muted)]">
+                            {riddle.answerEn}
+                          </div>
                         </div>
+                        <button
+                          type="button"
+                          onClick={() => void handleSpeak(`${riddle.id}-a`, riddle.answerRk)}
+                          className="btn-secondary inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
+                          title="Listen to answer"
+                        >
+                          {isPlayingAnswer ? (
+                            <Square className="h-3.5 w-3.5" />
+                          ) : (
+                            <Volume2 className="h-3.5 w-3.5" />
+                          )}
+                        </button>
                       </div>
-                    ) : null}
-
-                    <div className="flex items-center justify-between gap-2 text-xs text-[var(--color-text-muted)]">
-                      <span className="inline-flex items-center gap-1 truncate">
-                        <User className="h-3.5 w-3.5 shrink-0" />
-                        {riddle.performer}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => toggleReveal(riddle.id)}
-                        className="btn-secondary inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
-                      >
-                        {revealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
-                        {revealed ? 'Hide' : 'Reveal Answer'}
-                      </button>
                     </div>
+                  )}
+
+                  <div className="flex items-center justify-between gap-2 border-t border-[var(--color-border)] pt-3 text-xs text-[var(--color-text-muted)]">
+                    <span className="inline-flex items-center gap-1 truncate">
+                      <User className="h-3.5 w-3.5 shrink-0" />
+                      {riddle.performer}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => toggleReveal(riddle.id)}
+                      className="btn-secondary inline-flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold"
+                    >
+                      {revealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                      {revealed ? 'Hide' : 'Reveal Answer'}
+                    </button>
                   </div>
                 </article>
               );
@@ -314,274 +365,315 @@ export default function CulturalLibraryView({ settings }: CulturalLibraryViewPro
         </div>
       )}
 
+      {/* SONGS — inline accordion: expands IMMEDIATELY underneath the tapped song! */}
       {activeTab === 'songs' && (
-        <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
-          <div className="surface-card max-h-[680px] space-y-1.5 overflow-y-auto rounded-2xl p-3">
+        <div className="space-y-3">
+          <p className="text-sm text-[var(--color-text-muted)]">
+            Showing <strong className="text-[var(--color-text)]">{filteredSongs.length}</strong>{' '}
+            complete songs. Tap any song to open its full lyrics immediately right below it.
+          </p>
+
+          <div className="space-y-3">
             {filteredSongs.map((song, idx) => {
-              const active = selectedSong?.id === song.id;
+              const isOpen = expandedSongId === song.id;
+              const isPlayingSong = speakingId === song.id;
+              const fullSongText = song.lyricsRk.filter((l) => l.trim().length > 0).join('. ');
               return (
-                <button
-                  key={song.id}
-                  type="button"
-                  onClick={() => setSelectedSongId(song.id)}
-                  className={`w-full rounded-xl p-3 text-left transition ${
-                    active
-                      ? 'bg-[var(--color-primary)] text-white shadow-sm'
-                      : 'hover:bg-[var(--color-surface-muted)] text-[var(--color-text)]'
-                  }`}
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="font-semibold leading-snug text-sm">
-                      {idx + 1}. {song.titleRk}
-                    </span>
-                  </div>
+                <article key={song.id} className="surface-card overflow-hidden rounded-2xl">
                   <div
-                    className={`mt-0.5 text-xs ${
-                      active ? 'text-white/85' : 'text-[var(--color-text-muted)]'
+                    className={`flex items-center justify-between gap-3 p-4 transition ${
+                      isOpen
+                        ? 'border-b border-[var(--color-border)] bg-[var(--color-primary)]/10'
+                        : 'hover:bg-[var(--color-surface-muted)]'
                     }`}
                   >
-                    {song.titleEn}
+                    <button
+                      type="button"
+                      onClick={() => toggleSong(song.id)}
+                      className="flex min-w-0 flex-1 items-start gap-3 text-left"
+                    >
+                      <span className="font-mono-code mt-0.5 text-xs font-semibold text-[var(--color-primary)]">
+                        #{String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h2 className="font-display text-base font-bold leading-snug text-[var(--color-text)] sm:text-lg">
+                          {song.titleRk}
+                        </h2>
+                        <p className="text-sm text-[var(--color-text-muted)]">{song.titleEn}</p>
+                        <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+                          {song.performer} · {song.lyricsRk.filter((l) => l.trim()).length} lines
+                        </p>
+                      </div>
+                    </button>
+
+                    <div className="flex shrink-0 items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void handleSpeak(song.id, fullSongText)}
+                        className="btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-xl"
+                        title={isPlayingSong ? 'Stop song' : 'Recite full song'}
+                        aria-label={isPlayingSong ? 'Stop song' : 'Recite full song'}
+                      >
+                        {isPlayingSong ? (
+                          <Square className="h-4 w-4" />
+                        ) : (
+                          <Volume2 className="h-4 w-4" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleSong(song.id)}
+                        className="btn-ghost inline-flex h-9 w-9 items-center justify-center rounded-xl"
+                        aria-label={isOpen ? 'Collapse song' : 'Expand song'}
+                      >
+                        {isOpen ? (
+                          <ChevronUp className="h-5 w-5" />
+                        ) : (
+                          <ChevronDown className="h-5 w-5" />
+                        )}
+                      </button>
+                    </div>
                   </div>
-                </button>
+
+                  {isOpen && (
+                    <div className="space-y-4 p-4 sm:p-6">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-xs text-[var(--color-text-muted)]">
+                          <strong className="text-[var(--color-text)]">Source:</strong>{' '}
+                          {song.note ?? 'Mushengyezi, Appendix D'}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => void handleSpeak(song.id, fullSongText)}
+                          className="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm"
+                        >
+                          {isPlayingSong ? (
+                            <Square className="h-4 w-4" />
+                          ) : (
+                            <Volume2 className="h-4 w-4" />
+                          )}
+                          {isPlayingSong ? 'Stop Audio' : 'Recite Full Song'}
+                        </button>
+                      </div>
+
+                      <div className="overflow-hidden rounded-xl border border-[var(--color-border)]">
+                        <div className="grid grid-cols-1 border-b border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)] sm:grid-cols-2">
+                          <span>Runyankore–Rukiga (Full)</span>
+                          <span className="hidden sm:block">English Translation (Full)</span>
+                        </div>
+                        <div className="divide-y divide-[var(--color-border)]">
+                          {Array.from({
+                            length: Math.max(song.lyricsRk.length, song.lyricsEn.length),
+                          }).map((_, i) => {
+                            const rkLine = song.lyricsRk[i] ?? '';
+                            const enLine = song.lyricsEn[i] ?? '';
+                            if (!rkLine && !enLine) {
+                              return (
+                                <div
+                                  key={`${song.id}-gap-${i}`}
+                                  className="h-3 bg-[var(--color-surface-muted)]/40"
+                                />
+                              );
+                            }
+                            const lineId = `${song.id}-l-${i}`;
+                            return (
+                              <div
+                                key={lineId}
+                                className="grid grid-cols-1 gap-1 px-4 py-2.5 text-sm sm:grid-cols-2 sm:gap-4"
+                              >
+                                <div className="flex items-start justify-between gap-2 font-medium text-[var(--color-text)]">
+                                  <span>{rkLine}</span>
+                                  {rkLine && (
+                                    <button
+                                      type="button"
+                                      onClick={() => void handleSpeak(lineId, rkLine)}
+                                      className="shrink-0 rounded p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-primary)]"
+                                      title="Speak line"
+                                    >
+                                      {speakingId === lineId ? (
+                                        <Square className="h-3.5 w-3.5" />
+                                      ) : (
+                                        <Volume2 className="h-3.5 w-3.5" />
+                                      )}
+                                    </button>
+                                  )}
+                                </div>
+                                <div className="text-[var(--color-text-muted)]">{enLine}</div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </article>
               );
             })}
-            {filteredSongs.length === 0 && (
-              <p className="p-4 text-center text-sm text-[var(--color-text-muted)]">
-                No songs found.
-              </p>
-            )}
           </div>
-
-          {selectedSong && (
-            <div className="surface-card space-y-5 rounded-2xl p-6">
-              <div className="flex flex-col gap-3 border-b border-[var(--color-border)] pb-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="space-y-1">
-                  <h2 className="font-display text-2xl font-bold text-[var(--color-text)]">
-                    {selectedSong.titleRk}
-                  </h2>
-                  <p className="text-base text-[var(--color-text-muted)]">{selectedSong.titleEn}</p>
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-[var(--color-text-muted)]">
-                    <span>
-                      <strong className="text-[var(--color-text)]">Performer:</strong>{' '}
-                      {selectedSong.performer}
-                    </span>
-                    <span>
-                      <strong className="text-[var(--color-text)]">Theme:</strong>{' '}
-                      {selectedSong.theme}
-                    </span>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleSpeak(selectedSong.id, selectedSong.lyricsRk.join('. '))
-                  }
-                  className="btn-primary inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold"
-                >
-                  {speakingId === selectedSong.id ? (
-                    <Square className="h-4 w-4" />
-                  ) : (
-                    <Volume2 className="h-4 w-4" />
-                  )}
-                  {speakingId === selectedSong.id ? 'Stop Audio' : 'Recite Song'}
-                </button>
-              </div>
-
-              {selectedSong.note && (
-                <div className="surface-subtle rounded-xl p-3 text-xs leading-relaxed text-[var(--color-text-muted)]">
-                  <strong className="text-[var(--color-text)]">Cultural Note:</strong>{' '}
-                  {selectedSong.note}
-                </div>
-              )}
-
-              <div className="overflow-hidden rounded-xl border border-[var(--color-border)]">
-                <div className="grid grid-cols-1 border-b border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)] sm:grid-cols-2">
-                  <span>Runyankore–Rukiga</span>
-                  <span className="hidden sm:block">English Translation</span>
-                </div>
-                <div className="divide-y divide-[var(--color-border)]">
-                  {Array.from({
-                    length: Math.max(selectedSong.lyricsRk.length, selectedSong.lyricsEn.length),
-                  }).map((_, i) => {
-                    const rkLine = selectedSong.lyricsRk[i] ?? '';
-                    const enLine = selectedSong.lyricsEn[i] ?? '';
-                    const lineId = `${selectedSong.id}-l-${i}`;
-                    return (
-                      <div
-                        key={lineId}
-                        className="grid grid-cols-1 gap-1 px-4 py-2.5 text-sm sm:grid-cols-2 sm:gap-4"
-                      >
-                        <div className="flex items-start justify-between gap-2 font-medium text-[var(--color-text)]">
-                          <span>{rkLine}</span>
-                          {rkLine && (
-                            <button
-                              type="button"
-                              onClick={() => handleSpeak(lineId, rkLine)}
-                              className="shrink-0 rounded p-1 text-[var(--color-text-muted)] hover:bg-[var(--color-surface-muted)] hover:text-[var(--color-primary)]"
-                              title="Speak line"
-                            >
-                              {speakingId === lineId ? (
-                                <Square className="h-3.5 w-3.5" />
-                              ) : (
-                                <Volume2 className="h-3.5 w-3.5" />
-                              )}
-                            </button>
-                          )}
-                        </div>
-                        <div className="text-[var(--color-text-muted)]">{enLine}</div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+          {filteredSongs.length === 0 && (
+            <div className="surface-card rounded-2xl p-8 text-center text-sm text-[var(--color-text-muted)]">
+              No Runyankore–Rukiga songs matched &ldquo;{query}&rdquo;.
             </div>
           )}
         </div>
       )}
 
+      {/* FOLKTALES — inline accordion: full story opens IMMEDIATELY right underneath! */}
       {activeTab === 'folktales' && (
-        <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
-          <div className="surface-card max-h-[720px] space-y-1.5 overflow-y-auto rounded-2xl p-3">
+        <div className="space-y-3">
+          <p className="text-sm text-[var(--color-text-muted)]">
+            Showing <strong className="text-[var(--color-text)]">{filteredTales.length}</strong>{' '}
+            complete, unabridged folktales. Tap any folktale to read the full story immediately
+            right below its title.
+          </p>
+
+          <div className="space-y-3">
             {filteredTales.map((tale, idx) => {
-              const active = selectedTale?.id === tale.id;
+              const isOpen = expandedTaleId === tale.id;
+              const isPlayingTale = speakingId === tale.id;
+              const isPlayingTaleEn = speakingId === `${tale.id}-en`;
+              const fullRkText = `${tale.openingFormula}. ${tale.excerptRk.join(' ')}`;
+              const fullEnText = tale.storyEn.join(' ');
+              const rkWordCount = tale.excerptRk.reduce(
+                (sum, p) => sum + p.split(/\s+/).filter(Boolean).length,
+                0
+              );
+              const enWordCount = tale.storyEn.reduce(
+                (sum, p) => sum + p.split(/\s+/).filter(Boolean).length,
+                0
+              );
               return (
-                <button
-                  key={tale.id}
-                  type="button"
-                  onClick={() => setSelectedTaleId(tale.id)}
-                  className={`w-full rounded-xl p-3 text-left transition ${
-                    active
-                      ? 'bg-[var(--color-primary)] text-white shadow-sm'
-                      : 'hover:bg-[var(--color-surface-muted)] text-[var(--color-text)]'
-                  }`}
-                >
-                  <div className="text-sm font-semibold leading-snug">
-                    {idx + 1}. {tale.titleRk}
-                  </div>
+                <article key={tale.id} className="surface-card overflow-hidden rounded-2xl">
                   <div
-                    className={`mt-0.5 text-xs ${
-                      active ? 'text-white/85' : 'text-[var(--color-text-muted)]'
+                    className={`flex items-center justify-between gap-3 p-4 transition ${
+                      isOpen
+                        ? 'border-b border-[var(--color-border)] bg-[var(--color-primary)]/10'
+                        : 'hover:bg-[var(--color-surface-muted)]'
                     }`}
                   >
-                    {tale.titleEn}
-                  </div>
-                </button>
-              );
-            })}
-            {filteredTales.length === 0 && (
-              <p className="p-4 text-center text-sm text-[var(--color-text-muted)]">
-                No folktales found.
-              </p>
-            )}
-          </div>
-
-          {selectedTale && (
-            <div className="surface-card space-y-6 rounded-2xl p-6">
-              <div className="flex flex-col gap-3 border-b border-[var(--color-border)] pb-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--color-primary)]">
-                    <BookOpen className="h-3.5 w-3.5" />
-                    Ekigano — {selectedTale.openingFormula}
-                  </div>
-                  <h2 className="font-display text-2xl font-bold text-[var(--color-text)]">
-                    {selectedTale.titleRk}
-                  </h2>
-                  <p className="text-base text-[var(--color-text-muted)]">{selectedTale.titleEn}</p>
-                  <p className="text-xs text-[var(--color-text-muted)]">
-                    <strong className="text-[var(--color-text)]">Narrator:</strong>{' '}
-                    {selectedTale.performer}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleSpeak(
-                      selectedTale.id,
-                      `${selectedTale.openingFormula} ${selectedTale.excerptRk.join(' ')}`
-                    )
-                  }
-                  className="btn-primary inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold"
-                >
-                  {speakingId === selectedTale.id ? (
-                    <Square className="h-4 w-4" />
-                  ) : (
-                    <Volume2 className="h-4 w-4" />
-                  )}
-                  {speakingId === selectedTale.id ? 'Stop Reading' : 'Read Excerpt'}
-                </button>
-              </div>
-
-              <div className="card-gradient rounded-xl p-4">
-                <div className="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary)]">
-                  Moral Lesson (Eky&apos;okwega)
-                </div>
-                <p className="mt-1 text-sm font-medium text-[var(--color-text)]">
-                  {selectedTale.moral}
-                </p>
-              </div>
-
-              {selectedTale.songRefrainRk && selectedTale.songRefrainRk.length > 0 && (
-                <div className="surface-subtle space-y-3 rounded-xl p-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-sm font-bold text-[var(--color-text)]">
-                      Embedded Song Refrain
-                    </h3>
                     <button
                       type="button"
-                      onClick={() =>
-                        handleSpeak(
-                          `${selectedTale.id}-refrain`,
-                          selectedTale.songRefrainRk!.join('. ')
-                        )
-                      }
-                      className="btn-secondary inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold"
+                      onClick={() => toggleTale(tale.id)}
+                      className="flex min-w-0 flex-1 items-start gap-3 text-left"
                     >
-                      {speakingId === `${selectedTale.id}-refrain` ? (
-                        <Square className="h-3.5 w-3.5" />
-                      ) : (
-                        <Volume2 className="h-3.5 w-3.5" />
-                      )}
-                      Speak Refrain
+                      <span className="font-mono-code mt-0.5 text-xs font-semibold text-[var(--color-primary)]">
+                        #{String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--color-primary)]">
+                          <BookOpen className="h-3 w-3" />
+                          Ekigano — Full Unabridged Story
+                        </div>
+                        <h2 className="font-display text-lg font-bold leading-snug text-[var(--color-text)] sm:text-xl">
+                          {tale.titleRk}
+                        </h2>
+                        <p className="text-sm text-[var(--color-text-muted)]">{tale.titleEn}</p>
+                        <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+                          {tale.performer} · {tale.excerptRk.length} RK paras ({rkWordCount} words)
+                          · {tale.storyEn.length} EN paras ({enWordCount} words)
+                        </p>
+                      </div>
                     </button>
-                  </div>
-                  <div className="grid gap-3 text-sm sm:grid-cols-2">
-                    <div className="space-y-1 font-medium italic text-[var(--color-text)]">
-                      {selectedTale.songRefrainRk.map((line, i) => (
-                        <p key={i}>{line}</p>
-                      ))}
-                    </div>
-                    <div className="space-y-1 italic text-[var(--color-text-muted)]">
-                      {(selectedTale.songRefrainEn ?? []).map((line, i) => (
-                        <p key={i}>{line}</p>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
 
-              <div className="grid gap-6 lg:grid-cols-2">
-                <section className="space-y-3">
-                  <h3 className="font-display text-base font-bold text-[var(--color-text)]">
-                    Runyankore–Rukiga Excerpt
-                  </h3>
-                  <div className="space-y-3 text-sm leading-relaxed text-[var(--color-text)]">
-                    {selectedTale.excerptRk.map((para, i) => (
-                      <p key={i}>{para}</p>
-                    ))}
+                    <div className="flex shrink-0 items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void handleSpeak(tale.id, fullRkText)}
+                        className="btn-secondary inline-flex h-9 w-9 items-center justify-center rounded-xl"
+                        title={isPlayingTale ? 'Stop reading' : 'Read full story in Runyankore–Rukiga'}
+                        aria-label={isPlayingTale ? 'Stop reading' : 'Read full story in Runyankore–Rukiga'}
+                      >
+                        {isPlayingTale ? (
+                          <Square className="h-4 w-4" />
+                        ) : (
+                          <Volume2 className="h-4 w-4" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => toggleTale(tale.id)}
+                        className="btn-ghost inline-flex h-9 w-9 items-center justify-center rounded-xl"
+                        aria-label={isOpen ? 'Collapse folktale' : 'Expand folktale'}
+                      >
+                        {isOpen ? (
+                          <ChevronUp className="h-5 w-5" />
+                        ) : (
+                          <ChevronDown className="h-5 w-5" />
+                        )}
+                      </button>
+                    </div>
                   </div>
-                </section>
 
-                <section className="space-y-3">
-                  <h3 className="font-display text-base font-bold text-[var(--color-text)]">
-                    English Narrative
-                  </h3>
-                  <div className="space-y-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                    {selectedTale.storyEn.map((para, i) => (
-                      <p key={i}>{para}</p>
-                    ))}
-                  </div>
-                </section>
-              </div>
+                  {isOpen && (
+                    <div className="space-y-6 p-4 sm:p-6">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => void handleSpeak(tale.id, fullRkText)}
+                          className="btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm"
+                        >
+                          {isPlayingTale ? (
+                            <Square className="h-4 w-4" />
+                          ) : (
+                            <Volume2 className="h-4 w-4" />
+                          )}
+                          {isPlayingTale ? 'Stop Reading' : 'Read Full Runyankore–Rukiga Story'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void handleSpeak(`${tale.id}-en`, fullEnText)}
+                          className="btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm"
+                        >
+                          {isPlayingTaleEn ? (
+                            <Square className="h-4 w-4" />
+                          ) : (
+                            <Volume2 className="h-4 w-4" />
+                          )}
+                          {isPlayingTaleEn ? 'Stop English Audio' : 'Read English Translation'}
+                        </button>
+                      </div>
+
+                      <div className="card-gradient rounded-xl p-4">
+                        <div className="text-xs font-semibold uppercase tracking-wide text-[var(--color-primary)]">
+                          Moral Lesson (Eky&apos;okwega)
+                        </div>
+                        <p className="mt-1 text-sm font-medium text-[var(--color-text)]">
+                          {tale.moral}
+                        </p>
+                      </div>
+
+                      <div className="grid gap-6 lg:grid-cols-2">
+                        <section className="space-y-3">
+                          <h3 className="font-display text-base font-bold text-[var(--color-text)]">
+                            Full Runyankore–Rukiga Original
+                          </h3>
+                          <div className="space-y-3 text-sm leading-relaxed text-[var(--color-text)]">
+                            {tale.excerptRk.map((para, i) => (
+                              <p key={i}>{para}</p>
+                            ))}
+                          </div>
+                        </section>
+
+                        <section className="space-y-3">
+                          <h3 className="font-display text-base font-bold text-[var(--color-text)]">
+                            Full English Translation
+                          </h3>
+                          <div className="space-y-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+                            {tale.storyEn.map((para, i) => (
+                              <p key={i}>{para}</p>
+                            ))}
+                          </div>
+                        </section>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+          {filteredTales.length === 0 && (
+            <div className="surface-card rounded-2xl p-8 text-center text-sm text-[var(--color-text-muted)]">
+              No Runyankore–Rukiga folktales matched &ldquo;{query}&rdquo;.
             </div>
           )}
         </div>

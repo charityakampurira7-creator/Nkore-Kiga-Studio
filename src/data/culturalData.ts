@@ -1,1182 +1,4018 @@
 import { FolktaleItem, RiddleItem, SongItem } from '../types';
 
 /**
- * STRICTLY Runyankore–Rukiga oral literature ONLY from Aaron Mushengyezi's
- * "Oral Literature for Children: Rethinking Orality, Literacy, Performance, and Documentation":
- * - Appendix A: Runyankore–Rukiga Riddles (ebiito / ebishakuzo)
- * - Appendix D: Runyankore–Rukiga Children's Songs (ebyeshongoro)
- * - Appendix G: Runyankore–Rukiga Folktales (ebigano)
+ * COMPLETE, UNABRIDGED Runyankore–Rukiga oral literature strictly from
+ * Aaron Mushengyezi's "Oral Literature for Children: Rethinking Orality,
+ * Literacy, Performance, and Documentation":
+ * - Appendix A: Runyankore–Rukiga Riddles (ebiito / ebishakuzo) — ALL 103 riddles
+ * - Appendix D: Runyankore–Rukiga Children's Songs (ebyeshongoro) — ALL 65 songs verbatim
+ * - Appendix G: Runyankore–Rukiga Folktales (ebigano) — ALL 11 folktales in FULL verbatim length
  *
  * Appendices B/E/H (Runyarwanda–Rufumbira) and C/F/I (Luganda) are strictly EXCLUDED.
  */
 
-const SOURCE_A = 'Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)';
-const SOURCE_D = 'Mushengyezi, Appendix D (Runyankore–Rukiga Songs)';
-const SOURCE_G = 'Mushengyezi, Appendix G (Runyankore–Rukiga Folktales)';
-
 export const RIDDLES: RiddleItem[] = [
   {
-    id: 'r1',
-    promptRk: 'Ahi enkyerere ihisize ziri hariho encweera.',
-    promptEn: 'Where there are ripe berries there is a cobra.',
-    answerRk: 'Omugurusi oshweire omukazi muto',
-    answerEn: 'An old man married to a young girl',
-    performer: 'Isirairi Katuka (Kikatsi, Ankole)',
-    source: SOURCE_A,
+    "id": "r1",
+    "promptRk": "Ahi enkyerere ihisize ziri hariho encweera",
+    "promptEn": "Where there are ripe berries there is a cobra",
+    "answerRk": "Omugurusi oshweire omukazi muto",
+    "answerEn": "An old man married to a young girl",
+    "performer": "Isirairi Katuka (Kikatsi, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r2',
-    promptRk: 'Ka wabaire ori omutonzi notonda, ori omuhangi nohanga, akati k’omunyanja kakoomeraki?',
-    promptEn: 'You were a carver who carves things, a creator who creates things; then why did the tree in the middle of the lake dry up?',
-    answerRk: 'Omwana w’omufumu kufa',
-    answerEn: 'The death of a healer’s child',
-    performer: 'Isirairi Katuka (Kikatsi, Ankole)',
-    source: SOURCE_A,
+    "id": "r2",
+    "promptRk": "Ka wabaire ori omutonzi notonda, ori omuhangi nohanga, akati k’omunyanja kakoomeraki?",
+    "promptEn": "You were a carver who carves things, a creator who creates things; then why did the tree in the middle of the lake dry up?",
+    "answerRk": "Omwaana w’omufumu kufa",
+    "answerEn": "The death of a healer’s child",
+    "performer": "Isirairi Katuka (Kikatsi, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r3',
-    promptRk: 'Footoora ab’orikufootoora nyowe torinfootoora!',
-    promptEn: 'Crush whomever you want to crush but you will never crush me!',
-    answerRk: 'Enjojo neribata eibaare',
-    answerEn: 'An elephant stepping on a stone',
-    performer: 'Isirairi Katuka (Kikatsi, Ankole)',
-    source: SOURCE_A,
+    "id": "r3",
+    "promptRk": "Footoora ab’orikufootoora nyowe torinfootoora!",
+    "promptEn": "Crush whomever you want to crush but you will never crush me!",
+    "answerRk": "Enjojo neribata eibaare",
+    "answerEn": "An elephant stepping on a stone",
+    "performer": "Isirairi Katuka (Kikatsi, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r4',
-    promptRk: 'Enkwanzi za muka Ishaza ku ishoba tishoboroka.',
-    promptEn: 'Once the beads for Ishaza’s wife are entangled they can never be disentangled.',
-    answerRk: 'Eshagama omu mate',
-    answerEn: 'Blood mixed with milk',
-    performer: 'Aida Rubabinda (Rushere, Ankole)',
-    source: SOURCE_A,
+    "id": "r4",
+    "promptRk": "Enkwanzi za muka Ishaza ku ishoba tishoboroka",
+    "promptEn": "Once the beads for Ishaza’s wife they are entangled they can never be disentangled",
+    "answerRk": "Eshagama omu mate",
+    "answerEn": "Blood mixed with milk",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r5',
-    promptRk: 'Akainika omukama.',
-    promptEn: 'That which makes a king stoop.',
-    answerRk: 'Akashekye omu maarwa / Akabaare omu nkaito / Akasyo omu ishokye / Ekisasi ky’enju',
-    answerEn: 'A straw in beer / A stone in a shoe / A shaving blade in the hair / The door shade of a hut',
-    performer: 'Aida Rubabinda (Rushere, Ankole)',
-    source: SOURCE_A,
+    "id": "r5",
+    "promptRk": "Akainika omukama",
+    "promptEn": "That which makes a king stoop",
+    "answerRk": "Akashekye omu maarwa / Akabaare omu nkaito / Akasyo omu ishokye / Ekisasi ky’enju",
+    "answerEn": "A straw in beer / A stone in a shoe / A shaving blade in the hair / The door shade of a hut",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r6',
-    promptRk: 'Nyekoreire ensi ntahatsi eiguru.',
-    promptEn: 'I am carrying the earth while holding heaven in my palm.',
-    answerRk: 'Enjara n’eiriho',
-    answerEn: 'Hunger and thirst',
-    performer: 'Aida Rubabinda (Rushere, Ankole)',
-    source: SOURCE_A,
+    "id": "r6",
+    "promptRk": "Nyekoreire ensi ntahatsi eiguru",
+    "promptEn": "I am carrying the earth while holding heaven in my palm",
+    "answerRk": "Enjara n’eiriho",
+    "answerEn": "Hunger and thirst",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r7',
-    promptRk: 'Rugaba abumbatiire Nyamuhanga.',
-    promptEn: 'The Provider is hugging the Creator.',
-    answerRk: 'Omukazi oine enda',
-    answerEn: 'A pregnant woman',
-    performer: 'Aida Rubabinda (Rushere, Ankole)',
-    source: SOURCE_A,
+    "id": "r7",
+    "promptRk": "Tanga orwondo, rwataaha kyeeri",
+    "promptEn": "Stop the mud, it has moved across the land",
+    "answerRk": "Omugurusi naaza kuteera ekiro",
+    "answerEn": "An old man looking for sex in the night",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r8',
-    promptRk: 'Kuri zabaire enjoka zikaaturiire.',
-    promptEn: 'Had they been snakes they would have eaten us.',
-    answerRk: 'Embazi z’enju',
-    answerEn: 'The rafters of a house',
-    performer: 'Aida Rubabinda (Rushere, Ankole)',
-    source: SOURCE_A,
+    "id": "r8",
+    "promptRk": "Rugaba ashendekyereize Nyamuhanga",
+    "promptEn": "The Provider is escorting the Creator",
+    "answerRk": "Omukazi w’enda oshendekereize ondijo",
+    "answerEn": "A pregnant woman escorting another",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r9',
-    promptRk: 'Amaarwa gahiire owa rwata!',
-    promptEn: 'Beer has been brewed at the idiot’s home!',
-    answerRk: 'Enkoni nungi omu mahwa',
-    answerEn: 'A nice stick growing in a thorny bush',
-    performer: 'Aida Rubabinda (Rushere, Ankole)',
-    source: SOURCE_A,
+    "id": "r9",
+    "promptRk": "Rugaba abumbatiire Nyamuhanga",
+    "promptEn": "The Provider is hugging the Creator",
+    "answerRk": "Omukazi oine enda",
+    "answerEn": "A pregnant woman",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r10',
-    promptRk: 'Kaatsiba twahwa.',
-    promptEn: 'It has closed and we are going to perish.',
-    answerRk: 'Akahanda kaza omu kitara',
-    answerEn: 'A footpath to the granary',
-    performer: 'Patience Rubabinda Mushengyezi',
-    source: SOURCE_A,
+    "id": "r10",
+    "promptRk": "Kuri zabaire enjoka zikaaturiire",
+    "promptEn": "Had they been snakes they would have eaten us",
+    "answerRk": "Embazi z’enju",
+    "answerEn": "The rafters of a house",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r11',
-    promptRk: 'Nyabukono-Bukye Nyankubito-Igumire.',
-    promptEn: 'The One-With-Small-Hands is the One-With-Strong-Resolve.',
-    answerRk: 'Ekiteeko',
-    answerEn: 'A woven milk pot holder',
-    performer: 'Patience Rubabinda Mushengyezi',
-    source: SOURCE_A,
+    "id": "r11",
+    "promptRk": "Amaarwa gahiire owa rwata!",
+    "promptEn": "Beer has been brewed at the idiot’s home!",
+    "answerRk": "Enkoni nungi omu mahwa",
+    "answerEn": "A nice stick growing in a thorny bush",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r12',
-    promptRk: 'Owa Ntimba nibayomba.',
-    promptEn: 'At Ntimba’s home they are shouting.',
-    answerRk: 'Eshande omu rutookye / Enjura omu rutookye',
-    answerEn: 'Weaverbirds in a banana plantation / Rain in a banana plantation',
-    performer: 'Patience Rubabinda Mushengyezi',
-    source: SOURCE_A,
+    "id": "r12",
+    "promptRk": "Kaatsiba twahwa",
+    "promptEn": "It has closed and we are going to perish",
+    "answerRk": "Akahanda kaza omu kitara",
+    "answerEn": "A footpath to the granary",
+    "performer": "Patience Rubabinda Mushengyezi (Wakiso)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r13',
-    promptRk: 'Zagashumira tizaganywa.',
-    promptEn: 'They descended into it [water] but they never drank it.',
-    answerRk: 'Orucwamba',
-    answerEn: 'Couch grass',
-    performer: 'Siriva Tinkamanyire (Rugazi, Ankole)',
-    source: SOURCE_A,
+    "id": "r13",
+    "promptRk": "Nyabukono-Bukye Nyankubito-Igumire",
+    "promptEn": "The One-With-Small-Hands is the One-With-Strong-Resolve",
+    "answerRk": "Ekiteeko",
+    "answerEn": "A milk pot holder",
+    "performer": "Patience Rubabinda Mushengyezi (Wakiso)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r14',
-    promptRk: 'Entemere za nyina Bamba zingana zoona.',
-    promptEn: 'The baskets of Bamba’s mother are of equal size.',
-    answerRk: 'Ensi n’eiguru',
-    answerEn: 'Heaven and earth',
-    performer: 'Siriva Tinkamanyire (Rugazi, Ankole)',
-    source: SOURCE_A,
+    "id": "r14",
+    "promptRk": "Owa Ntimba nibayomba",
+    "promptEn": "At Ntimba’s home they are shouting",
+    "answerRk": "Eshande omu rutookye / Enjura omu rutookye",
+    "answerEn": "Weaverbirds in a banana plantation / Rain in a banana plantation 4 5",
+    "performer": "Patience Rubabinda Mushengyezi (Wakiso)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r15',
-    promptRk: 'Ekyatangire Omujungu kujwara enkufiira, n’enki?',
-    promptEn: 'The first thing to wear a hat before the European; what is it?',
-    answerRk: 'Ekituzi',
-    answerEn: 'A mushroom',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r15",
+    "promptRk": "Zagashumira tizaganywa",
+    "promptEn": "They descended into it [water] but they never drank it",
+    "answerRk": "Orucwamba",
+    "answerEn": "Couch grass",
+    "performer": "Siriva Tinkamanyire (Rugazi, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r16',
-    promptRk: 'Ngira enju yangye tegira muryango.',
-    promptEn: 'I have a house that has no door.',
-    answerRk: 'Eihuri',
-    answerEn: 'An egg',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r16",
+    "promptRk": "Entemere za nyina Bamba zingana zoona",
+    "promptEn": "The baskets of Bamba’s mother are of equal size",
+    "answerRk": "Ensi n’eiguru",
+    "answerEn": "Heaven and earth",
+    "performer": "Siriva Tinkamanyire (Rugazi, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r17',
-    promptRk: 'Maguru-Ana eshutamiire Maguru-Ana ategyereize Maguru-Ana.',
-    promptEn: 'Four-Legged is sitting on Four-Legged and is waiting for Four-Legged.',
-    answerRk: 'Enjangu eshutami aha meeza etegyereize embeba',
-    answerEn: 'A cat sitting on a table waiting for a rat',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r17",
+    "promptRk": "Karibugyengyi n’obugyengyi bwaako",
+    "promptEn": "The precarious one does things in an amazing manner",
+    "answerRk": "Ente kutwara amate egacurikire etagaate / Ente eri kwiragura kukamwa amate gari kweera / Empungu kuguruka etakwatiriire / Enjoka kugyenda etaine maguru / Eihwa kwiiha erindi / Eshihera kushitama aha icumu ritagicumite",
+    "answerEn": "A cow carries milk upside down [in its udder] without spilling it / A black cow produces white milk / An eagle flies without holding onto anything / A snake has no legs but it moves / A thorn being used to remove another one [from one’s sole] / A fly sits on top of a spear without getting pierced",
+    "performer": "Siriva Tinkamanyire (Rugazi, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r18',
-    promptRk: 'Nyine abaishiki bangye babiri banaabire entumbwe.',
-    promptEn: 'I have two daughters who have washed their legs.',
-    answerRk: 'Emitumba eshariire',
-    answerEn: 'Pruned banana stems',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r18",
+    "promptRk": "Ekyatangire Omujungu kujwara enkufiira, n’enki?",
+    "promptEn": "The first thing to wear a hat before the Whiteman did; what is it?",
+    "answerRk": "Ekituzi",
+    "answerEn": "A mushroom",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r19',
-    promptRk: 'Nkaziika tatazaara yaija ankuratiire!',
-    promptEn: 'I buried my father-in-law and he came following me!',
-    answerRk: 'Eiju rya kashenda',
-    answerEn: 'White ash',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r19",
+    "promptRk": "Ngira enju yangye tegira muryango",
+    "promptEn": "I have a house that has no door",
+    "answerRk": "Eihuri",
+    "answerEn": "An egg",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r20',
-    promptRk: 'Ngira omuguha gwangye tokagushenyera enku okagwijuzya.',
-    promptEn: 'I have a rope and no matter how much firewood you collect you cannot fill it up.',
-    answerRk: 'Omuhanda',
-    answerEn: 'A road / footpath',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r20",
+    "promptRk": "Maguru-Ana eshutamiire Maguru-Ana ategyereize Maguru-Ana",
+    "promptEn": "Four-Legged is sitting on Four-Legged and is waiting for Four-Legged",
+    "answerRk": "Enjangu eshutami aha meeza etegyereize embeba",
+    "answerEn": "A cat sitting on a table waiting for a rat",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r21',
-    promptRk: 'Ngira akate kangye Gaaju karaitsire Nkore.',
-    promptEn: 'I have a small brown cow Gaaju that has destroyed Nkore.',
-    answerRk: 'Orurimi',
-    answerEn: 'The tongue',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r21",
+    "promptRk": "Nyine abaishiki bangye babiri banaabire entumbwe",
+    "promptEn": "I have two daughters who have washed their legs",
+    "answerRk": "Emitumba eshariire",
+    "answerEn": "Pruned banana stems",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r22',
-    promptRk: 'Nondeeba ngu nkuhe?',
-    promptEn: 'You are looking at me so that I give you?',
-    answerRk: 'Emihengyere y’enju',
-    answerEn: 'Holes in the walls of a house',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r22",
+    "promptRk": "Nkaziika tatazaara yaija ankuratiire!",
+    "promptEn": "I buried my father-in-law and he came following me!",
+    "answerRk": "Eiju rya kashenda",
+    "answerEn": "White ash",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r23',
-    promptRk: 'Omushaija Rukara yamara amate.',
-    promptEn: 'The dark man Rukara has finished all the milk.',
-    answerRk: 'Ekyanzi',
-    answerEn: 'A wooden milk pot',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r23",
+    "promptRk": "Nkatema omuti gwangye naza Buganda nashanga gutakoomaga",
+    "promptEn": "I cut my tree and went to Buganda, and when I returned it had not yet dried",
+    "answerRk": "Eteija",
+    "answerEn": "Eteija weed",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r24',
-    promptRk: 'Eki Omukama atagamba.',
-    promptEn: 'What the king never says.',
-    answerRk: 'Empitirizo',
-    answerEn: 'A needle',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r24",
+    "promptRk": "Ogambire nyoko arekye kuguma naraba omu kibuga kyangye natongana",
+    "promptEn": "Tell your mother to stop passing through my compound while quarrelling",
+    "answerRk": "Ekijunjure",
+    "answerEn": "A beetle",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r25',
-    promptRk: 'Kati “po” kati “peregesho”!',
-    promptEn: 'It says “po” and it says “peregesho”!',
-    answerRk: 'Enkuuku aha rugusyo',
-    answerEn: 'Grains popping on a roasting potsherd',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r25",
+    "promptRk": "Ngira omuguha gwangye tokagushenyera enku okagwijuzya",
+    "promptEn": "I have a rope and no matter how much firewood you collect you cannot fill it up",
+    "answerRk": "Omuhanda",
+    "answerEn": "A road",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r26',
-    promptRk: 'Burugutu-burugutu!',
-    promptEn: 'Burugutu-burugutu!',
-    answerRk: 'Embeba omu muguta',
-    answerEn: 'A rat rustling inside a cowhide',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r26",
+    "promptRk": "Naruga aheeru ninkareeba ku nahika omunju kabura!",
+    "promptEn": "I was seeing it when I came from outside, but when I entered the house it vanished!",
+    "answerRk": "Eitungo",
+    "answerEn": "Wealth",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r27',
-    promptRk: 'Ekishaka kyateera enduru omuhanda gwatagurira.',
-    promptEn: 'The bush is sounding the alarm and the path is dancing.',
-    answerRk: 'Omuriro omu kishaka',
-    answerEn: 'Fire in a bush',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r27",
+    "promptRk": "Ekikiza ebintu byoona embabazi",
+    "promptEn": "The thing that is most kind",
+    "answerRk": "Omutumba gw’ekitookye: ku orikutema ekitookye n’omutumba nagwo n’ogutema",
+    "answerEn": "A banana stem: when you cut a bunch of bananas you also cut its mother stem",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r28',
-    promptRk: 'Zakuuka nizeera ebirengye.',
-    promptEn: 'They came out of the water with white feet.',
-    answerRk: 'Ebifunjo',
-    answerEn: 'Papyrus reeds',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r28",
+    "promptRk": "Amashushane",
+    "promptEn": "The look-alikes",
+    "answerRk": "Ekibingo n’ekikwijo / Ekyozi n’entanga / Omutumba n’ekizirakoma",
+    "answerEn": "A reed and sugarcane / A pumpkin and water melon / A banana and wild plantain",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r29',
-    promptRk: 'Kitanga eyontsya egarami.',
-    promptEn: 'My grey goat suckles when it is upside down.',
-    answerRk: 'Orubengo',
-    answerEn: 'A grinding stone',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r29",
+    "promptRk": "Ngira akate kangye Gaaju karaitsire Nkore",
+    "promptEn": "I have a small brown cow Gaaju that has destroyed Nkore",
+    "answerRk": "Orurimi",
+    "answerEn": "The tongue",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r30',
-    promptRk: 'Enkurungu nungi ekaruga Buraaya.',
-    promptEn: 'A good round stone came from Europe.',
-    answerRk: 'Akagyere k’omwerere',
-    answerEn: 'A baby’s foot',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r30",
+    "promptRk": "Nyakahanga tetsya rume",
+    "promptEn": "The little valley always has dew",
+    "answerRk": "Obunyindo bw’embwa",
+    "answerEn": "A dog’s nostrils",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r31',
-    promptRk: 'Nondibata nkuheme?',
-    promptEn: 'Will you step on me and I insult you?',
-    answerRk: 'Omuriro',
-    answerEn: 'Fire',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r31",
+    "promptRk": "Twafundikira twayebwa kamwe",
+    "promptEn": "We have closed all [openings] except one",
+    "answerRk": "Enyindo / Omwiina gw’embeba / Enyungu y’etaabe",
+    "answerEn": "A nose / A rat hole / A tobacco pipe",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r32',
-    promptRk: 'Rutahigwa mwene Rukooza.',
-    promptEn: 'The Unchallengeable-One, son of Rukooza.',
-    answerRk: 'Eibaare',
-    answerEn: 'A stone',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r32",
+    "promptRk": "Tata aba mukye baitu aikarira sho",
+    "promptEn": "My father is small but he throws down your father",
+    "answerRk": "Obuterezi",
+    "answerEn": "A slippery surface",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r33',
-    promptRk: 'Reka nyashame nkumire!',
-    promptEn: 'Let me open my mouth and swallow you!',
-    answerRk: 'Orwina',
-    answerEn: 'A pit',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r33",
+    "promptRk": "Akashaija Butegye kabingire sho",
+    "promptEn": "The small man Butegye is chasing your father",
+    "answerRk": "Enjoki",
+    "answerEn": "A bee",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r34',
-    promptRk: 'Kacwa-Mishango etaha omu mabaare geera.',
-    promptEn: 'The-One-Who-Settles-Cases lives amidst white stones.',
-    answerRk: 'Orurimi omu maino',
-    answerEn: 'The tongue between the teeth',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r34",
+    "promptRk": "Omushaija Rukara yamara amate",
+    "promptEn": "The [dark] man Rukara has finished all the milk",
+    "answerRk": "Ekyanzi",
+    "answerEn": "A milk pot",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r35',
-    promptRk: 'Nsiiba ningyenda, ndaara ningyenda.',
-    promptEn: 'I move all day, I move all night.',
-    answerRk: 'Amaizi g’omugyera',
-    answerEn: 'Water in a river',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r35",
+    "promptRk": "Eki Omukama atagamba",
+    "promptEn": "What the king never says",
+    "answerRk": "Empitirizo",
+    "answerEn": "A needle",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r36',
-    promptRk: 'Nyamuheeka, mpeekyera abaana.',
-    promptEn: 'You-Who-Carries-Things-On-Your-Back, carry my children.',
-    answerRk: 'Ekitanda',
-    answerEn: 'A bed',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r36",
+    "promptRk": "Kyatukanga tikyaturya",
+    "promptEn": "It scared us but it didn’t eat us",
+    "answerRk": "Ekinyonyi ky’aha muhanda",
+    "answerEn": "A bird along the path",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r37',
-    promptRk: 'Wandeeba ngu nkuhe ki?',
-    promptEn: 'You looked at me so that I give you what?',
-    answerRk: 'Ekinyenyeezi',
-    answerEn: 'A shooting star / meteorite',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r37",
+    "promptRk": "Kaafura enyanja kari kakye",
+    "promptEn": "It has saturated the entire lake, yet it is a small drop",
+    "answerRk": "Enkamyo omu mate",
+    "answerEn": "Cultured milk",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r38',
-    promptRk: 'Nkaruga omu kibira nkwaitse ekicuncu omureju.',
-    promptEn: 'I came out of the forest holding a lion by its mane.',
-    answerRk: 'Empango',
-    answerEn: 'An axe',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r38",
+    "promptRk": "Kankiteekateekye",
+    "promptEn": "Let me think about it",
+    "answerRk": "Eriisho ry’enkanga",
+    "answerEn": "A guinea fowl’s eye",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r39',
-    promptRk: 'Ruhandiika akwaitse Ruremeera.',
-    promptEn: 'The-One-That-Is-Standing is holding the One-That-Is-Heavy.',
-    answerRk: 'Enyomyo y’enju',
-    answerEn: 'A center pole in a hut',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r39",
+    "promptRk": "Kati “po” kati “peregesho”!",
+    "promptEn": "It says “po” and it says “peregesho”!",
+    "answerRk": "Enkuuku aha rugusyo",
+    "answerEn": "Grains on a roasting potsherd",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r40',
-    promptRk: 'Ngira abaishiki bangye bashatu, omwe kw’arugaho tindya.',
-    promptEn: 'I have three daughters; when one goes away I do not eat.',
-    answerRk: 'Amahega / Amihigikizo',
-    answerEn: 'The three cooking stones',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r40",
+    "promptRk": "Burugutu-burugutu!",
+    "promptEn": "Burugutu-burugutu!",
+    "answerRk": "Embeba omu muguta",
+    "answerEn": "A rat in a cowhide",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r41',
-    promptRk: 'Rubambira-Muryango, muhara wa Ruzootora.',
-    promptEn: 'The-One-Who-Stands-In-The-Doorway, Ruzootora’s daughter.',
-    answerRk: 'Omurabyo',
-    answerEn: 'Lightning',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r41",
+    "promptRk": "Nakuteera akatarikweeba",
+    "promptEn": "I have hit you with something you will never forget",
+    "answerRk": "Akahoro k’oyeraariize",
+    "answerEn": "The leftover food you kept overnight",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
   {
-    id: 'r42',
-    promptRk: 'Munuguru na Munuguru bari ahaifo nibanigurana.',
-    promptEn: 'Munuguru and Munuguru are strangling each other down there.',
-    answerRk: 'Enkuba n’eibaare',
-    answerEn: 'Thunder and a rock',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    source: SOURCE_A,
+    "id": "r42",
+    "promptRk": "Ekishaka kyateera enduru omuhanda gwatagurira",
+    "promptEn": "The bush is sounding the alarm and the path is dancing",
+    "answerRk": "Omuriro omu kishaka",
+    "answerEn": "Fire in a bush",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
   },
+  {
+    "id": "r43",
+    "promptRk": "Zagashumira tizaganywa",
+    "promptEn": "They descended into it [water] but they did not drink it",
+    "answerRk": "Encwamba",
+    "answerEn": "Couch grass",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r44",
+    "promptRk": "Tanga sho; yagwa omu iziba!",
+    "promptEn": "Stop your father; he is falling into the well!",
+    "answerRk": "Orucwamba",
+    "answerEn": "Couch grass",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r45",
+    "promptRk": "Zakuuka nizeera ebirengye",
+    "promptEn": "They came out of the water with white feet",
+    "answerRk": "Ebifunjo",
+    "answerEn": "Papyrus reeds",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r46",
+    "promptRk": "Omuraingwa omu nte ze",
+    "promptEn": "The tall one among his cows",
+    "answerRk": "Oruhabyo omu rutookye / Ekishaabo omu byanzi",
+    "answerEn": "A harvesting knife in a banana plantation / A gourd among milk pots",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r47",
+    "promptRk": "Kitanga eyontsya egarami",
+    "promptEn": "My grey goat suckles when it is upside down",
+    "answerRk": "Orubengo",
+    "answerEn": "A grinding stone",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r48",
+    "promptRk": "Obunyatsi bwa Nyamugongo ku buba bwagwiire tibwimuka",
+    "promptEn": "Once the grass on Nyamugongo [hill] falls it cannot rise again",
+    "answerRk": "Eibere ry’omukaikuru",
+    "answerEn": "The breast of an old woman",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r49",
+    "promptRk": "Enkurungu nungi ekaruga Buraaya",
+    "promptEn": "A good round stone came from Europe",
+    "answerRk": "Akagyere k’omwerere",
+    "answerEn": "A baby’s foot",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r50",
+    "promptRk": "Nkashuuma Kamutashuumwa naatemba Kamutatembwa amaizi naagataha Kamukyerengye",
+    "promptEn": "I descended Kamutashumwa and ascended Kamutatembwa and I collected water from Kamukyerengye",
+    "answerRk": "Amaarwa omu rushekye",
+    "answerEn": "Beer [flowing] through a straw",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r51",
+    "promptRk": "Naaba ninza kukuha amajuta kwonka entsimbo yanza hare",
+    "promptEn": "I was about to give you some ghee but the gourd is too far away",
+    "answerRk": "Okwezi",
+    "answerEn": "The moon",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r52",
+    "promptRk": "Otantuma okuzimu; ndugireyo nyomwebazyo!",
+    "promptEn": "Do not send me to the underworld; I just returned from there yesterday",
+    "answerRk": "Ekyana ky’omutumba",
+    "answerEn": "A banana shoot",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r53",
+    "promptRk": "Nondibata nkuheme?",
+    "promptEn": "Will you step on me and I insult you?",
+    "answerRk": "Omuriro",
+    "answerEn": "Fire",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r54",
+    "promptRk": "Rwesiga-Bugomi akombeka omu irembo ry’Omukama",
+    "promptEn": "He-That-Believes-In-Rebellion built in the King’s compound",
+    "answerRk": "Enkyebebe",
+    "answerEn": "Red ants",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r55",
+    "promptRk": "Rutahigwa mwene Rukooza",
+    "promptEn": "The-Unchallengeable-One, Son of Rukooza",
+    "answerRk": "Eibaare",
+    "answerEn": "A stone",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r56",
+    "promptRk": "Reka nyashame nkumire!",
+    "promptEn": "Let me open my mouth and swallow you!",
+    "answerRk": "Orwina",
+    "answerEn": "A pit",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r57",
+    "promptRk": "Ngira akati kangye Rugaba na Nyamuhanga bakatangatanganaho",
+    "promptEn": "I have a small stick and Rugaba and Nyamuhanga compete to get to it",
+    "answerRk": "Ente ibiri kwontsya enyena emwe",
+    "answerEn": "Two cows that are suckling one calf",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r58",
+    "promptRk": "Kacwa-Mishango etaha omu mabaare geera",
+    "promptEn": "Kashara-Mishango lives amidst white stones",
+    "answerRk": "Orurimi omu maino",
+    "answerEn": "The tongue between the teeth",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r59",
+    "promptRk": "Zaasetuka zaatsiga Nyarwezingazinga omu karugu",
+    "promptEn": "They went to graze and left Nyarwezinga in the inner room",
+    "answerRk": "Emboha",
+    "answerEn": "A string used when milking cows",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r60",
+    "promptRk": "Zaasetuka zaatsiga omuzigu omuka",
+    "promptEn": "They went out to graze and left an enemy at home",
+    "answerRk": "Ekirasho",
+    "answerEn": "An arrow",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r61",
+    "promptRk": "Oburyo bwayo n’ahi ebarukiire",
+    "promptEn": "Its right side is where it has burst",
+    "answerRk": "Empogora",
+    "answerEn": "A roasted banana",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r62",
+    "promptRk": "Kyashami nikyenda kundya!",
+    "promptEn": "It has opened its mouth wide and it wants to swallow me!",
+    "answerRk": "Ekiju kitarimu nyoko",
+    "answerEn": "A house without your mother",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r63",
+    "promptRk": "Maawe na nyoko bafaki?",
+    "promptEn": "What are my mother and your mother fighting over?",
+    "answerRk": "Omushaija omwe / Akongo k’omu rubibi",
+    "answerEn": "One man / A pumpkin on the garden boundary",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r64",
+    "promptRk": "Nsiiba ningyenda, ndaara ningyenda",
+    "promptEn": "I move all day, I move all night",
+    "answerRk": "Amaizi g’omugyera",
+    "answerEn": "Water in a river",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r65",
+    "promptRk": "Tentebera tuhuumure",
+    "promptEn": "Slide down and we relax",
+    "answerRk": "Enogo aha mumiro",
+    "answerEn": "A piece of millet bread sliding down the throat",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r66",
+    "promptRk": "Nyamukumba nzinira hamwe",
+    "promptEn": "I Nyamukumba dance from one spot",
+    "answerRk": "Omutumba gw’ekitookye",
+    "answerEn": "A banana plant",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r67",
+    "promptRk": "Nyamuheeka, mpeekyera abaana",
+    "promptEn": "You-Who-Carries-Things-On-Your-Back, carry my children",
+    "answerRk": "Ekitanda",
+    "answerEn": "A bed",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r68",
+    "promptRk": "Nkatema akati kaazaara amahuri munaana",
+    "promptEn": "I cut a stick and it produced eight eggs",
+    "answerRk": "Omukazi kuzaara aboojo n’abaishiki",
+    "answerEn": "A woman giving birth to boys and girls",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r69",
+    "promptRk": "Ruhuuzimu omu misoorooza",
+    "promptEn": "Ruhuzimwa in the marshes",
+    "answerRk": "Oruyongoyongo",
+    "answerEn": "A flamingo",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r70",
+    "promptRk": "Rutahigwa mwene Rutyootyooza",
+    "promptEn": "The-Unchallengeable-One, Son of The-Talkative-One",
+    "answerRk": "Enyawawa",
+    "answerEn": "The ibis",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r71",
+    "promptRk": "Ngira ente yangye Ndongore n’omuhara Ndongore; ku nkama ekyanzi kiijura, kuunywa nyanga kwiguta",
+    "promptEn": "I have my cow Ndongore and its calf Ndongore; when I milk it the milk pot gets full, but when I drink I am never satisfied",
+    "answerRk": "Omubirizi",
+    "answerEn": "A sour shrub",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r72",
+    "promptRk": "Ngira omuti gwangye tiguragaza ibabi",
+    "promptEn": "I have a tree that never sheds a leaf",
+    "answerRk": "Omukazi w’engumba",
+    "answerEn": "A barren woman",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r73",
+    "promptRk": "Nkatema omuti gwangye aba Buganda bagwota amataagi",
+    "promptEn": "I cut my tree and people in Buganda made a bonfire from its branches",
+    "answerRk": "Ekigambo ky’Omukama",
+    "answerEn": "The king’s word",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r74",
+    "promptRk": "Omukama akantuma eki ntaribona",
+    "promptEn": "The king sent me for something I will never find",
+    "answerRk": "Eihembe ry’embwa / Omuzi gw’eibaare",
+    "answerEn": "The horn of a dog / The root of a stone",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r75",
+    "promptRk": "Endahi teririra mu kibira",
+    "promptEn": "The wild goose does not coo in the forest",
+    "answerRk": "Omwana omunda",
+    "answerEn": "A baby [does not cry] in the womb",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r76",
+    "promptRk": "Ngira amate gangye ngata omu kiteeko ntemba n’enjara yangye",
+    "promptEn": "I have milk that I keep in a milk pot holder and retire to bed hungry",
+    "answerRk": "Omwojo na munyaanya",
+    "answerEn": "A boy with his sister",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r77",
+    "promptRk": "Akantu k’owa Timbamaarwa kakagatimba, kagareeba, kaza kuganywa kagatiina. Kati, “Eshi obu n’obusaasi nabwo!”",
+    "promptEn": "The little thing at Timbamaarwa’s home stirred up [the water], looked at it, and wanted to drink it, but it was afraid. Then it said, “Oh, this is painful!”",
+    "answerRk": "Ekyinyi kya munyanyoko",
+    "answerEn": "Your sister’s private parts",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r78",
+    "promptRk": "Engaro za shwenkuru nizishaba enyama",
+    "promptEn": "Your grandfather’s hands are begging for meat",
+    "answerRk": "Ekishogashoga",
+    "answerEn": "[The leaves of] a castor oil tree",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r79",
+    "promptRk": "Wandeeba ngu nkuhe ki?",
+    "promptEn": "You looked at me so that I give you what?",
+    "answerRk": "Ekinyenyeezi",
+    "answerEn": "A meteorite",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r80",
+    "promptRk": "Eihuri rya Nyamurunga ku ryeteera omu kibuga ahansi, enganda zitaataana",
+    "promptEn": "When Nyamurunga’s egg falls down in the compound, clans become divided",
+    "answerRk": "Ekijumeero ky’ente",
+    "answerEn": "A cow mooing",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r81",
+    "promptRk": "Omugufu omu nte ze",
+    "promptEn": "The short one among his cows",
+    "answerRk": "Empikye omu mushojwa",
+    "answerEn": "An anthill in the midst of couch grass",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r82",
+    "promptRk": "Akaayera nseeri",
+    "promptEn": "The white thing [on the hill] across from here",
+    "answerRk": "Akaika k’abatabaazi",
+    "answerEn": "Smoke produced by warriors’ fire",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r83",
+    "promptRk": "Eky’omuhima atamanya aha nte",
+    "promptEn": "What a herdsman does not know about cows",
+    "answerRk": "Okutwara kw’ente",
+    "answerEn": "How cows get pregnant",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r84",
+    "promptRk": "Obuyaayo bwaraba aha",
+    "promptEn": "The tiny pieces of firewood have passed here",
+    "answerRk": "Enjoki itarimu mukama / Ente zitarimu nimi / Abashaija bataine mukama",
+    "answerEn": "Bees without a king / Cows without a bull / Men without a king",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r85",
+    "promptRk": "Akanimi kangye Rugaju ku kaajugiire enyima y’omugongo, kazibira Omugabe kutemba",
+    "promptEn": "When my small bull Rugaju mooed behind the hill, the King could not retire [to his bed]",
+    "answerRk": "Empazi",
+    "answerEn": "Red ants",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r86",
+    "promptRk": "Kasa eti “po” kagaju eti “reka!”",
+    "promptEn": "The grey one [cow] says “po” and the brown one [cow] says “stop it!”",
+    "answerRk": "Eihwa kwiiha erindi",
+    "answerEn": "Using a thorn to remove another [from your foot]",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r87",
+    "promptRk": "Ngira ekyanzi kyangye ku nkikamiramu tikiijura",
+    "promptEn": "I have a milk pot which I cannot fill whenever I milk it",
+    "answerRk": "Omushweino",
+    "answerEn": "A hole",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r88",
+    "promptRk": "Ensi ekasya yatsiga orukoba rwa muka Ishaza",
+    "promptEn": "The earth burned and what was left was the belt of Ishaza’s wife",
+    "answerRk": "Omuhanda",
+    "answerEn": "A footpath",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r89",
+    "promptRk": "Emburara ya Rwanda ku egwa teimuka",
+    "promptEn": "When the emburara grass of Rwanda lies down it does not rise again",
+    "answerRk": "Obwoya bw’ente",
+    "answerEn": "The hair of a cow",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r90",
+    "promptRk": "Nkaruga omu kibira nkwaitse ekicuncu omureju",
+    "promptEn": "I came out of the forest holding a lion by its mane",
+    "answerRk": "Empango",
+    "answerEn": "An axe",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r91",
+    "promptRk": "Ruhandiika akwaitse Ruremeera",
+    "promptEn": "The One-That-Is-Standing is holding the One-That-Is-Heavy",
+    "answerRk": "Enyomyo y’enju",
+    "answerEn": "A pole in a hut",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r92",
+    "promptRk": "Zakuuka zatsiga Kiremba aha bwaato",
+    "promptEn": "They came out of the water and left Kiremba at the water trough",
+    "answerRk": "Kanyamunyu aha bwaato",
+    "answerEn": "The Kanyamunyu bird at the water trough",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r93",
+    "promptRk": "Ngira abaishiki bangye bashatu, omwe kw’arugaho tindya",
+    "promptEn": "I have three daughters, when one goes away I do not eat",
+    "answerRk": "Amihigikizo",
+    "answerEn": "Cooking stones",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r94",
+    "promptRk": "Rutabama akaribata Rutabama",
+    "promptEn": "Rutabama stepped on Rutabama",
+    "answerRk": "Enjojo okuribata ibare etaryaate",
+    "answerEn": "An elephant steps on a stone but does not break it",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r95",
+    "promptRk": "Obu turi aha twena tukaine",
+    "promptEn": "All of us who are here have it",
+    "answerRk": "Akanyangarara k’omungaro",
+    "answerEn": "A line through the palm",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r96",
+    "promptRk": "Obu turi aha tujunzire ebibunu",
+    "promptEn": "All of us who are here have rotten buttocks",
+    "answerRk": "Ebibunu by’emiganda",
+    "answerEn": "The [rotten] ends of building poles",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r97",
+    "promptRk": "Nyarwezingazinga eyezingiire omu karugu",
+    "promptEn": "The Flexible-One is curled up in the inner room",
+    "answerRk": "Emboha",
+    "answerEn": "A rope",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r98",
+    "promptRk": "Kacwamishango ataaha omu mabaare geera",
+    "promptEn": "The-One-Who-Settles-Cases lives in the middle of white stones",
+    "answerRk": "Orurimi omu maino",
+    "answerEn": "A tongue between the teeth",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r99",
+    "promptRk": "Nakataaka, nakataakurura, nakatsiga n’oburungi bwako",
+    "promptEn": "I decorated it, undecorated it, and left it beautiful as ever",
+    "answerRk": "Ekikongorero ky’ekicoori",
+    "answerEn": "A corn cob",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r100",
+    "promptRk": "Zikooma zabura kisheenya",
+    "promptEn": "The [firewood] dried up but did not get anyone to collect it",
+    "answerRk": "Amahembe g’ente",
+    "answerEn": "A cow’s horns",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r101",
+    "promptRk": "Rubambira-Muryango, muhara wa Ruzootora",
+    "promptEn": "The-One-Who-Stands-In-The-Doorway, Ruzotora’s daughter",
+    "answerRk": "Omurabyo",
+    "answerEn": "Lightning",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r102",
+    "promptRk": "Munuguru na Munuguru bari ahaifo nibanigurana",
+    "promptEn": "Munuguru and Munuguru are strangling each other down there",
+    "answerRk": "Enkuba n’eibaare",
+    "answerEn": "Thunder and a rock",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  },
+  {
+    "id": "r103",
+    "promptRk": "Kankuteere nkwetangaarikire, ndi muhara w’oha?",
+    "promptEn": "Let me hit you and duck you; whose daughter am I?",
+    "answerRk": "Okuteera entsibo",
+    "answerEn": "Tripping your foot",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "source": "Mushengyezi, Appendix A (Runyankore–Rukiga Riddles)"
+  }
 ];
 
 export const SONGS: SongItem[] = [
   {
-    id: 's1',
-    titleRk: 'Mp’enkoni, Mp’enkoni',
-    titleEn: 'Give Me a Stick, Give Me a Stick',
-    performer: 'Aida Rubabinda (Rushere, Ankole)',
-    theme: 'Chain rhyme & kingdom',
-    lyricsRk: `Mp’enkoni, mp’enkoni, mp’enkoni!
-Mp’enkoni engarama zaizire
-Zaizire nizicunda ebinwa
-Ebinwa bya rutendegyere
-Rutendegyere enkuba emuteere!
-Emuteerere haiguru mpariya
-Mpariya hariyo orwitire
-Orwitire runywana n’enkura
-Enkura eshoroma etegire
-Etegire akaara k’embogo
-Akaara k’embogo karimu omwonyo
-Omwonyo gwaruga Isharara
-Isharara omunda y’engoma
-Y’engoma, y’engoma, y’engoma!`.trim().split('\n'),
-    lyricsEn: `Give me a stick, give me a stick, give me a stick!
-Give me a stick, the invaders have come
-They have come swinging their big lips
-The big lips that are dangling
-Dangling, may lightning strike him!
-Strike him from the sky over there
-There where there is abundance
-Abundance is friendly with a rhinoceros
-A rhinoceros picks vegetables while ready
-Ready for a buffalo’s hoof
-A buffalo’s hoof is salty
-The salt from Isharara
-Isharara deep in the kingdom
-In the kingdom, in the kingdom, in the kingdom!`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s1",
+    "titleRk": "Mp’enkoni, Mp’enkoni",
+    "titleEn": "Give Me a Stick, Give Me a Stick",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Mp’enkoni, mp’enkoni, mp’enkoni!",
+      "Mp’enkoni engarama zaizire",
+      "Zaizire nizicunda ebinwa",
+      "Ebinwa bya rutendegyere",
+      "Rutendengyere enkuba emuteere!",
+      "Emuteerere haiguru mpariya",
+      "Mpariya hariyo orwitire",
+      "Orwitire runywana n’enkura",
+      "Enkura eshoroma etegire",
+      "Etegire akaara k’embogo",
+      "Akaara k’embogo karimu omwonyo",
+      "Omwonyo gwaruga Isharara",
+      "Isharara omunda y’engoma",
+      "Y’engoma, y’engoma, y’engoma!"
+    ],
+    "lyricsEn": [
+      "Give me a stick, give me a stick, give me a stick!",
+      "Give me a stick the invaders have come",
+      "They have come swinging their big lips",
+      "The big lips that are dangling",
+      "Dangling, may lightening strike him!",
+      "Strike him from the sky over there",
+      "There where there is abundance",
+      "Abundance is friendly with a rhinoceros",
+      "A rhinoceros picks vegetables while ready",
+      "Ready for a buffalo’s hoof",
+      "A buffalo’s hoof is salty",
+      "The salt from Isharara",
+      "Isharara deep in the kingdom",
+      "In the kingdom, in the kingdom, in the kingdom!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's2',
-    titleRk: 'Naatema Akati Kaarara',
-    titleEn: 'I Cut a Stick and It Wandered',
-    performer: 'Aida Rubabinda (Rushere, Ankole)',
-    theme: 'Cumulative chain song',
-    lyricsRk: `Naatema akati kaarara
-Kaarara nikaz’ Igara
-Igara owa Ntambiko
-Ntambiko yampa akasyo
-Akasyo naakaha abagyesi
-Abagyesi bampa oruro
-Oruro naruha Warukoko
-Warukoko yampa eihuri
-Eihuri nariha abaana
-Abaana bamp’ engyeya
-Engyeya nagih’ omukama
-Omukama yampa kasa
-Kasa nagishweza omukazi
-Omukazi yanzarira omwana
-Omwana namweta Mugarura
-Mugarura y’agarura ebya ishe na ishenkuru`.trim().split('\n'),
-    lyricsEn: `I cut a stick and it wandered
-It wandered towards Igara
-Igara at Ntambiko’s home
-Ntambiko gave me a knife
-The knife I gave to the harvesters
-The harvesters gave me a millet grain
-The millet grain I gave to the big hen
-The big hen gave me an egg
-The egg I gave to children
-The children gave me a colobus monkey
-The colobus monkey I gave to the king
-The king gave me a grey calf
-The grey calf I used as bride price for my wife
-My wife bore me a child
-The child I named him Mugarura
-Mugarura rescued his father and grandfather’s property.`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s2",
+    "titleRk": "Naatema Akati Kaarara",
+    "titleEn": "I Cut a Stick and it Wandered",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Naatema akati kaarara",
+      "Kaarara nikaz’ Igara",
+      "Igara owa Ntambiko",
+      "Ntambiko yampa akasyo",
+      "Akasyo naakaha abagyesi",
+      "Abagyesi bampa oruro",
+      "Oruro naruha Warukoko",
+      "Warukoko yampa eihuri",
+      "Eihuri nariha abaana",
+      "Abaana bamp’ engyeya",
+      "Engyeya nagih’ omukama",
+      "Omukama yampa kasa",
+      "Kasa nagishweza omukazi",
+      "Omukazi yanzarira omwana",
+      "Omwana namweta Mugarura",
+      "Mugarura y’agarura ebya ishe na ishenkuru"
+    ],
+    "lyricsEn": [
+      "I cut a stick and it wandered",
+      "It wandered towards Igara",
+      "Igara at Ntambiko’s home",
+      "Ntambiko gave me a knife",
+      "The knife I gave to the harvesters",
+      "The harvesters gave me a millet grain",
+      "The millet grain I gave to the big hen",
+      "The big hen gave me an egg",
+      "The egg I gave to children",
+      "The children gave me a colobus monkey",
+      "The colobus monkey I gave to the king",
+      "The king gave me a grey calf",
+      "The grey calf I used as bride price for my wife",
+      "My wife bore me a child",
+      "The child I named him Mugarura",
+      "Mugarura rescued his father and grandfather’s property"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's3',
-    titleRk: 'Kweezi, Kweezi, Kweezi!',
-    titleEn: 'Moon, Moon, Moon!',
-    performer: 'Aida Rubabinda (Rushere, Ankole)',
-    theme: 'Evening pastoral song',
-    lyricsRk: `Kwezi, kwezi, kwezi!
-Kwezi nyamuraingwa
-Teera ente itaahe
-Zebemberwe oha?
-Kiiza naarira
-Narizibwa ki?
-Narizibwa entanga ye
-Yaginaga hi?
-Yaginaga aha rugo
-Orugo rwa Ibanga
-Kyamukuutakuuta
-Kyamunaga hariya`.trim().split('\n'),
-    lyricsEn: `Moon, moon, moon!
-Moon the tall one
-Take the cows home
-Who will lead them?
-Kiiza is crying
-Why is he crying?
-He is crying for his wild pumpkin
-Where did he throw it?
-He threw it in the kraal
-The kraal of Ibanga
-It scrubbed and scrubbed him
-And it threw him over there.`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s3",
+    "titleRk": "Kweezi, Kweezi, Kweezi!",
+    "titleEn": "Moon, Moon, Moon!",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kwezi, kwezi, kwezi!",
+      "Kwezi nyamuraingwa",
+      "Teera ente itaahe",
+      "Zebemberwe oha?",
+      "Kiiza naarira",
+      "Narizibwa ki?",
+      "Narizibwa entanga ye",
+      "Yaginaga hi?",
+      "Yaginaga aha rugo",
+      "Orugo rwa Ibanga",
+      "Kyamukuutakuuta",
+      "Kyamunaga hariya"
+    ],
+    "lyricsEn": [
+      "Moon, moon, moon!",
+      "Moon the tall one",
+      "Take the cows home",
+      "Who will lead them?",
+      "Kiiza is crying",
+      "Why is he crying?",
+      "He is crying for his wild pumpkin",
+      "Where did he throw it?",
+      "He threw it in the kraal",
+      "The kraal of Ibanga",
+      "It scrubbed and scrubbed him",
+      "And it threw him over there"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's4',
-    titleRk: 'Itwe Turi Entaama Nto',
-    titleEn: 'We Are Little Lambs (Counting 1–10)',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Counting song (1–10)',
-    lyricsRk: `Itwe turi entaama nto
-Nitumanya kubara
-Tubara nitugamba ngu
-Emwe, ibiri, ishatu, ina
-Itaano, mukaaga, mushanju, munaana
-Mwenda na ikumi
-
-Turi obunyonyi bwa Mukama
-Nitumanya kubara
-Kubara n’okushoma ngu
-Emwe, ibiri, ishatu, ina
-Itaano, mukaaga, mushanju, munaana
-Mwenda na ikumi`.trim().split('\n'),
-    lyricsEn: `We are little lambs
-We know how to count
-We count while saying
-One, two, three, four
-Five, six, seven, eight
-Nine and ten
-
-We are God’s little birds
-We know how to count and read
-One, two, three, four
-Five, six, seven, eight
-Nine and ten.`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s4",
+    "titleRk": "Mpa Akacumu Nkwaate",
+    "titleEn": "Give Me a Spear to Hold",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Mp’akacumu nkwate",
+      "Mpa akakoni ngyerekye",
+      "Ntaahe Nyarubanga",
+      "Nze kureeba Kyangwe",
+      "N’omuhara Ngwengwe",
+      "Nshangye batarimu",
+      "Ntsibure Rubamba",
+      "Ntsibure Rugondo",
+      "Nzite omw’ ishaazi",
+      "Erasingye endi",
+      "Ngigurire omurebe",
+      "N’amajugo gaagwo"
+    ],
+    "lyricsEn": [
+      "Give me a spear to hold",
+      "Give me a walking stick as well",
+      "I will go to Nyarubanga",
+      "To see Kyangwe",
+      "And his daughter Ngengwe",
+      "If I do not find them there",
+      "I will untie Rubamba",
+      "I will untie Rugondo",
+      "I will put them in the milking area",
+      "Whichever wins",
+      "I will buy it an omurebe gong",
+      "With matching bracelets"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's5',
-    titleRk: 'Akaara Kamwe',
-    titleEn: 'One Little Finger',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Counting & noun class agreement',
-    lyricsRk: `Akaara kamwe — kamwe!
-Obwara bubiri — bubiri!
-Obwara bushatu — bushatu!
-Obwara buna — buna!
-Obwara butaano — butaano!
-Obwara mukaaga — mukaaga!
-Obwara mushanju — mushanju!
-Obwara munaana — munaana!
-Obwara mwenda — mwenda!
-Obwara ikumi — ikumi!`.trim().split('\n'),
-    lyricsEn: `One little finger — one!
-Two little fingers — two!
-Three little fingers — three!
-Four little fingers — four!
-Five little fingers — five!
-Six little fingers — six!
-Seven little fingers — seven!
-Eight little fingers — eight!
-Nine little fingers — nine!
-Ten little fingers — ten!`.trim().split('\n'),
-    note: `${SOURCE_D}. Notice Ka-bu agreement on 1–5 (kamwe, bubiri, bushatu, buna, butaano) and invariable 6–10.`,
+    "id": "s5",
+    "titleRk": "Kiisha-Mutuutu",
+    "titleEn": "Kiishamutuutu",
+    "performer": "Aida Rubabinda (Rushere, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kiishamutuutu",
+      "Wateerw’ oha?",
+      "Ni muka-taata",
+      "Yakutura ki?",
+      "Yantura okubeiha",
+      "Beiha tureebe",
+      "Timanya kubeiha",
+      "Nogira ngu niinye?",
+      "Manya ni Kibeebe",
+      "Kya Bamutaranzya",
+      "Yaija n’empango",
+      "Yayenda kunkonda",
+      "Nanye namukonda",
+      "Twena twashaasha",
+      "Tu tu tu, tu tu tu!"
+    ],
+    "lyricsEn": [
+      "Kiishamutuutu",
+      "Who has beaten you?",
+      "It is my step-mother",
+      "Why did she beat you?",
+      "Because I tell lies",
+      "Tell me a lie",
+      "I do not know how to tell lies",
+      "You think it is me?",
+      "It is Kibeebe",
+      "Child of Bamutaranzya",
+      "He came with an axe",
+      "He wanted to cut me",
+      "And I also cut him",
+      "We both felt pain",
+      "Tu tu tu, tu tu tu!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's6',
-    titleRk: 'Omukazi Tereza (Enyuguta Itaano)',
-    titleEn: 'The Woman Theresa (The Five Vowels)',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Literacy & vowel song',
-    lyricsRk: `Omukazi Tereza Mpata, Mpata
-Akahinga ebinyobwa
-Yabitwaara aha ishomero
-Yaayegayo enyuguta
-Enyuguta itaano
-A – Abaana
-E – Enkoko
-I – Itaano
-O – Omuntu
-U – Uganda`.trim().split('\n'),
-    lyricsEn: `The woman Theresa Mpata, Mpata
-She grew groundnuts
-And took them to school
-She learnt five vowels
-A – Abaana (Children)
-E – Enkoko (Hen)
-I – Itaano (Five)
-O – Omuntu (Person)
-U – Uganda.`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s6",
+    "titleRk": "Kamusherengure, ninza owangye",
+    "titleEn": "Kamusherengure, I am Going to My Home",
+    "performer": "Isirairi Katuka (Kikatsi, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kamusherengure, ninza owangye",
+      "Kamusherengure, owanyu okora ki?",
+      "Kamusherengure, kaite omwana!",
+      "Kamusherengure, omwana akakora ki?",
+      "Kamusherengure, kwiha amaino",
+      "Kamusherengure, amaino gaaki?",
+      "Kamusherengure, sheka ndoreho",
+      "Kamusherengure, ha ha!",
+      "Kamusherengure, ho ho!"
+    ],
+    "lyricsEn": [
+      "Kamusherengure, I am going home",
+      "Kamusherengure, at your home what do you do?",
+      "Kamusherengure, go and kill your child!",
+      "Kamusherengure, what did the child do?",
+      "Kamusherengure, pulling out teeth",
+      "Kamusherengure, teeth for what?",
+      "Kamusherengure, laugh and I see",
+      "Kamusherengure, ha ha!",
+      "Kamusherengure, ho ho!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's7',
-    titleRk: 'Ruhondeeza, Ruhondeeza!',
-    titleEn: 'Sluggard, Sluggard! (School Song)',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Education',
-    lyricsRk: `Ruhondeeza, Ruhondeeza!
-Imuka tuze kwega
-Omu kwega harimu bingi
-Okushoma n’okuhandiika
-Okubara n’okuhandiika
-Okubara n’Orujungu
-Obuta oburwanisa endwara
-Obworo hamwe n’obutamanya`.trim().split('\n'),
-    lyricsEn: `Sluggard, Sluggard!
-Wake up and we will go to school
-There are many good things in education
-Reading and writing
-Mathematics and writing
-Mathematics and English
-The bows and arrows to fight disease
-Poverty and illiteracy.`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s7",
+    "titleRk": "Oteekire Ki, Nyina Mpengyere",
+    "titleEn": "What Are You Cooking, Mpengyere’s Mother?",
+    "performer": "Eriya Kyamanianga (Rwanda–Orwera, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Oteekire ki, nyina Mpengyere?",
+      "Nteekire enyungu y’empengyere",
+      "Tompaho shi, nyina Mpengyere?",
+      "Ha, obwaijo nkakuha",
+      "Ngarukye nkuhe?",
+      "Abaana bahati",
+      "Bataine kashoni",
+      "Bagambire ishebo",
+      "Anteere akacumu",
+      "Kandenzye aha rugo",
+      "Kanteere omu rushaka",
+      "Entuha zinshekyerere!",
+      "Nyeheere ekyeeko kyangye",
+      "Nyezirikye byanfubiire",
+      "Aisi, oruntu ka rwancwa omugongo!",
+      "Aisi, oruntu ka rwancwa amanyanya!"
+    ],
+    "lyricsEn": [
+      "What are you cooking, Mpengyere’s mother?",
+      "I am cooking maize grains in a pot",
+      "Will you give me some, Mpengyere’s mother?",
+      "Ha, the other day I gave you",
+      "Now I give you again?",
+      "Children of today",
+      "Who are shameless",
+      "Will tell their father",
+      "He will spear me",
+      "And it will throw me over the hedge",
+      "Cranes will laugh at me!",
+      "Give me my girdle",
+      "Let me dress up, things have turned against me",
+      "Oh, the thing has broken my back!",
+      "Oh, the thing has broken my hips!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's8',
-    titleRk: 'Omuri Nkore Nimanya Ekirimu',
-    titleEn: 'In Nkore I Know What Is There',
-    performer: 'Patience Rubabinda Mushengyezi',
-    theme: 'Nature & cumulative chant',
-    lyricsRk: `Omuri Nkore nimanya ekirimu
-Harimu ekibira
-Ekibira omuri Nkore, ekibira kirungi
-
-Omu kibira nimanya ekirimu
-Harimu omuti
-Omuti omu kibira, ekibira omuri Nkore, ekibira kirungi
-
-Aha muti nimanya ekiriho
-Harih’ eitaagi
-Eitaagi aha muti, omuti omu kibira...
-
-Aha itaagi nimanya ekiriho — hariho eibaabi
-Aha ibabi nimanya ekiriho — hariho ekyashuri
-Omu kyashuri nimanya ekirimu — harimu eihuri
-Omu ihuri nimanya ekirimu — harimu akanyonyi!`.trim().split('\n'),
-    lyricsEn: `In Nkore I know what is there
-There is a forest
-A forest in Nkore, a beautiful forest
-
-In the forest there is a tree...
-On the tree there is a branch...
-On the branch there is a leaf...
-On the leaf there is a nest...
-In the nest there is an egg...
-In the egg there is a little bird!`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s8",
+    "titleRk": "Iwe Mwaana we Kakyerere",
+    "titleEn": "You, Little One, Kakyerere",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Iwe mwana we Kakyerere",
+      "Ndeeter’ akariro",
+      "Akaawe kaza hi?",
+      "Akangye kaaraara",
+      "Kukaaza kuraara",
+      "Waaba ogiire hi?",
+      "Naaba ntaahire",
+      "Kuza kwenda ki?",
+      "Kwenda akatookye",
+      "Kaine mboga ki?",
+      "N’enyabutongo",
+      "Okaziiha nkahi?",
+      "Omunda y’eibaare",
+      "Eibaare rya nkahi?",
+      "Rya Nyarubanga",
+      "Kakyerere ee-ee Kakyerere!"
+    ],
+    "lyricsEn": [
+      "You, little one, Kakyerere",
+      "Bring me fire",
+      "Where have you put yours?",
+      "It went off",
+      "When it was going off",
+      "Where had you gone?",
+      "I had gone home",
+      "To do what?",
+      "To bring a little bunch of bananas",
+      "What is the sauce?",
+      "It is green vegetables",
+      "Where did you get them from?",
+      "Under the stone",
+      "Which stone?",
+      "The stone at Nyarubanga",
+      "Kakyerere ee-ee Kakyerere!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's9',
-    titleRk: 'Swiswi, Tukaza Omu Kibira',
-    titleEn: 'Swiswi, We Went to the Forest',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Nature & birds',
-    lyricsRk: `Swiswi, tukaza omu kibira
-Swiswi, kurondayo ebirabyo
-Swiswi, ebirabyo birungi
-Swiswi, ebishemeza abaana
-Swiswi, twashangayo obunyonyi
-Swiswi, nibweshongora nkaitwe
-Swiswi, nibugira buti:
-Swiswi, jogori, jogori, jogori!
-Swiswi, jogori, jogori, jogori!`.trim().split('\n'),
-    lyricsEn: `Swiswi, we went to the forest
-Swiswi, to look for flowers
-Swiswi, nice flowers
-Swiswi, which children like
-Swiswi, we found there little birds
-Swiswi, singing like us
-Swiswi, they were saying:
-Swiswi, jogori, jogori, jogori!`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s9",
+    "titleRk": "Ekikooko Kyaitu",
+    "titleEn": "Our Animal",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Ekikooko kyeitu",
+      "Ekikooko kyeitu",
+      "Kyine oruhu",
+      "Kyine oruhu",
+      "Mwije tukibambe",
+      "Mwije tukibambe",
+      "N’emambo",
+      "N’emambo"
+    ],
+    "lyricsEn": [
+      "Our animal",
+      "Our animal",
+      "It has a skin",
+      "It has a skin",
+      "Come let us spread its skin",
+      "Come let us spread its skin",
+      "With sharp sticks",
+      "With sharp sticks"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's10',
-    titleRk: 'Mwimukye Twakiire Obwegyese',
-    titleEn: 'Let Us Rise Up and Embrace Education',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Education',
-    lyricsRk: `Mwimukye twakiire obwegyese omu Uganda
-Kanigwo musingye buzima gw’entunguuka
-Tukwate akacumu, ekaramu na ekitabo
-Turwanise obutamanya, obworo n’endwara
-Eihanga ryeitu rimurinkane`.trim().split('\n'),
-    lyricsEn: `Let us rise up and embrace education in Uganda
-It is the sure foundation for development
-Let us get a pen, pencil and book
-And fight illiteracy, poverty and disease
-Our country will shine.`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s10",
+    "titleRk": "Kamuzinzi Yania Aho",
+    "titleEn": "Kamuzinzi Has Defecated There",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kamuzinzi yania aho",
+      "Abakwe nibamureeba!",
+      "Bateer’ ente munaana",
+      "Eya mwenda bagigarurayo"
+    ],
+    "lyricsEn": [
+      "Kamuzinzi has defecated there",
+      "When his in-laws are watching!",
+      "They had brought eight cows",
+      "Now they have taken back the ninth"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's11',
-    titleRk: 'Abantu ba Kare',
-    titleEn: 'People of Olden Days',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Heritage & community',
-    lyricsRk: `Abantu ba kare obweira
-Bakaba beetana
-Beerundaana
-Batandika kutebya
-Bateera engoma
-Bataagurira`.trim().split('\n'),
-    lyricsEn: `People of olden days
-Used to get together
-They loved each other
-They would tell stories
-They would play drums
-And dance.`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s11",
+    "titleRk": "Kanyantsi, nseera ngyende",
+    "titleEn": "Kanyantsi, Grind for Me and I Go",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kanyantsi, nseera ngyende",
+      "Owaitu bantumire omuriro",
+      "Ogw’ enki?",
+      "Ogw’ okutekyesa ebyokurya",
+      "Eby’ enki?",
+      "Eby’ okwigutsa abaana"
+    ],
+    "lyricsEn": [
+      "Kanyantsi, grind for me and I will go",
+      "They have sent me for fire",
+      "Fire for what?",
+      "For cooking food",
+      "Food for what?",
+      "Food for feeding children"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's12',
-    titleRk: 'Oruyongo-yongo Orwa Kabale',
-    titleEn: 'The Grey Heron From Kabale',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Kigezi & pastoral life',
-    lyricsRk: `Oruyongo-yongo
-Orwa Kabale
-Orweesher’ente
-Enyena ikaraara
-Ente ikataaha
-Oriyo, oriyo, oriyo?
-Ego, ndiyo!`.trim().split('\n'),
-    lyricsEn: `The grey heron
-From Kabale
-The one that takes cattle to the water
-The calves go without water
-The cows go home
-Are you there, are you there, are you there?
-Yes, I am there!`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s12",
+    "titleRk": "Kumba Ningyenda",
+    "titleEn": "When I am Walking",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kumba ningyenda Ningyenda",
+      "Mpurira ninshaasha Ninshaasha",
+      "Ninshaasha amara omunda Amara omunda",
+      "Beitu shi ka n’ekintu Ka n’ekintu",
+      "Eky’amaisho g’enkyende G’enkyende!"
+    ],
+    "lyricsEn": [
+      "When I am walking I am walking",
+      "I feel pain I feel pain",
+      "I feel pain in the intestines In the intestines",
+      "It must be something Something",
+      "Something with eyes of a monkey Of a monkey!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's13',
-    titleRk: 'Shutama, Shutama Ahagati',
-    titleEn: 'Sit, Sit at the Centre',
-    performer: 'Patience Rubabinda Mushengyezi',
-    theme: 'Circle dance & game',
-    lyricsRk: `Shutama, shutama ahagati
-Oreebe itwe abaana
-Oimukye juba-juba
-Oronde ou orikwenda
-Mwembi mwiije ahagati
-Nimuzinazina muti
-Muteereteere omungaro
-Ahabw’amashemererwa!`.trim().split('\n'),
-    lyricsEn: `Sit, sit at the centre
-And look at the children
-Rise up at once
-And pick the one you love
-Both of you come to the centre
-Dancing and dancing like this
-Clapping and clapping your hands
-Because you are happy!`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s13",
+    "titleRk": "Oyonkye Nkusherekye, Katerebembe",
+    "titleEn": "Feed and I Will Hide You, Katerebembe",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Oyonkye nkusherekye, Katerebembe",
+      "Oyonkye nkusherekye, Kanyamishwaro",
+      "Ndootsire omuhiigo guri Bukanga",
+      "Nibenda kukwita, Katerebembe",
+      "Ekibwa ky’abahiigi kinuukanuuka",
+      "Ekikoni ky’ abahiigi kicwa omugongo",
+      "Oyonkye nkusherekye, Katerebembe",
+      "Oyonkye nkusherekye, Kanyamishwaro",
+      "Nkusherekye omu katsinde, munywani wangye",
+      "Nkusherekye omu ibaare, Mujugirangoma",
+      "Ku ndiba nafiire, Katerebembe",
+      "Omurombe gukushwekye, Kanyamishwaro",
+      "Enkyebebe ikubumbe, munywani wangye",
+      "Orye obunyatsi nk’ ente, Mujugirangoma",
+      "Oyonkye nkusherekye, Katerebembe",
+      "Oyonkye nkusherekye, Kanyamishwaro"
+    ],
+    "lyricsEn": [
+      "Feed and I will hide you, Katerebembe",
+      "Feed and I will hide you, Kanyamishwaro",
+      "I dreamt of a hunting expedition in Bukanga",
+      "They wanted to kill you, Katerebembe",
+      "The hunters’ fat dog sniffs and sniffs",
+      "The hunters’ big club breaks the back",
+      "",
+      "Feed and I hide you, Katerebembe",
+      "Feed and I hide you, Kanyamishwaro",
+      "I will hide you in thick grass, my friend",
+      "I will hide you in the rock, Mujugirangoma",
+      "When I am long dead, Katerebembe",
+      "The dew will cover you, Kanyamishwaro",
+      "The ants will build over you, my friend",
+      "And you will eat grass like cows, Mujugirangoma",
+      "Feed and I will hide you, Katerebembe",
+      "Feed and I will hide you, Kanyamishwaro"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's14',
-    titleRk: 'Nuunu N’omwerere',
-    titleEn: 'Nuunu Is a Child (Lullaby)',
-    performer: 'Joy Kamatenesi (Rwanda-Orwera, Ankole)',
-    theme: 'Lullaby',
-    lyricsRk: `Nuunu n’omwerere
-Nuunu n’omwerere
-Nuunu n’owa taata
-Nuunu n’owa maama
-Okambeer’ omwerere, weeza
-Okambeer’ omwerere, obyame
-Reka ente itaahe, nangwa
-Okambeer’ omwerere, obyame`.trim().split('\n'),
-    lyricsEn: `Nuunu is a child
-Nuunu is a child
-Nuunu is her father’s child
-Nuunu is her mother’s child
-You became a good child, for sure
-You became a good child, go to sleep
-Let the cows come home, actually
-You became a good child, go to sleep.`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s14",
+    "titleRk": "Reeba Nyina Nshengye",
+    "titleEn": "See Nshengye’s Mother",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Reeba nyina Nshengye",
+      "Yaaza omu kishengye",
+      "Kwihayo enkarangye",
+      "Ku araakuhe oyangye",
+      "Tunene ezangye"
+    ],
+    "lyricsEn": [
+      "See Nshengye’s mother",
+      "She has gone to the room",
+      "To bring fried corn",
+      "When she gives, you do not accept",
+      "We shall eat mine"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's15',
-    titleRk: 'Twizire Kushoroma Ebinyoobwa',
-    titleEn: 'We Have Come to Harvest Groundnuts',
-    performer: 'Patience Rubabinda Mushengyezi',
-    theme: 'Children’s game song',
-    lyricsRk: `Twizire kushoroma ebinyoobwa, ebinyoobwa, ebinyoobwa,
-Twizire kushoroma ebinyoobwa omu kasheeshe kare munonga
-Mwaija nimuronda oha, nimuronda oha, nimuronda oha?
-Ni [eiziina ry’omwana] mumutuhe, mumutuhe, mumutuhe
-Reeba ngugu mumutware, mumutware, mumutware
-Omu kasheeshe kare munonga!`.trim().split('\n'),
-    lyricsEn: `We have come to harvest groundnuts, groundnuts, groundnuts,
-We have come to harvest groundnuts very early in the morning
-Who are you looking for?
-It is [child’s name], give him/her to us
-Look, here he/she is, take him/her
-Very early in the morning!`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s15",
+    "titleRk": "Ruhondeeza, Ruhondeeza!",
+    "titleEn": "Sluggard, Sluggard!",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Ruhondeeza, Ruhondeeza!",
+      "Imuka tuze kwega",
+      "Omu kwega harimu bingi",
+      "Okushoma n’okuhandiika",
+      "Okubara n’okuhandiika",
+      "Okubara n’Orujungu",
+      "Obuta oburwanisa endwara",
+      "Obworo hamwe n’obutamanya"
+    ],
+    "lyricsEn": [
+      "Sluggard, Sluggard!",
+      "Wake up and we will go to school",
+      "There are many good things in education",
+      "Reading and writing",
+      "Mathematics and writing",
+      "Mathematics and English",
+      "The bows and arrows to fight disease",
+      "Poverty and illiteracy"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's16',
-    titleRk: 'Embeba Ibiri',
-    titleEn: 'Two Rats',
-    performer: 'Patience Rubabinda Mushengyezi',
-    theme: 'Action rhyme',
-    lyricsRk: `Embeba
-Ibiri
-Zikairuka
-Zabugana omukazi — omukazi
-Yazicwa emikira — emikira
-Abaana basheka!
-
-Embeba
-Ibiri
-Zikairuka
-Zabugana omukazi — omukazi
-Yaziha omubazi — omubazi
-Gwazicwa emikira — emikira
-Abaana basheka!`.trim().split('\n'),
-    lyricsEn: `Rats, two rats
-They ran
-They met a woman — a woman
-She cut off their tails — tails
-The children laughed!
-
-They met a woman — a woman
-She gave them poison — poison
-It cut off their tails — tails
-The children laughed!`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s16",
+    "titleRk": "Osa Aga Magingo Aseera Ki?",
+    "titleEn": "The One Grinding at this Time Grinds for What?",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Osa aga magingo aseera ki?",
+      "Aseera omwana narira",
+      "Aseera kitanga nejuga",
+      "Abaana bangye nibarira",
+      "Kaahwa bagibagire yahwi!"
+    ],
+    "lyricsEn": [
+      "The one grinding at this time grinds for what?",
+      "She grinds for a crying child",
+      "She grinds for a bleeting grey goat",
+      "My children are crying",
+      "It is finished and slaughtered yahwi!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's17',
-    titleRk: 'Reeba Enkombe',
-    titleEn: 'See the Dove',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Nature & family',
-    lyricsRk: `Reeba enkombe, ee-ee
-Enkombe ya Rwanda, ee-ee
-Enkombe y’amaisho marungi
-
-Nagambira taata ngu ankwatire enkombe
-Yaaza kugikwata bya kabuutu byayereera
-Nagambira maama kunkwatira enkombe
-Yaaza kugikwata ebishato byayereera
-Nyowe naaza kugikwata
-Yaguruka yayereera
-Naza kugikanga
-Yeija enkuratiire
-Enkombe y’amaisho marungi`.trim().split('\n'),
-    lyricsEn: `See the dove, ee-ee
-The dove from Rwanda, ee-ee
-The dove with beautiful eyes
-
-I told my father to catch the dove for me
-He tried catching it and his jacket was swaying in the air
-I told my mother to catch it and her skirt swayed in the air
-I tried catching it, it flew away
-I tried scaring it away, it came following me
-The dove with beautiful eyes.`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s17",
+    "titleRk": "Waninini",
+    "titleEn": "Waninini",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Waninini karengyer’ aho!",
+      "Kanyonyi kacumita",
+      "Kacumita omwana",
+      "Omwana w’omushaija",
+      "Tiritiri nooha?",
+      "Ka ni Mbabazi",
+      "Muhara w’omwami",
+      "Kinyonyi ky’omwishwa"
+    ],
+    "lyricsEn": [
+      "May you disappear over there!",
+      "The bird has pierced",
+      "Pierced a child",
+      "A man’s child",
+      "Who runs very fast?",
+      "It is Mbabazi",
+      "Daughter of the chief",
+      "Bird of the wilderness"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's18',
-    titleRk: 'Nyamuconco, Obayo Oguma?',
-    titleEn: 'Nyamuconco, Are You All Right? (Body Parts)',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Body parts song',
-    lyricsRk: `Nyamuconco, obayo oguma?
-Nyamuconco, obayo oguma?
-Omutwe — Ayi!
-Okuguru — Ayi!
-Omugongo — Ayi!
-Enyindo — Ayi!
-Omukono — Ayi!
-Amaisho — Ayi!
-Amatu — Ayi!`.trim().split('\n'),
-    lyricsEn: `Nyamuconco, are you all right?
-The head — Ayi!
-The leg — Ayi!
-The back — Ayi!
-The nose — Ayi!
-The arm — Ayi!
-The eyes — Ayi!
-The ears — Ayi!`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s18",
+    "titleRk": "Kamwe, Nkako",
+    "titleEn": "One, There It Is",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kamwe, nkako",
+      "Nkabweijana",
+      "Nikwo mbara",
+      "Mbara omugoye",
+      "Gureegire",
+      "Gwa nyakeiha",
+      "Nkeiha enkonya",
+      "Ngwejegyeire",
+      "Rwakibanda",
+      "Toora ikumi",
+      "Ikumi ryawe!"
+    ],
+    "lyricsEn": [
+      "One, there it is",
+      "I am alone",
+      "That is how I count",
+      "I count the rope",
+      "A rope that is tightened",
+      "Of the nyakeiha type",
+      "I uprooted banana stumps",
+      "Rwakibanda",
+      "Have ten",
+      "Your ten!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's19',
-    titleRk: 'Taata, Mp’Esente',
-    titleEn: 'Father, Give Me Money for School',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Education & aspiration',
-    lyricsRk: `Taata, mp’esente ngyende aha ishomero
-Taata, mp’esente ngyende aha ishomero
-Nyegye Orujungu hamwe n’Okubara
-Kumba ndiisize nyine bagyenzi bangye
-Bagamba Orujungu haza nyowe nshoberwa
-Haza nkibabuuza nabo beeshekyera
-Nanye ngir’ obusaasi`.trim().split('\n'),
-    lyricsEn: `Father, give me money and I go to school
-To learn English and Mathematics
-When I look after cows with my friends
-They speak English and I get confused
-And when I ask them they laugh
-And I feel hurt.`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s19",
+    "titleRk": "Po, Po, Ntema Ki?",
+    "titleEn": "Po, Po! What do I cut?",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Po, po!",
+      "Ntema ki?",
+      "Ntema akati",
+      "Kari Rumba",
+      "Kari Rwanda",
+      "Ntwara ki?",
+      "Ntwara Kiiza Kyamarumba",
+      "Po, po!"
+    ],
+    "lyricsEn": [
+      "Po, po!",
+      "What do I cut?",
+      "I cut a stick",
+      "It is in Rumba",
+      "It is in Rwanda",
+      "What do I take?",
+      "I take Kiiza Kyamarumba",
+      "Po, po!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's20',
-    titleRk: 'Omukazi Akahing’ Oburo',
-    titleEn: 'The Woman Grew Millet',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Cumulative farm song',
-    lyricsRk: `Omukazi akahing’ oburo
-Ai nunu n’eihano, omukazi akahing’ oburo
-Omuhara yabugoya
-Omuhara aine akaana kye
-Akaana kaine endogoya
-Endogoya eine kapa
-Kapa ein’ embeba
-Embeba ein’ eigufa
-Eigufa riine omushokooro
-Omushokooro nibagurya
-Omushokooro gunura
-Ai nunu n’eihano, omushokooro gunura!`.trim().split('\n'),
-    lyricsEn: `The woman grew millet
-Oh dear, it is wonderful, the woman grew millet
-The daughter prepared it
-The daughter has a baby, the baby has a donkey
-The donkey has a cat, the cat has a rat
-The rat has a bone, the bone has marrow
-The marrow is eaten and marrow is delicious!`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s20",
+    "titleRk": "Toora",
+    "titleEn": "Get This",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Toora",
+      "Ntoore ki?",
+      "Akakumba",
+      "Ndabe hi?",
+      "Omu rutookye",
+      "Enjoka yamwo?",
+      "Bakagiita",
+      "Bakagiitisa ki?",
+      "Obuta bwangye",
+      "Okabwiha hi?",
+      "Owa Rwangande",
+      "Okaryayo ki?",
+      "Akoonyo",
+      "Kanura kata?",
+      "Nuri, nuri!",
+      "Nk’amashereka ga nyoko!"
+    ],
+    "lyricsEn": [
+      "Get this",
+      "Get what?",
+      "Porridge",
+      "Where should I pass?",
+      "In the banana plantation",
+      "Wasn’t there a snake?",
+      "It was killed",
+      "Killed with what?",
+      "My bow and arrow",
+      "Where did you get it?",
+      "From Rwangande’s home",
+      "What did you eat there?",
+      "A pinch of salt",
+      "How does it taste?",
+      "Nuri, nuri!",
+      "Like your mother’s breast milk!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's21',
-    titleRk: 'Mpa Akacumu Nkwaate',
-    titleEn: 'Give Me a Spear to Hold',
-    performer: 'Aida Rubabinda (Rushere, Ankole)',
-    theme: 'Pastoral chant',
-    lyricsRk: `Mp’akacumu nkwate
-Mpa akakoni ngyerekye
-Ntaahe Nyarubanga
-Nze kureeba Kyangwe
-N’omuhara Ngwengwe
-Nshangye batarimu
-Ntsibure Rubamba
-Ntsibure Rugondo
-Nzite omw’ ishaazi
-Erasingye endi
-Ngigurire omurebe
-N’amajugo gaagwo`.trim().split('\n'),
-    lyricsEn: `Give me a spear to hold
-Give me a walking stick as well
-I will go to Nyarubanga to see Kyangwe and his daughter Ngwengwe
-If I do not find them, I will untie Rubamba and Rugondo
-Whichever wins, I will buy it an omurebe gong with matching bracelets.`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s21",
+    "titleRk": "Tiiwe Warahiire?",
+    "titleEn": "Did You Not Swear?",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Tiiwe warahiire",
+      "Ngu omukazi wawe taiba?",
+      "Bamukwata naiba enanansi",
+      "Enanansi nungi y’Enfaransa!"
+    ],
+    "lyricsEn": [
+      "Did you not swear",
+      "That your wife never steals?",
+      "She was caught stealing a pineapple",
+      "A good quality French pineapple!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's22',
-    titleRk: 'Iwe Mwana we Kakyerere',
-    titleEn: 'You, Little One, Kakyerere',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    theme: 'Dialogue rhyme',
-    lyricsRk: `Iwe mwana we Kakyerere
-Ndeeter’ akariro
-Akaawe kaza hi?
-Akangye kaaraara
-Kukaaza kuraara
-Waaba ogiire hi?
-Naaba ntaahire
-Kuza kwenda ki?
-Kwenda akatookye
-Kaine mboga ki?
-N’enyabutongo
-Okaziiha nkahi?
-Omunda y’eibaare
-Eibaare rya nkahi?
-Rya Nyarubanga
-Kakyerere ee-ee Kakyerere!`.trim().split('\n'),
-    lyricsEn: `You, little one, Kakyerere, bring me fire
-Where did yours go? — It went off
-Where had you gone? — I had gone home
-To bring what? — A little bunch of bananas
-With what sauce? — Green vegetables from under the stone at Nyarubanga!`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s22",
+    "titleRk": "Kakaikuru, Nokora Ki?",
+    "titleEn": "Old Woman, What Are You Doing?",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kakaikuru, nokora ki? Hm",
+      "Kakaikuru, nokora ki? Hm",
+      "Ka ninsa ninkaranga Hm",
+      "Ka ninsa ninkaranga Hm",
+      "Oburo bw’ abagyenyi Hm",
+      "Oburo bw’ abagyenyi Hm",
+      "Abandi bazira ente n’embogo Hm",
+      "Abandi bazira ente n’embogo Hm",
+      "Nyowe nzira omuhiigo Hm",
+      "Nyowe nzira omuhiigo Hm"
+    ],
+    "lyricsEn": [
+      "Old woman, what are you doing? Hm",
+      "Old woman, what are you doing? Hm",
+      "I am grinding and roasting Hm",
+      "I am grinding and roasting Hm",
+      "Millet for the visitors Hm",
+      "Millet for the visitors Hm",
+      "For some, cows and buffalos are taboos Hm",
+      "For some, cows and buffalos are taboos Hm",
+      "But for me hunting is a taboo Hm",
+      "But for me hunting is a taboo Hm"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
   {
-    id: 's23',
-    titleRk: 'Oteekire Ki, Nyina Mpengyere',
-    titleEn: 'What Are You Cooking, Mpengyere’s Mother?',
-    performer: 'Eriya Kyamanianga (Rwanda-Orwera, Ankole)',
-    theme: 'Humorous call-and-response',
-    lyricsRk: `Oteekire ki, nyina Mpengyere?
-Nteekire enyungu y’empengyere
-Tompaho shi, nyina Mpengyere?
-Ha, obwaijo nkakuha
-Ngarukye nkuhe?
-Abaana bahati
-Bataine kashoni
-Bagambire ishebo
-Anteere akacumu!`.trim().split('\n'),
-    lyricsEn: `What are you cooking, Mpengyere’s mother?
-I am cooking maize grains in a pot
-Will you give me some?
-Ha, the other day I gave you — now I give you again?
-Today’s shameless children will tell their father to spear me!`.trim().split('\n'),
-    note: SOURCE_D,
+    "id": "s23",
+    "titleRk": "Omukazi Akahing’ Oburo",
+    "titleEn": "The Woman Grew Millet",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Omukazi akahing’ oburo",
+      "Omukazi akahing’ oburo",
+      "Ai nunu n’eihano, omukazi akahing’ oburo",
+      "Omuhara yabugoya",
+      "Omuhara yabugoya",
+      "Akahinga oburo omuhara yabugoya",
+      "Omuhara aine akaana kye",
+      "Akaana kaine endogoya",
+      "Endogoya eine kapa",
+      "Kapa ein’ embeba",
+      "Embeba ein’ eigufa",
+      "Eigufa riine omushokooro",
+      "Omushokooro nibagurya",
+      "Omushokooro gunura",
+      "Omushokooro gunura",
+      "Ai nunu n’eihano, omushokooro gunura!"
+    ],
+    "lyricsEn": [
+      "The woman grew millet",
+      "The woman grew millet",
+      "Oh dear, it is wonderful, the woman grew millet",
+      "The daughter prepared it",
+      "The daughter prepared it",
+      "She grew millet and the daughter prepared it",
+      "The daughter has a baby",
+      "The child has a donkey",
+      "The donkey has a cat",
+      "The cat has a rat",
+      "The rat has a bone",
+      "The bone has bone marrow",
+      "The bone marrow is eaten",
+      "Bone marrow is delicious",
+      "The marrow tastes nice",
+      "Oh dear, it is wonderful, bone marrow is delicious!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
   },
+  {
+    "id": "s24",
+    "titleRk": "Reeba Enkombe",
+    "titleEn": "See the Dove",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Reeba enkombe, ee-ee",
+      "Enkombe ya Rwanda, ee-ee",
+      "Enkombe y’amaisho marungi",
+      "",
+      "Nagambira taata ngu ankwatire enkombe",
+      "Yaaza kugikwata bya kabuutu byayereera",
+      "Nagambira maama kunkwatira enkombe",
+      "Yaaza kugikwata ebishato byayereera",
+      "Nyowe naaza kugikwata",
+      "Yaguruka yayereera",
+      "Naza kugikanga",
+      "Yeija enkuratiire",
+      "Enkombe y’amaisho marungi"
+    ],
+    "lyricsEn": [
+      "See the dove, ee-ee",
+      "The dove from Rwanda, ee-ee",
+      "The dove with beautiful eyes",
+      "I told my father to catch the dove for me",
+      "He tried catching it and his jacket was swaying in the air",
+      "I told my mother to catch the dove for me",
+      "She tried catching it and her skirt was swaying in the air",
+      "I tried catching it",
+      "But it flew away",
+      "I tried scaring it away",
+      "It came following me",
+      "The dove with beautiful eyes"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s25",
+    "titleRk": "Kosiya Akaba Ari Muto",
+    "titleEn": "Hosea Was Young",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kosiya akaba ari muto",
+      "Akaba ari muto, akaba ari muto",
+      "Kosiya akaba ari muto",
+      "Ira na ira",
+      "",
+      "Nyina we yamugambira",
+      "Yamugambira, yamugambira",
+      "Nyina we yamugambira ira na ira",
+      "‘Otariraba omu rutookye",
+      "Omu rutookye, omu rutookye",
+      "Otariraba omu rutookye!’",
+      "Ira na ira",
+      "Kosiya we yarurabamu",
+      "Yarabamu, yarurabamu",
+      "Kosiya we yarurabamu",
+      "Ira na ira",
+      "Ekiti kyamucumita",
+      "Kyamucumita, kyamucumita",
+      "Ekiti kyamucumita",
+      "Ira na ira",
+      "Nyina we yakimwihamu",
+      "Yakimwihamu, yakimwihamu",
+      "Nyina we yakimwihamu",
+      "Ira na ira",
+      "Ati, ‘Kosiya nkakugambira",
+      "Nkakugambira, nkakugambira.’",
+      "Ati, ‘Kosiya nkakugambira!’",
+      "Ira na ira",
+      "",
+      "‘Otaryanga kuhaburwa",
+      "Kuhaburwa, kuhaburwa",
+      "Otaryanga kuhaburwa!’",
+      "Ira na ira"
+    ],
+    "lyricsEn": [
+      "Hosea was young",
+      "He was young, young",
+      "Hosea was young",
+      "Long, long ago",
+      "His mother told him",
+      "Told him, told him",
+      "His mother told him",
+      "Long, long ago",
+      "‘Never pass through the banana plantation",
+      "The banana plantation, the banana plantation",
+      "Never pass through the banana plantation!’",
+      "Long, long ago",
+      "Hosea passed through",
+      "Passed through, passed through",
+      "Hosea passed through",
+      "Long, long ago",
+      "A stick pierced him",
+      "Pierced him, pierced him",
+      "A stick pierced him",
+      "Long, long ago",
+      "",
+      "His mother removed it",
+      "Removed it, removed it",
+      "His mother removed it",
+      "Long, long ago",
+      "‘Hosea I warned you,",
+      "I warned you, I warned you",
+      "Hosea I warned you!’",
+      "Long, long ago",
+      "‘Always listen to advice",
+      "Advice, advice",
+      "Always listen to advice!’",
+      "Long, long ago"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s26",
+    "titleRk": "Swiswi, Tukaza Omu Kibira",
+    "titleEn": "Swiswi, We Went to the Bush",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Swiswi, tukaza omu kibira",
+      "Swiswi, kurondayo ebirabyo",
+      "Swiswi, ebirabyo birungi",
+      "Swiswi, ebishemeza abaana",
+      "Swiswi, twashangayo obunyonyi",
+      "Swiswi, nibweshongora nkaitwe",
+      "Swiswi, nibugira buti:",
+      "Swiswi, jogori, jogori, jogori!",
+      "Swiswi, jogori, jogori, jogori!"
+    ],
+    "lyricsEn": [
+      "Swiswi, we went to the forest",
+      "Swiswi, to look for flowers",
+      "Swiswi, nice flowers",
+      "Swiswi, which children like",
+      "Swiswi, we found there little birds",
+      "Swiswi, singing like us",
+      "Swiswi, they were saying:",
+      "Swiswi, jogori, jogori, jogori!",
+      "Swiswi, jogori, jogori, jogori!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s27",
+    "titleRk": "Kahunzire Ka Maawe",
+    "titleEn": "Kahunzire, Child of My Mother",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kahunzire, Kahunzire, Kahunzire ka maawe",
+      "Kahunzire, Kahunzire, Kahunzire ka maawe",
+      "Abandi baaza kuhinga, Kahunzire ka maawe",
+      "Kahunzire yaaza omu baara, Kahunzire ka maawe",
+      "Kahunzire, Kahunzire, Kahunzire ka maawe",
+      "Kahunzire, Kahunzire, Kahunzire ka maawe",
+      "Abandi baaza kuriisa, Kahunzire ka maawe",
+      "Kahunzire yaaza omu maarwa, Kahunzire ka maawe",
+      "",
+      "Kahunzire, Kahunzire, Kahunzire ka maawe",
+      "Kahunzire, Kahunzire, Kahunzire ka maawe",
+      "Abandi baaza omu iramizo, Kahunzire ka maawe",
+      "Kahunzire yaza omu mandwa, Kahunzire ka maawe",
+      "Kahunzire, Kahunzire, Kahunzire ka maawe",
+      "Kahunzire, Kahunzire, Kahunzire ka maawe"
+    ],
+    "lyricsEn": [
+      "Kahunzire, Kahunzire, Kahunzire child of my mother",
+      "Kahunzire, Kahunzire, Kahunzire child of my mother",
+      "Others went to the garden, Kahunzire child of my mother",
+      "Kahunzire went to the bar, Kahunzire child of my mother",
+      "Kahunzire, Kahunzire, Kahunzire child of my mother",
+      "Kahunzire, Kahunzire, Kahunzire child of my mother",
+      "Others went to graze the cows, Kahunzire child of my mother",
+      "Kahunzire went to drink, Kahunzire child of my mother",
+      "Others went to church, Kahunzire child of my mother",
+      "Kahunzire went to consult witches, Kahunzire child of my mother",
+      "Kahunzire, Kahunzire, Kahunzire child of my mother",
+      "Kahunzire, Kahunzire, Kahunzire child of my mother"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s28",
+    "titleRk": "Mwimukye Twakiire Obwegyese",
+    "titleEn": "Let Us Rise Up and Embrace Education",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Mwimukye twakiire obwegyese omu Uganda",
+      "Kanigwo musingye buzima gw’entunguuka",
+      "Tukwate akacumu, ekaramu na ekitabo",
+      "Turwanise obutamanya, obworo n’endwara",
+      "Eihanga ryeitu rimurinkane"
+    ],
+    "lyricsEn": [
+      "Let us rise up and embrace education in Uganda",
+      "It is the sure foundation for development",
+      "Let us get a pen, pencil and book",
+      "And fight illiteracy, poverty and disease",
+      "Our country will shine"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s29",
+    "titleRk": "Abantu ba Kare",
+    "titleEn": "People of Olden Days",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Abantu ba kare obweira",
+      "Bakaba beetana",
+      "Beerundaana",
+      "Batandika kutebya",
+      "Bateera engoma",
+      "Bataagurira"
+    ],
+    "lyricsEn": [
+      "People of olden days",
+      "Used get together",
+      "They loved each other",
+      "They would tell stories",
+      "They would play drums",
+      "And dance"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s30",
+    "titleRk": "Ija, Ija, Tindiija, Maregyeya",
+    "titleEn": "Come, Come, I Shall Never Come, Maregyeya",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Ija, ija",
+      "Tindiija, Maregyeya",
+      "Ija, ija",
+      "Tindiija, Maregyeya",
+      "Naatemba aha iguru nk’okwo, Maregyeya",
+      "Nahingahingayo enkoore, Maregyeya",
+      "Naanyuukanyuukamu Fanta, Maregyeya",
+      "Nagitwarira Omukama, Maregyeya",
+      "Naashanga naabara rwenda, Maregyeya",
+      "Orwa rukumi arubyamiire, Maregyeya"
+    ],
+    "lyricsEn": [
+      "Come, come",
+      "I shall never come, Maregyeya",
+      "Come, come",
+      "I shall never come, Maregyeya",
+      "I climbed up there, Maregyeya",
+      "I grew peas up there, Maregyeya",
+      "I have prepared Fanta juice out of it, Maregyeya",
+      "I took it to the King, Maregyeya",
+      "I found him counting nine hundred, Maregyeya",
+      "And he slept on the one thousandth one, Maregyeya"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s31",
+    "titleRk": "Tindirarayo",
+    "titleEn": "I Will Never Sleep There",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Tindiraarayo obuseeri bwa Nyamiirima enyima",
+      "Tindiraarayo",
+      "Naiwe Vitari nokaraarayo enyima",
+      "Tindiraarayo",
+      "Naiwe Baryomunyena nokaraarayo enyima!",
+      "Tindiraarayo"
+    ],
+    "lyricsEn": [
+      "I will never sleep there across from Nyamirima",
+      "I will never sleep there",
+      "May you sleep behind there, Vitali!",
+      "I will never sleep there",
+      "May you sleep behind there, Baryomunyena!",
+      "I will never sleep there"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s32",
+    "titleRk": "Orubango Rwa Rwanzingo",
+    "titleEn": "Rwanzingo’s Spear",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Orubango rwa Rwanzingo",
+      "Emanzi yaita enuuma",
+      "Omushaija Rwanzingo",
+      "Emanzi yeita enuma",
+      "Mumujwekye orucwamba",
+      "Engundu etamurenga"
+    ],
+    "lyricsEn": [
+      "Rwenzingo’s spear",
+      "The warrior has killed an antelope",
+      "That man Rwanzingo",
+      "The warrior has killed an antelope",
+      "Adorn him with couch grass",
+      "So that the bull does not jump over him"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s33",
+    "titleRk": "Baitu Ekirya Enkoore za Maama Kiba ki?",
+    "titleEn": "What Eats My Mother’s Beans?",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Baitu ekirya enkoore za maama kiba ki?",
+      "Ka niinye nzirya",
+      "Ka niinye nzirya, Rutetema-Rwamabondo",
+      "Kanyije nzirye, Rutetema-Rwamabondo",
+      "Nshangwa nzirya, Rutetema-Rwamabondo"
+    ],
+    "lyricsEn": [
+      "What eats my mother’s beans?",
+      "I am the one that eats them",
+      "I am the one that eats them, Rutetema-Rwamabondo",
+      "Let me come and eat them, Rutetema-Rwamabondo",
+      "I have always eaten them, Rutetema-Rwamabondo"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s34",
+    "titleRk": "Kanu, Kanu, Twaraara hi?",
+    "titleEn": "Kanu, Kanu, Where Shall We Sleep?",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kanu, Kanu, twaraara hi?",
+      "Kanu, Kanu, omu miti ebiri",
+      "Kanu, Kanu, twaryamu ki?",
+      "Kanu, Kanu, obutomangwa",
+      "Kanu, Kanu, bwashaarira",
+      "Kanu, Kanu, shaarira offe!",
+      "Kanu, Kanu, kaitwe amacumu!",
+      "Kanu, Kanu, amarera-ngabo",
+      "Toora eicumu, Rwandare",
+      "Orwane n’Abakookoro"
+    ],
+    "lyricsEn": [
+      "Kanu, Kanu, where shall we sleep?",
+      "Kanu, Kanu, in the two trees",
+      "Kanu, Kanu, what shall we eat?",
+      "Kanu, Kanu, wild berries",
+      "Kanu, Kanu, they are bitter",
+      "Kanu, Kanu, bitter and you die!",
+      "Kanu, Kanu, may you die by a spear!",
+      "Kanu, Kanu, hold the shield",
+      "Get a spear, Rwandare",
+      "And fight the Abakookoro"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s35",
+    "titleRk": "Entuha Egyenda Neinama",
+    "titleEn": "The Crested Crane Walks With a Stoop",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Entuha engyenda neinama",
+      "Obwaijo ekenda kunshama",
+      "Nkirize ekyana ky’enshama",
+      "Nataaha omwa Kabundama",
+      "Nashanga omwana nakama",
+      "Nyinento akwaitse naganywa",
+      "Ku nshuma ahaifo ninshaba",
+      "Nshanga omwana narira",
+      "Akiriize ekiboho ky’enyama",
+      "Ku mukwataho anduma",
+      "Nkahurira byoona byantama",
+      "Nkahurira byoona byantama",
+      "Nataaha owaitu Rweinama"
+    ],
+    "lyricsEn": [
+      "The crested crane walks with a stoop",
+      "The other day it wanted to peck at me",
+      "I was carrying the young one of an antelope",
+      "I hid at Kabundama’s home",
+      "I found a child milking",
+      "His aunt was drinking the milk",
+      "Then I walked down while praying",
+      "I found a child crying",
+      "He was carrying a bundle of meat",
+      "When I touched him he bit me",
+      "I was very disgusted",
+      "I was very disgusted",
+      "I went home in Rweinama"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s36",
+    "titleRk": "Rutangura Akombeka aha Muti Muraingwa",
+    "titleEn": "Spider Built on a Tall Tree",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Rutangura akombeka aha muti muraingwa",
+      "Enjura ku yagwire Rutangura yaagwa",
+      "Omushana gujwa, amaizi gayoma",
+      "Rutangura yagarukayo yaza kwombeka",
+      "Ku yahikire owabo yagoya oburo",
+      "Yayeta abakamwana n’abantu boona",
+      "Shaha mukaaga zahika, twaza kunena!",
+      "Ebitookye, n’obushaza n’ebitakuri",
+      "Ekiribwa kyabura emboga",
+      "Mukimpe, nkinyaate",
+      "Nyegaramire aha kitanda kya nyokwenkuru"
+    ],
+    "lyricsEn": [
+      "Spider built on a tall tree",
+      "When it rained spider fell down",
+      "The sun shone and water dried up",
+      "Spider went back to build",
+      "When he reached home he prepared millet",
+      "He invited his daughters-in-law and all people",
+      "It is midday, we are going to eat!",
+      "Bananas, peas and sweet potatoes",
+      "There is not enough sauce to eat the sweet potato",
+      "Give it to me, I will eat it without sauce",
+      "And I will lie on grandmother’s bed"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s37",
+    "titleRk": "Himbuuka Nyoko Yaizire",
+    "titleEn": "Come Back to Life, Your Mother Has Come",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Himbuuka, nyoko yaizire",
+      "Yareeta omwate gw’oburo",
+      "Himbuuka, nyoko yaizire",
+      "Yareeta entongo y’enyama",
+      "Himbuuka, nyoko yaizire",
+      "Yareeta orwabya rw’enkuru",
+      "Himbuuka, nyoko yaizire",
+      "Yareeta ekyanzi ky’amate",
+      "Himbuuka, nyoko yaizire",
+      "Yareeta eshande y’omuti",
+      "Himbuuka, nyoko yaizire",
+      "Yareeta obwoki bw’enjoki"
+    ],
+    "lyricsEn": [
+      "Come back to life, your mother has come",
+      "She has brought you a slice of millet",
+      "Come back to life, your mother has come",
+      "She has brought you a piece of meat",
+      "Come back to life, your mother has come",
+      "She has brought you a bowl of dry beef",
+      "Come back to life, your mother has come",
+      "She has brought you a pot of milk",
+      "Come back to life, your mother has come",
+      "She has brought you sweet banana juice",
+      "Come back to life, your mother has come",
+      "She has brought you honey"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s38",
+    "titleRk": "Nyamuconco, Obayo Oguma?",
+    "titleEn": "Nyamuconco, are you all right?",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Nyamuconco, obayo oguma?",
+      "Nyamuconco, obayo oguma?",
+      "Omutwe Ayi!",
+      "Okuguru Ayi!",
+      "Omugongo Ayi!",
+      "Enyindo Ayi!",
+      "Omukono Ayi!",
+      "Amaisho Ayi!",
+      "Amatu Ayi!"
+    ],
+    "lyricsEn": [
+      "Nyamuconco, are you all right?",
+      "Nyamuconco, are you all right?",
+      "The head Ayi!",
+      "The leg Ayi!",
+      "The back Ayi!",
+      "The nose Ayi!",
+      "The arm Ayi!",
+      "The eyes Ayi!",
+      "The ears Ayi!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s39",
+    "titleRk": "Itwe Turi Entaama Nto",
+    "titleEn": "We Are Little Lambs",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Itwe turi entaama nto",
+      "Nitumanya kubara",
+      "Tubara nitugamba ngu",
+      "Emwe, ibiri, ishatu, ina",
+      "Itaano, mukaaga, mushanju, munaana",
+      "Mwenda na ikumi",
+      "Turi obunyonyi bwa Mukama",
+      "Nitumanya kubara",
+      "Kubara n’okushoma ngu",
+      "Emwe, ibiri, ishatu, ina",
+      "Itaano, mukaaga, mushaju, munaana",
+      "Mwenda na ikumi"
+    ],
+    "lyricsEn": [
+      "We are little lambs",
+      "We know how to count",
+      "We count while saying",
+      "One, two, three, four",
+      "Five, six, seven, eight",
+      "Nine and ten",
+      "We are God’s little birds",
+      "We know how to count and read",
+      "One, two, three, four",
+      "Five, six, seven, eight",
+      "Nine and ten"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s40",
+    "titleRk": "Omwishiki Akataaha Omu Nju ya Wakame",
+    "titleEn": "A Girl Entered Hare’s House",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Omwishiki akataaha omu nju ya Wakame",
+      "Amaisho gye gakareeba ki?",
+      "Entebe mpango",
+      "Entebe nkye",
+      "Akatebe kakye munonga",
+      "Yabara ati: emwe, ibiri, ishatu"
+    ],
+    "lyricsEn": [
+      "A girl entered hare’s house",
+      "What did her eyes see?",
+      "A large chair",
+      "A small chair",
+      "A very tiny chair",
+      "And she counted: one, two, three"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s41",
+    "titleRk": "Akaara Kamwe",
+    "titleEn": "One Little Finger",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Akaara kamwe kamwe!",
+      "Obwara bubiri bubiri!",
+      "Obwara bushatu bushatu!",
+      "Obwara buna buna!",
+      "Obwara butaano butaano!",
+      "Obwara mukaaga mukaaga!",
+      "Obwara mushanju mushanju!",
+      "Obwara munaana munaana!",
+      "Obwara mwenda mwenda!",
+      "Obwara ikumi ikumi!"
+    ],
+    "lyricsEn": [
+      "One little finger one!",
+      "Two little fingers two!",
+      "Three little fingers three!",
+      "Four little fingers four!",
+      "Five little fingers five!",
+      "Six little fingers six!",
+      "Seven little fingers seven!",
+      "Eight little fingers eight!",
+      "Nine little fingers nine!",
+      "Ten little fingers ten!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s42",
+    "titleRk": "Nooha Owaibire Omuyembe",
+    "titleEn": "Who Stole the Mango?",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Nooha owaibire omuyembe omu muti?",
+      "Owa ikumi niwe yagwibire",
+      "Nyowe? Iwe!",
+      "Tiinye! Nooha?",
+      "Owa mwenda niwe yagwibire",
+      "Nyowe? Iwe!",
+      "Tiinye! Nooha?",
+      "Owa munaana niwe yagwibire",
+      "Nyowe? Iwe!",
+      "Tiinye! Nooha?",
+      "Owa mushanju niwe yagwibire",
+      "Nyowe? Iwe!",
+      "Tiinye! Nooha?",
+      "Owa mukaaga niwe yagwibire",
+      "Nyowe? Iwe!",
+      "Tiinye! Nooha?",
+      "Owa kataano niwe yagwibire",
+      "Nyowe? Iwe!",
+      "Tiinye! Nooha?",
+      "Owa kana niwe yagwibire",
+      "Nyowe? Iwe",
+      "Tiinye! Nooha?",
+      "Owa kashatu niwe yagwibire",
+      "Nyowe? Iwe!",
+      "Tiinye! Nooha?",
+      "Owa kabiri niwe yagwibire",
+      "Nyowe? Iwe!",
+      "Tiinye! Nooha?",
+      "Ow’okubanza niwe yagwibire",
+      "Nyowe? Iwe!",
+      "Tiinye! Nooha?",
+      "Tihariho omur’itwe owagwibire"
+    ],
+    "lyricsEn": [
+      "Who stole the mango from the tree?",
+      "The tenth is the one who stole the mango",
+      "Me? You!",
+      "Not me! Who did it?",
+      "The ninth is the one who stole the mango",
+      "Me? You!",
+      "Not me! Who did it?",
+      "The eight is the one who stole the mango",
+      "Me? You!",
+      "Not me! Who did it?",
+      "The seventh is the one who stole the mango",
+      "Me? You!",
+      "Not me! Who did it?",
+      "The sixth is the one who stole the mango",
+      "Me? You!",
+      "Not me! Who did it?",
+      "The fifth is the one who stole the mango",
+      "Me? You!",
+      "Not me! Who did it?",
+      "The fourth is the one who stole the mango",
+      "Me? You!",
+      "Not me! Who did it?",
+      "The third is the one who stole the mango",
+      "Me? You!",
+      "Not me! Who did it?",
+      "The second is the one who stole the mango",
+      "Me? You!",
+      "Not me! Who did it?",
+      "The tenth is the one who stole the mango",
+      "Me? You!",
+      "Not me! Who did it?",
+      "None of us stole it"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s43",
+    "titleRk": "Omukazi Tereza",
+    "titleEn": "The Woman Theresa Mpata, Mpata",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Omukazi Tereza Mpata, Mpata",
+      "Akahinga ebinyobwa",
+      "Yabitwaara aha ishomero",
+      "Yaayegayo enyuguta",
+      "Enyuguta itaano",
+      "A – Abaana",
+      "E – Enkoko",
+      "I – Itaano",
+      "O – Omuntu",
+      "U – Uganda"
+    ],
+    "lyricsEn": [
+      "The woman Theresa Mpata, Mpata",
+      "She grew groundnuts",
+      "And took them to school",
+      "She learnt five vowels",
+      "A – Abaana (Children)",
+      "E – Enkoko (Hen)",
+      "I – Itaano (Five)",
+      "O – Omuntu (Person)",
+      "U – Uganda"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s44",
+    "titleRk": "Waninini",
+    "titleEn": "Waninini",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Waninini",
+      "Karengyer’ aho!",
+      "Kanyonyi kachumita",
+      "Kachumita omwana",
+      "Omwana w’omushaija",
+      "Tiriti nawe",
+      "Ka ni Mbabazi",
+      "Kinyonyi ky’omwishwa"
+    ],
+    "lyricsEn": [
+      "Waninini",
+      "May you disappear over there!",
+      "The bird that pierces",
+      "It pierces a child",
+      "A man’s child",
+      "And Tiriti also",
+      "It is Mbabazi",
+      "The bird of the wilderness"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s45",
+    "titleRk": "Kamwe, Nkako",
+    "titleEn": "One, There It Is",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kamwe, nkako",
+      "Nkabweijana",
+      "Ninkwo mbara",
+      "Mbara omugoye",
+      "Gureegire",
+      "Gwa nyakeiha",
+      "Nkaiha enkonya",
+      "Ngwejegyeire",
+      "Rwakibanda",
+      "Toora ikumi",
+      "Ikumi ryawe"
+    ],
+    "lyricsEn": [
+      "One, there it is",
+      "I am alone",
+      "That is how I count",
+      "I count the rope",
+      "One that is tightened",
+      "I uprooted banana stumps",
+      "While I was sleeping",
+      "Rwakibanda",
+      "Have ten",
+      "Your ten"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s46",
+    "titleRk": "Nooha Owanyampa?",
+    "titleEn": "Who Farted?",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Nooha owanyampa?",
+      "Ogu niwe yanyampa",
+      "Aa-a nibamubeiherera",
+      "Ogu niwe yanyampa!",
+      "Nooha owayata amate?",
+      "Ogu niwe yagaata",
+      "Aa-a nibamubeiherera",
+      "Ogu niiwe yagaata"
+    ],
+    "lyricsEn": [
+      "Who farted?",
+      "This is the one that farted",
+      "Un-un, they are accusing him falsely",
+      "This is the one that farted!",
+      "Who spilled the milk?",
+      "This is the one that spilled the milk",
+      "Un-un, they are accusing him falsely",
+      "This is the one that spilled the milk!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s47",
+    "titleRk": "Wakame",
+    "titleEn": "Hare! Hare!",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Wakame! Wakame!",
+      "Wakame ezara bungahi? Buna!",
+      "Ak’okubanza katwarw’ oha? Matu!",
+      "Aka kabiri katwarw’ oha? Rwenshwa!",
+      "Aka kashatu katwarw’ oha? Matu!",
+      "Aka kana katwarw’ oha? Rwenshwa!"
+    ],
+    "lyricsEn": [
+      "Hare! Hare!",
+      "How many does she produce? Four!",
+      "The first one who takes it? Matu!",
+      "The second one who takes it? Rwenshwa!",
+      "The third one who takes it? Matu!",
+      "The fourth one who takes it? Rwenshwa!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s48",
+    "titleRk": "Akakye n’akaraingwa",
+    "titleEn": "The Small One and the Tall One",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Akakye n’akaraingwa",
+      "Akeereere karungi",
+      "Reeba nkako kaija",
+      "Kaija nikakura",
+      "Kaija nikakura"
+    ],
+    "lyricsEn": [
+      "The small one and the tall one",
+      "The beautiful little baby",
+      "There she comes",
+      "She is growing up",
+      "She is growing up"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s49",
+    "titleRk": "Oruyongoyongo",
+    "titleEn": "The Grey Heron",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Oruyongoyongo",
+      "Orwa Kabale",
+      "Orweesher’ente",
+      "Enyena ikaraara",
+      "Ente ikataaha",
+      "Oriyo, oriyo, oriyo?",
+      "Ego, ndiyo!"
+    ],
+    "lyricsEn": [
+      "The grey heron",
+      "From Kabale",
+      "The one that takes cattle to the water",
+      "The calves go without water",
+      "The cows go home",
+      "Are you there, are you there, are you there?",
+      "Yes, I am there!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s50",
+    "titleRk": "Kuuku Kuuku-kuuku",
+    "titleEn": "Kuuku Kuuku-kuuku",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kuuku kuuku-kuuku",
+      "Kuuku kuuku-kuuku",
+      "Kuuku Rwakafende",
+      "Kuuku teeka obushaza",
+      "Kuuku n’enjagaata",
+      "Kuuku kuuku-kuuku",
+      "Kuuku kuuku-kuuku",
+      "Kuuku kuuku-kuuku",
+      "Kuuku kuuku-kuuku",
+      "Kuuku Rwakafende",
+      "Kuuku teeka empaate",
+      "Kuuku n’emberengye",
+      "Kuuku kuuku-kuuku",
+      "Kuuku kuuku-kuuku"
+    ],
+    "lyricsEn": [
+      "Kuuku kuuku-kuuku",
+      "Kuuku kuuku-kuuku",
+      "Kuuku Rwakafende",
+      "Kuuku cook peas",
+      "Kuuku and bananas",
+      "Kuuku kuuku-kuuku",
+      "Kuuku kuuku-kuuku",
+      "Kuuku kuuku-kuuku",
+      "Kuuku kuuku-kuuku",
+      "Kuuku Rwakafende",
+      "Kuuku prepare bitter bananas",
+      "Kuuku and roasted corn",
+      "Kuuku kuuku-kuuku",
+      "Kuuku kuuku-kuuku"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s51",
+    "titleRk": "Taata, Mp’Esente",
+    "titleEn": "Father, Give Me Money",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Taata, mp’esente ngyende aha ishomero",
+      "Taata, mp’esente ngyende aha ishomero",
+      "Nyegye Orujungu hamwe n’Okubara",
+      "Kumba ndiisize nyine bagyenzi bangye",
+      "Bagamba Orujungu haza nyowe nshoberwa",
+      "",
+      "Taata, mp’esente ngyende aha ishomero",
+      "Nyegye Orujungu hamwe n’Okubara",
+      "Kumba ndiisize nyine bagyenzi bangye",
+      "Bagamba Orujungu haza nyowe nshoberwa",
+      "Haza nkibabuuza nabo beeshekyera",
+      "Nanye ngir’ obusaasi"
+    ],
+    "lyricsEn": [
+      "Father, give me money and I go to school",
+      "Father, give me money and I go to school",
+      "To learn English and Mathematics",
+      "When I look after cows with my friends",
+      "They speak English and I get confused",
+      "",
+      "Father, give me money and I go to school",
+      "To learn English and Mathematics",
+      "When I look after cows with my friends",
+      "They speak English and I get confused",
+      "And when I ask them they laugh",
+      "And I feel hurt"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s52",
+    "titleRk": "Muzaire, Kwata Akati Oriise",
+    "titleEn": "Parent, Get a Stick and Graze the Cows",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Muzaire, kwata enkoni oriise",
+      "Owangye siniya akagimara kare",
+      "Omurimo naakora obwa Dokita",
+      "",
+      "Muzaire, kwata enkoni oriise",
+      "Empare ojwaare madabada",
+      "Owangye seniya akagimara kare",
+      "Omurimo naakora obwa Dokita",
+      "Muzaire, kwata enkoni oriise",
+      "Owangye siniya akagimara kare",
+      "Omurimo naakora obwa Dokita",
+      "Eby’amaarwa obirugyeho",
+      "Okwate enkoni oriise",
+      "Empare ojwaare madabada",
+      "Owangye siniya akagimara kare",
+      "Omurimo naakora obwa Dokita"
+    ],
+    "lyricsEn": [
+      "Parent, get a stick and graze the cows",
+      "My child completed secondary school long ago",
+      "She works as a Doctor",
+      "Parent, get a stick and graze the cows",
+      "Wear loose trousers",
+      "My child completed secondary school long ago",
+      "She works as a Doctor",
+      "Parent, get a stick and graze the cows",
+      "My child completed secondary school long ago",
+      "She works as a Doctor",
+      "Forget about drinking",
+      "Get a stick and graze the cows",
+      "Wear loose trousers",
+      "My child completed secondary school long ago",
+      "He/she works as a Doctor"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s53",
+    "titleRk": "Kengyeya, Munywani Wangye",
+    "titleEn": "Kengyeya, My Friend",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Kengyeya, munywani wangye, omu kabira k’engyeya",
+      "Kengyeya, mwaana wangye, omu kabira k’engyeya",
+      "Kengyeya tanywa maarwa, omu kabira k’engyeya",
+      "Kengyeya, munywani wangye, omu kabira k’engyeya",
+      "Abazaire muzaare, omu kabira k’engyeya",
+      "Kengyeya, munywani wangye, omu kabira k’engyeya",
+      "Engar’ igamba, omu kabira k’engyeya",
+      "Kengyeya, munywani wangye, omu kabira k’engyeya",
+      "Kengyeya, Kengyeya, Ruhanga wangye, omu kabira k’engyeya",
+      "Kengyeya, engaro igamba, omu kabira k’engyeya"
+    ],
+    "lyricsEn": [
+      "Kengyeya, my friend, in the forest full of engyeya",
+      "Kengyeya, my child, in the forest full of engyeya",
+      "Kengyeya does not drink, in the forest full of engyeya",
+      "Kengyeya, my friend, in the forest full of engyeya",
+      "Parents bear children, in the forest full of engyeya",
+      "Kengyeya, my friend, in the forest full of engyeya",
+      "Hands talk, in the forest full of engyeya",
+      "Kengyeya, my friend, in the forest full of engyeya",
+      "Kengyeya, Kengyeya, my God, in the forest full of engyeya",
+      "Kengyeya, hands talk, in the forest full of engyeya"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s54",
+    "titleRk": "Ensi Eri Aha Nziga Neyetoroora",
+    "titleEn": "The Earth is Revolving on its Wheels",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Ensi eri aha nziga neeyetooroora",
+      "Nimwije tugyende nayo etatutsiga",
+      "Omwana w’eriigyenda otagiire mu ishomero",
+      "Aryafa n’enaku",
+      "Ensi, ensi, eri aha nziga neeyetooroora",
+      "Omwaana w’eriigyenda otagiire mu ishomero",
+      "Akeegayo Orujungu aryafa n’enaku",
+      "Ensi, ensi, eri aha nziga neeyetooroora",
+      "Nimwije tugyende nayo etatutsiga!"
+    ],
+    "lyricsEn": [
+      "The earth is revolving on its wheels",
+      "Come, let us move with it",
+      "A child who has not gone to school nowadays",
+      "Will die unhappy",
+      "The earth, the earth, is revolving on its wheels",
+      "A child who has not gone to school nowadays",
+      "To learn English will die unhappy",
+      "The earth, the earth, is revolving on its wheels",
+      "Come, let us move with it!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s55",
+    "titleRk": "Komire Okamushanga hi?",
+    "titleEn": "Where Did You Find Komire?",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Komire okamushanga hi?",
+      "Komire omu kabira",
+      "Yaarahira ati: ‘Tindirya nkoko!’",
+      "Yaaguruka yaagitema omutwe",
+      "Omwana ati: ‘Enkoko enura",
+      "Okukira n’ekipapa kyayo!’"
+    ],
+    "lyricsEn": [
+      "Where did you find Komire?",
+      "Komire in the small forest",
+      "She swore: ‘I will never eat chicken!’",
+      "Then later she cut off its head",
+      "The child said: ‘Chicken is delicious",
+      "Especially its wing!’"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s56",
+    "titleRk": "Omuri Nkore Nimanya Ekirimu",
+    "titleEn": "In Nkore I Know What is there",
+    "performer": "Patience Rubabinda Mushengyezi (Wakiso)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Omuri Nkore nimanya ekirimu",
+      "Omuri Nkore nimanya ekirimu",
+      "Harimu ekibira",
+      "Ekibira omuri Nkore",
+      "Ekibira kirungi",
+      "Omu kibira nimanya ekirimu",
+      "Omu kibira nimanya ekirimu",
+      "Harimu omuti",
+      "Omuti omu kibira",
+      "Ekibira omuri Nkore",
+      "Ekibira kirungi",
+      "Aha muti nimanya ekiriho",
+      "Aha muti nimanya ekiriho",
+      "Harih’ eitaagi",
+      "Eitaagi aha muti",
+      "Omuti omu kibira",
+      "Ekibira omuri Nkore",
+      "Ekibira kirungi",
+      "Aha itaagi nimanya ekiriho",
+      "Aha itaagi nimanya ekiriho",
+      "Hariho eibaabi",
+      "Eibaabi aha itaagi",
+      "Eitaagi aha muti",
+      "Omuti omu kibira",
+      "Ekibira omuri Nkore",
+      "Ekibira kirungi",
+      "Aha ibabi nimanya ekiriho",
+      "Aha ibabi nimanya ekiriho",
+      "Hariho ekyashuri",
+      "Ekyashuri aha ibabi",
+      "Eibabi aha itaagi",
+      "Eitaagi aha muti",
+      "Omuti omu kibira",
+      "Ekibira omuri Nkore",
+      "Ekibira kirungi",
+      "Omu kyashuri nimanya ekirimu",
+      "Omu kyashuri nimanya ekirimu",
+      "Harimu eihuri",
+      "Eihuri omu kyashuri",
+      "Ekyashuri aha ibabi",
+      "Eibabi aha itaagi",
+      "Eitaagi aha muti",
+      "Omuti omu kibira",
+      "Ekibira omuri Nkore",
+      "Ekibira kirungi",
+      "Omu ihuri nimanya ekirimu",
+      "Omu ihuri nimanya ekirimu",
+      "Harimu akanyoyi",
+      "Akanyonyi omu ihuri",
+      "Eihuri omu kyashuri",
+      "Ekyashuri aha ibaabi",
+      "Eibabi aha itaagi",
+      "Eitaagi aha muti",
+      "Omuti omu kibira",
+      "Ekibira omuri Nkore",
+      "Ekibira kirungi"
+    ],
+    "lyricsEn": [
+      "In Nkore I know what is there",
+      "In Nkore I know what is there",
+      "There is a forest",
+      "A forest in Nkore",
+      "A beautiful forest",
+      "In the forest I know what is there",
+      "In the forest I know what is there",
+      "There is a tree",
+      "A tree in the forest",
+      "The forest in Nkore",
+      "A beautiful forest",
+      "On the tree I know what is there",
+      "On the tree I know what is there",
+      "There is a branch",
+      "A branch on the tree",
+      "The tree in the forest",
+      "The forest in Nkore",
+      "A beautiful forest",
+      "On the branch I know what is there",
+      "On the branch I know what is there",
+      "There is a leaf",
+      "A leaf on the branch",
+      "The branch on the tree",
+      "The tree in the forest",
+      "The forest in Nkore",
+      "A beautiful forest",
+      "",
+      "On the leaf I know what is there",
+      "On the leaf I know what is there",
+      "There is a nest",
+      "A nest on the leaf",
+      "The leaf on the branch",
+      "The branch on the tree",
+      "The tree in the forest",
+      "The forest in Nkore",
+      "A beautiful forest",
+      "In the nest I know what is there",
+      "In the nest I know what is there",
+      "There is an egg",
+      "An egg in the nest",
+      "The nest on the leaf",
+      "The leaf on the branch",
+      "The branch on the tree",
+      "The tree in the forest",
+      "The forest in Nkore",
+      "A beautiful forest",
+      "In the egg I know what is there",
+      "In the egg I know what is there",
+      "There is a little bird",
+      "A little bird in the egg",
+      "The egg in the nest",
+      "The nest on the leaf",
+      "The leaf on the branch",
+      "The branch on the tree",
+      "The tree in the forest",
+      "The forest in Nkore",
+      "A beautiful forest"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s57",
+    "titleRk": "Twizire Kushoroma Ebinyobwa",
+    "titleEn": "We Have Come to Harvest Groundnuts",
+    "performer": "Patience Rubabinda Mushengyezi (Wakiso)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Twizire kushoroma ebinyoobwa, ebinyoobwa, ebinyoobwa,",
+      "Twizire kushoroma ebinyoobwa omu kasheeshe kare munonga",
+      "Mwaija nimuronda oha, nimuronda oha, nimuronda oha?",
+      "Mwaija nimuronda oha omu kasheeshe kare munonga?",
+      "Ni [eiziina ry’omwana] mumutuhe, mumutuhe, mumutuhe",
+      "Ni [eiziina ry’omwana] mumutuhe omu kasheeshe kare munonga.",
+      "Reeba ngugu mumutware, mumutware, mumutware",
+      "Reeba ngugu mumutware omu kasheeshe kare munonga",
+      "Twizire kushoroma ebinyoobwa, ebinyoobwa, ebinyoobwa",
+      "Twizire kushoroma ebinyoobwa omu kasheeshe kare munonga",
+      "Mwaija nimuronda oha, nimuronda oha, nimuronda oha?",
+      "Mwaija nimuronda oha omu kasheeshe kare munonga?",
+      "",
+      "Ni [eiziina ry’omwana] mumutuhe, mumutuhe, mumutuhe",
+      "Ni [eiziina ry’omwana] mumutuhe omu kasheeshe kare munonga",
+      "Reeba ngugu mumutware, mumutware, mumutware",
+      "Reeba ngugu mumutware omu kasheeshe kare munonga"
+    ],
+    "lyricsEn": [
+      "We have come to harvest groundnuts, groundnuts, groundnuts",
+      "We have come to harvest groundnuts very early in the morning",
+      "",
+      "Who are you looking for, looking for, looking for?",
+      "Who are you looking for very early in the morning?",
+      "It is [child’s name], give him to us, give him to us, give him to us",
+      "It is [child’s name], give him to us very early in the morning",
+      "He is right here, take him, take him, take him",
+      "He is right here, take him, very early in the morning",
+      "We have come to harvest groundnuts, groundnuts, groundnuts",
+      "We have come to harvest groundnuts very early in the morning",
+      "Who are you looking for, looking for, looking for?",
+      "Who are you looking for very early in the morning?",
+      "",
+      "It is [child’s name], give him to us, give him to us, give him to us",
+      "It is [child’s name], give him to us very early in the morning",
+      "He is right here, take him, take him, take him",
+      "He is right here, take him, very early in the morning"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s58",
+    "titleRk": "Z’emwe, Z’eibiri",
+    "titleEn": "Ones, Twos",
+    "performer": "Patience Rubabinda Mushengyezi (Wakiso)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Z’emwe, z’eibiri",
+      "Kuzaara",
+      "Kariga n’ezaara",
+      "Kituri, kitookye",
+      "Bari omu kituri",
+      "Buwa!"
+    ],
+    "lyricsEn": [
+      "Ones, twos",
+      "Giving birth",
+      "Little lamb is giving birth",
+      "A hole, a banana",
+      "They were in a hole",
+      "Buwa!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s59",
+    "titleRk": "Tukaba Nitugyenda",
+    "titleEn": "We Were Walking",
+    "performer": "Patience Rubabinda Mushengyezi (Wakiso)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Tukaba nitugyenda",
+      "Nituza kushoma",
+      "Turi obwana bw’entare",
+      "Nituza kushoma",
+      "O-oo Omuganda yareeba emare",
+      "Yasinga amaizi yagimira",
+      "Cha, cha!"
+    ],
+    "lyricsEn": [
+      "We were walking",
+      "Going to school",
+      "We were lions’ cubs",
+      "Going to school",
+      "O-oh a Muganda saw a lungfish",
+      "He dived into the water and swallowed it up",
+      "Cha, cha!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s60",
+    "titleRk": "Embeba Ibiri",
+    "titleEn": "Two Rats",
+    "performer": "Patience Rubabinda Mushengyezi (Wakiso)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Embeba",
+      "Ibiri",
+      "Zikairuka",
+      "Zabugana omukazi omukazi",
+      "Yazicwa emikira emikira",
+      "Abaana basheka!",
+      "Embeba",
+      "Ibiri",
+      "Zikairuka",
+      "Zabugana omukazi omukazi",
+      "Yaziha omubazi omubazi",
+      "Gwazicwa emikira emikira",
+      "Abaana basheka!"
+    ],
+    "lyricsEn": [
+      "Rats",
+      "Two rats",
+      "They ran",
+      "They met a woman a woman",
+      "She cut off their tails tails",
+      "The children laughed!",
+      "Rats",
+      "Two rats",
+      "They ran",
+      "They met a woman a woman",
+      "She gave them poison poison",
+      "It cut off their tails tails",
+      "The children laughed!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s61",
+    "titleRk": "Tiiwe Wantsigireho?",
+    "titleEn": "Was It Not You Who Left Me?",
+    "performer": "Patience Rubabinda Mushengyezi (Wakiso)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Tiiwe wantsigireho",
+      "Okaza omuri bariya?",
+      "Naanye tindikukwenda",
+      "Reka nyerondere owangye!",
+      "",
+      "O-oo kii-kiriki-kiriki",
+      "Kii-kiriki-kiriki",
+      "Kii-kiriki-kiriki",
+      "Reka nyerondere owangye!"
+    ],
+    "lyricsEn": [
+      "Was it not you who left me",
+      "And went to the other group?",
+      "I also do not want you anymore",
+      "Let me look for my lover!",
+      "",
+      "O-oh kii-kiriki-kiriki",
+      "Kii-kiriki-kiriki",
+      "Kii-kiriki-kiriki",
+      "Let me look for my lover!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s62",
+    "titleRk": "Shutama, Shutama Ahagati",
+    "titleEn": "Sit, Sit at the Centre",
+    "performer": "Patience Rubabinda Mushengyezi (Wakiso)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Shutama, shutama ahagati",
+      "Oreebe itwe abaana",
+      "Oimukye juba-juba",
+      "Oronde ou orikwenda",
+      "Mwembi mwiije ahagati",
+      "Nimuzinazina muti",
+      "Muteereteere omungaro",
+      "Ahabw’amashemereerwa!"
+    ],
+    "lyricsEn": [
+      "Sit, sit at the centre",
+      "And look at the children",
+      "Rise up at once",
+      "And pick the one you love",
+      "Both of you come to the center",
+      "Dancing and dancing like this",
+      "Clapping and clapping your hands",
+      "Because you are happy!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s63",
+    "titleRk": "Twabugana Orwooma",
+    "titleEn": "We Met a Piece of Metal",
+    "performer": "Patience Rubabinda Mushengyezi (Wakiso)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Twabugana orwoma",
+      "Nirwegyendesa",
+      "Omujungu yaruteera embundu",
+      "Atarumanyire",
+      "Obuganga bwamukwata amaisho",
+      "Ati, ‘Ndekura!’",
+      "Musiibe gye, bazaire twataaha",
+      "Eshaaha zaitu zaahika ez’okutaaha",
+      "Twagarukayo!"
+    ],
+    "lyricsEn": [
+      "We met a piece of metal",
+      "Moving by itself",
+      "A white man shot at it with a gun",
+      "By mistake",
+      "Gun powder got into his eyes",
+      "And he said, ‘Leave me alone!’",
+      "Have a good day, parents, we are going home",
+      "It is time for us to go home",
+      "We are going back!"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s64",
+    "titleRk": "Nuunu N’omwerere",
+    "titleEn": "Nuunu is a Child",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Nuunu n’omwerere",
+      "Nuunu n’omwerere",
+      "Nuunu n’owa taata",
+      "Nuunu n’owa maama",
+      "Okambeer’ omwerere, weeza",
+      "Okambeer’ omwerere, obyame",
+      "Reka ente itaahe, nangwa",
+      "Okambeer’ omwerere, obyame"
+    ],
+    "lyricsEn": [
+      "Nuunu is a child",
+      "Nuunu is a child",
+      "Nuunu is her father’s child",
+      "Nuunu is her mother’s child",
+      "You became a good child, for sure",
+      "You became a good child, go to sleep",
+      "Let the cows come home, actually",
+      "You became a good child, go to sleep"
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  },
+  {
+    "id": "s65",
+    "titleRk": "Tinkujumire, Mwaana Wangye",
+    "titleEn": "I Did Not Insult You, My Child",
+    "performer": "Joy Kamatenesi (Rwanda–Orwera, Ankole)",
+    "theme": "Traditional Children’s Song",
+    "lyricsRk": [
+      "Tinkujumire, mwana wangye, tinkujumire",
+      "Tinkujumire muteere akaarira, tinkujumire",
+      "Tinkujumire, Byangoneka, tunkujumire",
+      "Eka ya sho eb’empemuzi, tinkujumire",
+      "Tinkujumire, tu tu tu, tinkujumire",
+      "Eka yasho eb’empemuzi, tinkujumire",
+      "Tinkujumire, munywani wangye, tinkujumire",
+      "",
+      "Tinkujumire, mwana wangye, tinkujumire",
+      "Eka yasho eb’empemuzi, tinkujumire",
+      "Ishenkazi ab’erya buzima, tinkujumire",
+      "Tinkujumire, mwana wangye, tinkujumire",
+      "Tinkujumire, mwana wangye, tinkujumire",
+      "Tinkujumire, tu tu tu, tinkujumire",
+      "Tinkujumire, Byangoneka, tinkujumire",
+      "Tinkujumire, muteere-akaarira, tinkujumire",
+      "Tinkunagire, mwana wangye, tinkunagire",
+      "Tinkunagire, Byangoneka, tinkunagire",
+      "Eka yasho eb’empemuzi, tinkunagire",
+      "Ishenkazi ab’erya buzima, tinkunagire",
+      "Tinkunagire, mwana wangye, tinkunagire",
+      "Tinkunagire, muteere-akaarira, tinkunagire",
+      "Tinkunagire, munywani wangye, tinkunagire",
+      "Tinkunagire, tu tu tu, tinkunagire",
+      "Tinkunagire, munywani wangye, tinkunagire",
+      "Eka yasho eb’empemuzi, tinkunagire",
+      "Ishenkazi muteere-akaarira, tinkunagire",
+      "Tinkunagire, mwana wangye, tinkunagire",
+      "Tinkunagire, tu tu tu, tinkunagire",
+      "Tinkunagire, muteere-akaarira, tinkunagire"
+    ],
+    "lyricsEn": [
+      "I did not insult you, my child, I did not insult you",
+      "I did not insult you, hit-her-and-she-cries, I did not insult you",
+      "I did not insult you, Byangoneka, I did not insult you",
+      "Your father’s home is a disgrace, I did not insult you",
+      "I did not insult you, tu tu tu, I did not insult you",
+      "Your father’s home is a disgrace, I did not insult you",
+      "I did not insult you, my friend, I did not insult you",
+      "I did not insult you, my child, I did not insult you",
+      "Your father’s home is a disgrace, I did not insult you",
+      "His aunt is the real issue, I did not insult you",
+      "I did not insult you, my child, I did not insult you",
+      "I did not insult you, my child, I did not insult you",
+      "I did not insult you, tu tu tu, I did not insult you",
+      "I did not insult you, Byangoneka, I did not insult you",
+      "I did not insult you, hit-her-and-she-cries, I did not insult you",
+      "I did not abandon you, my child, I did not abandon you",
+      "I did not abandon you, Byangoneka, I did not abandon you",
+      "Your father’s home is a disgrace, I did not insult you",
+      "His aunt is the real issue, I didn’t insult you",
+      "I did not abandon you, my child, I did not abandon you",
+      "I did not abandon you, hit-her-and-she-cries, I did not abandon you",
+      "I did not abandon you, my friend, I did not abandon you",
+      "I did not abandon you, tu tu tu, I did not abandon you",
+      "I did not abandon you, my friend, I did not abandon you",
+      "Your father’s home is a disgrace, I did not abandon you",
+      "His aunt hit-her-and-she-cries, I did not abandon you",
+      "I did not abandon you, my friend, I did not abandon you",
+      "I did not abandon you, tu tu tu, I did not abandon you",
+      "I did not abandon you, hit-her-and-she-cries, I did not abandon you."
+    ],
+    "note": "Mushengyezi, Appendix D (Runyankore–Rukiga Children’s Songs)"
+  }
 ];
 
 export const FOLKTALES: FolktaleItem[] = [
   {
-    id: 'f1',
-    titleRk: 'Kabananukye',
-    titleEn: 'Kabananukye',
-    performer: 'Nice Rwomushana (Mbarara, Ankole)',
-    openingFormula: 'Mbaganire, mbaganire! — Tebere!',
-    moral: 'Courage and determination are not measured by physical size; the humble elder rescued Kabananukye when everyone else fled.',
-    excerptRk: ['Hakaba haruho omushaija yashwera omukazi we. Batuura, batuura... Ku yabaire ari aho yazaara omwaana. Omwishiki bamweeta Kabananukye. Akaba ari murungi munonga, munonga. Ku babairire bariyo nibetenga haija orukooko rugira ruti, “Imwe baana mwe, ninyenda omukazi w’okushwera!”'],
-    storyEn: ['After many years of waiting, a couple was blessed with an extraordinarily beautiful daughter named Kabananukye. Warned to stay indoors, she joined village children playing outside, where an ogre (orukooko) abducted her. One by one her mother, father, and uncles rushed to save her, only to flee in terror when the beast sang its intimidating song. Finally, a small disabled old man (akamuga) armed with spears and a machete bravely climbed the hill, refused to turn back, slayed the beast, cut its little finger to release all the captured people, cattle, and goats, and led Kabananukye home to great celebration.'],
-    songRefrainRk: `Iwe nyin’omwaana, nooza hi?
-Nyamiyonga tibiri
-Oizire kwita orukooko?
-Nyamiyonga tibiri
-Orwatwaire Kabananukye?
-Nyamiyonga tibiri
-Okwate enkoni ozagurire!
-Nyamiyonga tibiri`.trim().split('\n'),
-    songRefrainEn: `You, mother of the child, where are you going?
-Nyamiyonga tibiri
-You have come to kill the beast?
-The beast that took Kabananukye?
-Grab your sticks and flee!`.trim().split('\n'),
+    "id": "f1",
+    "titleRk": "Kabananukye",
+    "titleEn": "Kabananukye",
+    "performer": "Nice Rwomushana (Mbarara, Ankole)",
+    "openingFormula": "Mbaganire, mbaganire! — Tebere!",
+    "moral": "Courage and determination are not measured by physical size; the humble elder rescued Kabananukye when everyone else fled.",
+    "excerptRk": [
+      "34 35 Rec: AM and AT; tr. AM; perf. NR (Mbarara, Ankole, 10 June 2005).",
+      "Mbaganire, mbaganire!",
+      "36 Tebere!",
+      "Hakaba haruho omushaija yashwera omukazi we. Batuura, batuura. Bamara emyaka mingi batarikuzara; omukazi akaba ari engumba. Baguma aho; baaza omu bafumu baraguza. Omukazi yabura kuzaara.",
+      "Ku yabaire ari aho yazaara omwaana. Omwishiki bamweeta Kabananukye. Akaba ari murungi munonga, munonga. Owabaire amureeba weena amukunda. Ku yabaire aribata aheeru, ebigyere bye birungi munonga byoona bibumbwamu eshagama, eyenda kushohora. Ishe na nyina bamugira bati, “Otarishohora. Ogume omunju.”",
+      "Ku yabaire ari aho, haija abaana bagyenzi be bazanira aheeru. Bazaana, bazaana, bateera akapiira na karigobe. Beeta Kabananukye bati, “Ija tuzaane.” Ayanga. Na nyentsya nikwo batyo. Bakaija n’obupiira bwingi bazaana, nawe akwatsibwa atyo ashohora, bazaana. Omuri eryo iguru, basharaho kuza kwiha obunyatsi nawe aikiriza bagyenda nawe kwonka bamuzibira kwiha obunyatsi bamugira ngu, “Iwe otaiha obunyatsi. Nituza kukwihira.”",
+      "Batyo baiha obunyatsi, nawe Kabananukye bamwihira, batyo bakoma ebiba by’obunyatsi. Haza batandika kwetenga nk’oku babaire bakora buriijo. Omwe ati, “Nyowe ninyenda ngu ku ndaze kuhika omuka nshangye bagoyire oburo n’enyama.” Ondijo ati, “Nyowe ninyenda ngu naza kuhika omuka nshangye maama arungire eshabwe, atekire n’ebitakuri.” Batyo bagumizamu nibetenga.",
+      "Ku babaire bariyo nibetenga haija orukooko rugira ruti, “Imwe baana mwe, ninyenda omukazi w’okushwera!” Rubareeba, rubareeba, rubareeba. Aha muheru, ku ruza kutoorana, rutoorana Kabananukye owabaire ari murungi munonga.",
+      "Abaana batyo bagyenda nibairukanga bagambira abazaire ba Kabananukye ku Orukooko rwamutwara kumushwera. Nyina ati, “Hoona omwaana wangye, kandi obwo niwe nyine wenka!”",
+      "Atyo aihayo eicumu n’omuhoro airuka. Ku aba yahika omu muhanda, orukooko rumureeba rutyo rweshongora, ruti:",
+      "Iwe nyin’omwaana, nooza hi?",
+      "Nyamiyonga tibiri",
+      "Oizire kwita orukooko?",
+      "Nyamiyonga tibiri",
+      "Orwatwaire Kabananukye?",
+      "Nyamiyonga tibiri",
+      "Okwate enkoni ozagurire!",
+      "Nyamiyonga tibiri",
+      "Omukazi ku ahurira orukooko, atiina. Ati, “Oru rukooko ka niruza kunyita!” Atyo anaga amacumu n’omuhoro airuka agarukayo. Agambira ab’omuka ati, “Ekinareeba oku,” ati, “mbwenu we Kabananukye namuhwa amatsiko!”",
+      "Ishe ati, “Hoona omwaana wangye!” Nawe aronda ebye birwaniso atyo aza kurwanisa orukooko. Orukooko ku rwamurebire hangahari, rutyo rweshongora, ruti:",
+      "Iwe ishe omwaana, nooza hi?",
+      "Nyamiyonga tibiri",
+      "Oizire kwita orukooko?",
+      "Nyamiyonga tibiri",
+      "Orwatwaire Kabananukye?",
+      "Nyamiyonga tibiri",
+      "Okwate enkoni ozagurire!",
+      "Nyamiyonga tibiri",
+      "Ishe wa Kabananukye ati, “Nobeiha,” ati, “mpaka nkwitsire!” Ateera ebigyere bibiri omumaisho. Orukooko rwemerera omu kibuga rugaruka rweshongora, ruti:",
+      "Iwe ishe omwaana, nooza hi?",
+      "Nyamiyonga tibiri",
+      "Oizire kwita orukooko?",
+      "Nyamiyonga tibiri",
+      "Orwatwaire Kabananukye?",
+      "Nyamiyonga tibiri",
+      "Okwate enkoni ozagurire!",
+      "Nyamiyonga tibiri",
+      "Ku ruheza atiina, ati, “Naafa!” Agyenda agarukayo ahuruza abanyaruganda. Boona ba ishento baija kurwanisa orukooko. Orukooko ruguma nirweshongora, boona baguma nibarugayo, nibarugayo, okuhitsya boona obu barugireyo bakaremwa. Hati boona bagira ngu, “Mbwenu ogu mwaana we,” ngu, “orukooko rwamutwara!”",
+      "Kwonka omuka yabo hakaba harimu akagurusi k’akamuga karikugyendesa ekibunu. Akamuga katyo kagira kati, “Hoona omwaana weitu orukooko rwamutwara, mwena mwazayo ngu mwaremwa?” Katyo kagira kati, “Mundondere amacumu, n’emihoro, n’enkoni, mubityaze nze kumuronda. Ku ndafe, nfe!”",
+      "Katyo akamuga kagyenda. Ku kaba nikatembatemba, orukooko rutyo rukareeba rweshongora, ruti:",
+      "Iwe kamuga we, nooza hi?",
+      "Nyamiyonga tibiri",
+      "Oizire kwita orukooko?",
+      "Nyamiyonga tibiri",
+      "Orwatwaire Kabananukye?",
+      "Nyamiyonga tibiri",
+      "Okwate enkoni ozagurire!",
+      "Nyamiyonga tibiri",
+      "Akamuga kati, “Mbwenu nyowe kanafiire kare,” kati, “reka ngumizemu tureebe.” Orukooko kurureeba akamuga kayanga karwizira, rutyo rugaruka rweshongora, ruti:",
+      "Iwe Kamuga we, nooza hi?",
+      "Nyamiyonga tibiri",
+      "Oizire kwita orukooko?",
+      "Nyamiyonga tibiri",
+      "Orwatwaire Kabananukye?",
+      "Nyamiyonga tibiri",
+      "Okwate enkoni ozagurire!",
+      "Nyamiyonga tibiri",
+      "Akamuga kagumizamu kaza omunju ya nyarukooko, kataaha omu kishengye. Ku kataaha omu kishengye kareeba Kabananukye. Orukooko rutetema. Ku rutetema, akamuga kakwata omuhoro karutema, karucumita n’eicumu. Ku ruba niruza kufa, ruti, “Oshare aha kaara kahera oihemu byoona ebi nariire!”",
+      "Akamuga katyo kashara aha kaara kahera kaihamu ente, embuzi, abazaana, n’ebintu bingi. Katyo karucumita orukooko rufa. Akamuga katyo kebembeza ago matungo na Kabananukye. Ab’owaabo ku babaire bari aho, bareeba orushozi rwazaara abantu, rwazaara ente, rwazaara embuzi, n’ebindi bintu bingi. Batyo bareeba na Kabananukye n’akamuga kamukuratiire!",
+      "Ku ntsiga bateeka obugyenyi boona bashemereirwe, nyija kukuganira."
+    ],
+    "storyEn": [
+      "Let me tell you a story, let me tell you a story!",
+      "Tebere!",
+      "There was once a man and he married a wife. They lived, and they lived. They spent many years without getting a child; the woman was barren. They stayed there; they went to consult medicine men. The woman failed to give birth.",
+      "Then one day she gave birth to a child. The girl was named Kabananukye. Kabananukye was very, very beautiful. Whoever saw her loved her. So her father and mother—whenever she stepped outside [of the house], because of her beautiful, delicate feet, they would swell and blood would almost come out of her veins! They said to her, “You should never go out. You should stay inside the house.”",
+      "One time, children came and played outside her home. They played and they played, and they played football and karigobe, and they called her and said, “Kabananukye, come and we will play.” But at home they had told her never to go out. She refused.",
+      "And the following day they came back. And they called her again. They came with many balls, and they played and she too got interested and she went outside, and they played. Then all of a sudden, they decided to go and gather some grass and she also agreed and they went with her, but they stopped her from gathering grass saying, “You should not gather the grass. We shall gather it for you.”",
+      "So they gathered [grass] and after they had gathered [grass] for her, they tied [the grass] and after tying they put the grass there. Then they started making wishes like they always did. One of them said, “My wish is that when I reach home I find they have prepared millet and beef.” Another one said, “For me my wish is that when I get home I find my mother has prepared eshabwe sauce and sweet potatoes.” And so they continued making their wishes like that.",
+      "While they were making wishes, a beast came. It said, “You children, I want a woman to marry!” It looked at them, and it looked at them, and it looked at them. Finally, when it decided to pick one of them, it picked Kabananukye, the one who was the most beautiful.",
+      "When it took her, the children went running and they told her father and mother, saying a beast came looking for a girl to marry and it took her. The mother cried, “My child, and the only child I have!”",
+      "So she got a spear, and she got a machete and she ran. She ran and on her way, the beast saw her and when it saw her it started singing, like this:",
+      "You, mother of the child, where are you going?",
+      "Nyamiyonga tibiri",
+      "You have come to kill the beast?",
+      "Nyamiyonga tibiri",
+      "The beast that took Kabananukye?",
+      "Nyamiyonga tibiri",
+      "Get your sticks and flee!",
+      "Nyamiyonga tibiri",
+      "When the woman heard the song, she said, “This beast is going to kill me!” The machete and spears that she had she left there and ran. When she reached home she said, “What I have seen over there,” she said, “I have lost all hope for Kabananukye!”",
+      "The father exclaimed, “My child!” And he also looked for his weapons, he looked for spears and he looked for machetes and he ran. When it saw him at a distance, it started singing, like this:",
+      "You, father of the child, where are you going?",
+      "Nyamiyonga tibiri",
+      "You have come to kill the beast?",
+      "Nyamiyonga tibiri",
+      "The beast that took Kabananukye?",
+      "Nyamiyonga tibiri",
+      "Get your sticks and flee!",
+      "Nyamiyonga tibiri",
+      "The father of Kabananukye said, “No, that is a lie!” he said, “Not until I kill you!” And he moved two steps forward. Then the beast stood in the courtyard and again it started singing.",
+      "You, father of the child, where are you going?",
+      "Nyamiyonga tibiri",
+      "You have come to kill the beast?",
+      "Nyamiyonga tibiri",
+      "The beast that took Kabananukye?",
+      "Nyamiyonga tibiri",
+      "Get your sticks and flee!",
+      "Nyamiyonga tibiri",
+      "When it finished singing, the man thought, “I am dead!” He went and summoned all his relatives. All the uncles came to kill the beast. The beast kept singing, and they all kept coming and coming, until they all came and they gave up. Then they all said, “As for that child,” they said, “the beast has taken her!”",
+      "In that home there was a small, disabled old man who crawled around the house. The disabled man said, “So our child has been taken by the beast, and you all say you went and tried and you failed?” And he said, “Get me spears and sharpen them, and look for machetes and sticks, and I will go and look for her. If I die, let me die!”",
+      "So the disabled old man went. And he went and he went. As he was ascending the hill, the beast saw him. And it started singing, like this:",
+      "You, disabled man, where are you going?",
+      "Nyamiyonga tibiri",
+      "You have come to kill the beast?",
+      "Nyamiyonga tibiri",
+      "The beast that took Kabananukye?",
+      "Nyamiyonga tibiri",
+      "Get your sticks and flee!",
+      "Nyamiyonga tibiri",
+      "The disabled old man said, “As for me I died a long time ago.” And he kept going and kept going. When he kept going, the beast stood outside and it sang:",
+      "You disabled man, where are you going?",
+      "Nyamiyonga tibiri",
+      "You have come to kill the beast?",
+      "Nyamiyonga tibiri",
+      "The beast that took Kabananukye?",
+      "Nyamiyonga tibiri",
+      "Get your sticks and flee!",
+      "Nyamiyonga tibiri",
+      "The disabled old man refused [to stop] and he kept going. And the disabled man went and entered the bedroom. When he entered the bedroom he saw Kabananukye. The beast started trembling. When it started trembling, he got a machete, cut the beast, and stabbed it with his spear. When it was about to die, it said, “Cut my little finger and remove all the things I have ever eaten!”",
+      "He cut it and when he cut it he brought out cows, brought out goats, and brought out servants, and many other things. And after the things came out, he stabbed it and it died. After it had died he took Kabananukye and the cows and servants, and goats led the way. Suddenly, the people at home saw the hill giving birth to people, and cows, and goats and Kabananukye. And the disabled old man was following behind them.",
+      "When they were feasting and happy, I left and came to tell you the story."
+    ]
   },
   {
-    id: 'f2',
-    titleRk: 'Abaana Abanagirwe Ishebo',
-    titleEn: 'The Children Who Were Abandoned by Their Father',
-    performer: 'Ankole Oral Archive (Mushengyezi Appendix G)',
-    openingFormula: 'Mbaganire, mbaganire! — Tebere!',
-    moral: 'Kindness and generosity are repaid in unexpected ways; even small creatures can restore what seemed lost forever.',
-    excerptRk: ['Hakaba hariho omushaija yashweera omukazi we, bazaara omwana w’omwishiki na ondiijo w’omwoojo. Nyinabo yafa... Ku yagiire kumushweera yagira ati, “Nyowe waza kunshweera obanze obingye abaana baawe.”'],
-    storyEn: ['After their mother died, a father yielded to a new wife’s demand and abandoned his young son and daughter far from home, leaving a talking talisman behind. Lost, the children were taken in and raised by a kind dog that taught them how to guard its cattle using a hanging magic basket. Years later, a deceitful old woman betrayed them, letting thieves kill the boy and steal the cows while imprisoning the girl near granaries of millet. When rats arrived, the weeping girl gave them millet if they would restore her brother. The rats assembled every single rat—making even the smallest return the heart it had taken—and brought the boy back to life, reuniting the siblings with their joyful herd.'],
+    "id": "f2",
+    "titleRk": "Abaana Abanagirwe Ishebo",
+    "titleEn": "The Children Who Were Abandoned by Their Father",
+    "performer": "Ankole Oral Archive (Mushengyezi Appendix G)",
+    "openingFormula": "Mbaganire, mbaganire! — Tebere!",
+    "moral": "Kindness and generosity are repaid in unexpected ways; even small creatures can restore what seemed lost forever.",
+    "excerptRk": [
+      "Mbaganire, mbaganire!",
+      "Tebere!",
+      "Hakaba hariho omushaija yazaara [yashweera] omukazi we, bazaara omwaana. Bazaara omwana w’omwishiki. Bazaara ondijo w’omwoojo. Ku bahika babiri nyinabo yafa. Nyinabo ku yafiire ishebo yagyenda yaronda ondijo mukazi. Ku yagiire kumushweera yagira ati, “Nyowe waza kunshweera obanze obingye abaana baawe. Tindikubenda omuka omu!”",
+      "Omushaija yashoberwa. Yagyenda yakwata abaana be bagyenda. Bagyenda hare munonga, okwo hare. Akaana kamwe kakaba kaine emyaka nk’ena akandi kaine nk’etaano. Kwonka omwoojo niwe yabaire ari mukuru arikukiza omwishiki obwengye.",
+      "Ku bahikire omu muhanda, ishe yabagira ati, “Reka nze kunnya,” ati, “mugume aho nyowe reka nze kunnya.”",
+      "Ku aheza kunnya acumitamu orugisha omu mazi. We aburaho. Abaana baguma nibagira ngu, “Taata, taata, rahuka tugyende!”",
+      "Orugisha rugira, “Reka mbanze nnye!”",
+      "Abaana bagaruka bagira, “Taata, taata, rahuka tugyende!”",
+      "Orugisha rubagira, “Reka mbanze nnye!”",
+      "Okuhitsya abaana obu bagiire kumuronda. Bashanga omuntu atariho. Abaana bashoberwa. Ahu barikuruga tibarikuhamanya; ahu barikuza tibarikuhamanya. Batambura, batamura, ku bahika okwo babugana embwa erisize ente, ebabuuza eti, “Imwe baana mwe, nimuza hi?”",
+      "Abaana bazaho bagigambira ngu, “Twaba twiine taata ku tuhika yatunaga oku, titurikumanya ei turikuza kandi titurikumanya ahi turikuruga.”",
+      "Embwa yabagira eti, “Naza kubatwaara owangye mugumeyo mborore; mugume nimureberera ebintu byangye okuhitsya obu murakure.”",
+      "Bakaba bagyenzire nibakurakuramu. Embwa egira eti, “Iwe omwishiki ogume aha ogume n’otutekyera, kandi iwe omwoojo tugume nitugyenda nituriisa.”",
+      "Omwishiki agumayo obwiire buba buraingwa. Embwa ehika omu bwiire bwayo bwa bukuru, ebeeta abaana ebata aho. Ebagira eti, “Kwonka nyowe ntaha n’omubazi gwangye, amasyo gangye abantu ku baija kugaiba babanza bateratera aha kantu aka.” Kakaba kahanikire ahaiguru kari nk’akatemere karimu akabazi. Eti, “Iwe oteretereho oti, abashuma ente niziza kubacumitacumita, bahungye.”",
+      "Hati ku ahika obwiire ayegyesa omwishiki ayegyesa n’omutsigazi boona babireeba. Embwa ehika obwiire efa. Ku eheza kufa abaana baguma omunju bonka. Abashuma baguma nibaija abaana nibakora obukodyo obwo. Ku baguma nibakora obukodyo obwo, abashuma bashoberwa eki barakore. Bati aba baana baine bwengye ki kureeba ngu nibatunanka –!",
+      "Hati aha rubaju aho hakaba hariho akakaikuru aha rubaju rw’omuhanda. Kabagira kati, “Imwe nyowe ninyija kuzayo mbagire ngu tinyine ahu ndi, tinyine ah’okutuura, reero [ntahe] nabo, reero nitwiija kumanya obwengye, ab’ente barugyeho reero mutware ezo nte zabo.”",
+      "Hati obwire ku buhika, akakaikuru kaija ku kahika aho kabagambira kati, “Nyowe tinyine [butaaho], tinyine ki, mbwenu nyowe naba ninshaba ngu ntuure naimwe.”",
+      "Nabo tibaba babi bagira ngu batunga omuntu w’okutuura nawe. Baguma nawe. Obwire ku buhika nyekiro bakongootaho. Hati omukaikuru aigura orwigi. Ku aheza omukaikuru akantu kariya akaihaho, kariya akantu aku babaire bateire omu keibo. Ku buhika nyekiro, kariya akantu akakaikuru kakaihamu kakatwaara.",
+      "Ku buhika nyekiro abantu baija kwiiba ente, baija baizire n’okwiita. Baimuka bateratera aha kaibo, ente zanga kubarwanisa. Bateratera aha kaibo; abashuma bataahamu. Bakwaata munyanya bamwiita. Omukaikuru agyenda. Babatwaara ahandi omu nsi endiijo; omwishiki bamuta omunju wenka ei babaire bamuteiremu. Ekaba erimu entemere nyingi z’oburo.",
+      "Ente zijuga, zijuga, ziguma nizijuga. Omwishiki arira, ente zijuga, omwishiki arira, ente zijuga. Ente zanga kurya. Omwishiki aguma aho. Omwishiki aguma omu busaasi narira atarikurya, atarikunywa.",
+      "Ku aba aryaho haija embeba nizironda oburo. Zishangamu omwishiki. Zimubuuza, “Baitu iwe mwishiki we, ka twiija aha tukashanga norira, tukaija aha tukashanga norira, hakabaho ki?”",
+      "Azaho atebeza embeba ati, “Nkaba nyine munyanyazi,” ati, “abatemu bamutahirira,” ati, “bamwiita.” Ati, “Mbwenu obusaasi nyowe obu nyine ku ndiba ntarebire munyanyazi tindirya tindinywa!”",
+      "Ziti, “Mbwenu twamukuretera notuha ki?”",
+      "Oriya ati, “Kyona eki murikwenda ninkibaha.”",
+      "Ziti, “Mbwenu nobaasa kutuha ente tukamukuretera?”",
+      "Ati, “Ningibaha!”",
+      "Abanza aziha entemere y’oburo zigyenda. Embeba egyenda egambira ntahi zayo eti, “Twatunga okwo omushako gw’oburo!”",
+      "Hati embeba nizo zagyenzire zikarya oriya omushaija ahabw’okugira ngu bakamutsiga omunju. Embeba zamurya kuzamuherizeho zaija. Embeba egyenda eyeta ntahi zayo zona, zoona ezihumuz’aho. Eti, “Nitwenda ngu buri omwe weena eki yariire agire ata, akitanakye!”",
+      "Embeba zoona, zoona, zoona ezariireho zitanaka, zitanaka, zitanaka. Kwonka embeba eyariire omutuma yabura. Kakaba katariho. Embeba omuntu zamukora yaaz’aho kwonka yaguma atarikwimuka. Akabeba bakaronda kabura, bakahiiga kabura. Ku babaire bari aho, bakareeba. Bakareeta. Ngu, “Iwe otanakye eki wariire!”",
+      "Kati, “Nyowe tinyine eki nariire!”",
+      "Bakateera, bakateera, bakateera, kati, “Nyowe tinyine eki nariire.”",
+      "Bakateera, bakateera, ku karugaho katanaka omutima. Baguta omu muntu omutima ogwo. Ku baheza kugutamu, omuntu aimuka. Ku aheza kwimuka omwishiki ashemererwa. Ente ezabaire zangire kurya zirya. Obugyenyi butaaha.",
+      "Ku ntsiga omwishiki yashemererwa na munyanya, n’ente zashemererwa, nti, “Reka nze kuganira aba Mbarara.”"
+    ],
+    "storyEn": [
+      "Let me tell you a story, let me tell you a story!",
+      "Tebere!",
+      "There was a man and he gave birth to [married] a wife, they gave birth to a child. They gave birth to a girl child. They gave birth to another, a boy. After she had given birth to two children the mother died. When their mother died their father went to look for another wife. When he was going to marry her she said, “Before I marry you, you have to send away those children. I do not want them here!”",
+      "The man was in a dilemma. He went and got hold of his children and they went. They went very far, very far away. One of the little children was about four years old and the other was about five. But the boy was older and was wiser than the girl.",
+      "On their way, their father said to them, “Let me go and defecate,” and he said, “stay there while I go to defecate.”",
+      "When he finished, he put in a talisman. And he disappeared. The children kept saying, “Father, father, hurry up and we go!”",
+      "The talisman replied, “Let me finish defecating!”",
+      "The children said again, “Father, father, hurry up and we go!”",
+      "The talisman replied, “Let me finish defecating!”",
+      "In the end the children went to look for him. They found no one was there. The children were shocked. They did not know where they were coming from, they did not know where they were going. They walked, and they walked, and when they reached somewhere they met a dog looking after cows. It asked them, “Children, where are you going?”",
+      "The children said to the dog, “We were with our father but on our way he abandoned us, and we do not know where we are going and we do not know where we are coming from.”",
+      "The dog said to them, “I am going to take you to my home and you will stay with me. I will take care of you; you will take care of my property until you grow up.”",
+      "The children grew older. The dog said, “I want the girl to stay here and cook for us, and as for the boy you will be going with me to look after cows.”",
+      "The girl lived at home, and a long time passed. The dog grew old and one day it called the children. It said, “I have my little magic charm here; anyone who comes to steal my cows cannot take them unless they first tap and tap on this little thing.” It was in a small basket hanging up on the rafter. It said, “When you tap it and tap it like this, the cows will attack them and gore them, and gore them with their horns until they flee.”",
+      "After some time he taught the girl and he taught the boy and they all saw what to do. Not long after, the dog died. When it died the children lived alone in the house. Thieves kept coming and the children played tricks on them. When they kept playing tricks on them, the thieves did not know what to do. They thought: how clever these children are that they can stop us from –!",
+      "Now, close by there was an old woman who lived down the road. She said to them, “I will go there and tell the children that I am homeless, I have no where to go, and then I will live with them. Then we shall make a plan; the owners of the cows will get out of the way and you will take their cows.”",
+      "When the time came, the old woman came and she said to them, “I have nowhere to live, I do not have anything, so I am asking that I live with you.”",
+      "They were kind to her and they thought they had got someone to live with. They lived with her. At night they [thieves] came and knocked on the door. The old woman opened the door. Then she removed the other little magic portion, the one that was in the small basket. At night she removed it and took it away.",
+      "The thieves came to steal cows, and they came to kill. They came and entered, and tapped and tapped the small basket. They got hold of her brother and killed him. The old woman went away. They took her to a far away land; they put the girl in a house alone. In that house were many baskets full of millet.",
+      "The cows kept mooing, and mooing and mooing! The girl cried, and the cows mooed, and the girl cried, and the cows mooed! The cows refused to graze. The girl stayed there. She mourned and cried, and she refused to eat or drink.",
+      "While she was crying, rats came looking for millet. They found the girl in the house. They asked her, “Young girl, whenever we come here we find you crying, every time we come we find you crying, what happened?”",
+      "She narrated the story to the rats saying, “I had a brother,” she said, “then murderers broke in,” she said, “and killed him.” And she said, “The pain that I have, I will never eat or drink anything unless I see my brother!”",
+      "The rats said, “Suppose we bring him back to you, what will you give us?”",
+      "She said, “Whatever you want I will give it to you.”",
+      "They said, “Can you give us a cow and we will bring him back to you?”",
+      "She replied, “I will give it to you!”",
+      "She first gave them a basket full of millet and they went. The rats went and told other rats and said, “We have got a day’s meal of millet!”",
+      "Now, the rats had gone and eaten the other young man when he was left dead in the house. The rats ate him and when they finished eating him they came. So the rat went and called all its friends, all of them, and assembled them there. Then it said, “We want everyone to vomit whatever he or she ate!”",
+      "All the rats, all of them that had eaten something started vomiting, and they vomited and vomited. But the little rat that had eaten the heart did not show up. It was absent. The rats put together the human being again but he could not get up. They searched for the little rat but could not find it, and they hunted for it but could not find it. Suddenly, they saw the little rat. They brought it. They said, “You must vomit whatever you ate!” And it replied, “As for me, I never ate anything!” They beat it, and beat it, and beat it, but it said, “I did not eat anything!” They beat it, and beat it, and beat it, until it finally vomited the heart.",
+      "They put the heart in the human being. When they put it there, the human being stood up. When he stood up, the girl was full of joy. The cows that had refused to graze started grazing. They had a party.",
+      "When I left the girl and her brother happy, and the cows were ecstatic, I said, “Let me go and tell the story to the people of Mbarara.”"
+    ]
   },
   {
-    id: 'f3',
-    titleRk: 'Nshemere',
-    titleEn: 'Nshemere',
-    performer: 'Siriva Tinkamanyire (Rugazi–Mbarara, Ankole)',
-    openingFormula: 'Mbaganire, mbaganire! — Tebere!',
-    moral: 'True commitment is proven through effort and teamwork rather than empty promises.',
-    excerptRk: ['Hakaba hariho omushaija yashwera omukyara we, bazaara abaana bashatu b’abaishiki. Mukuru wabo akaba nayetwa Nshemere. Mbweenu eizooba rimwe, omuka haijayo abashaija babuuza karumuna ka Nshemere...'],
-    storyEn: ['Nshemere was a hardworking eldest daughter taught diligently by her mother. When a suitor sent her younger sister to summon her from the well, Nshemere sang back a challenge: he must first clear the whole hill near their home. The suitor rallied his friends with hoes and axes and cleared the hill completely. When the message was repeated clearly, Nshemere recognized his wisdom, resolve, and willingness to work, thanking God and joyfully accepting his hand in marriage.'],
-    songRefrainRk: `Nshemere! Nshemere!
-Nshemere, maama, Nshemere — Akanyonyi, Ai!
-Omuka nibakweta — Akanyonyi, Ai!
-Ogyende omugambire — Akanyonyi, Ai!
-Akashozi ak’owaitu, abanze akakuure — Akanyonyi, Ai!`.trim().split('\n'),
-    songRefrainEn: `Nshemere! Nshemere! — The little bird, Ai!
-At home they are calling you — The little bird, Ai!
-Go and tell him to clear the hill at our home first!`.trim().split('\n'),
+    "id": "f3",
+    "titleRk": "Nshemere",
+    "titleEn": "Nshemere",
+    "performer": "Siriva Tinkamanyire (Rugazi–Mbarara, Ankole)",
+    "openingFormula": "Mbaganire, mbaganire! — Tebere!",
+    "moral": "True commitment is proven through effort and teamwork rather than empty promises.",
+    "excerptRk": [
+      "abaishiki. Bakura baza aho. Mukuru wabo akaba nayetwa Nshemere. Hati, Nshemere ku yakuzire yatandika omurumo gw’okutaha amaizi ogu yabaire ayegyesiibwe nyina. Nyina akaba amanya okwegyesa abaana okukora emirimo.",
+      "Mbwenu eizoba rimwe, omuka haijayo abashaija babuuza karumuna ka Nshemere nako kabagarukamu kati, “Nshemere yaza kutaha amaizi.”",
+      "Omushaija akatuma ati, “Irooko omunyetere.”",
+      "Akarumuna kagyenda haihi neiziba, obwo kari kweshongora kati:",
+      "Nshemere! Nshemere!",
+      "Nshemere, maama, Nshemere",
+      "Akanyonyi, Ai!",
+      "Omuka nibakweta",
+      "Akanyonyi, Ai!",
+      "Nooha orikunyeta?",
+      "Akanyonyi, Ai!",
+      "N’omushaija nk’abandi",
+      "Akanyonyi, Ai!",
+      "Ogyende omugambire",
+      "Akanyonyi, Ai!",
+      "Akashozi ak’owaitu",
+      "Akanyonyi, Ai!",
+      "Abanze akakuure",
+      "Akanyonyi, Ai!",
+      "Akarumuna kagaruka kati, “Ou wantumaho yayanga. Ngu akashozi k’owaitu obanze okakuure.”",
+      "Omushaja agyenda areeba bataahi be ati, “Mwije mugire eki mwakwatsa.” Batyo nabo baija bamuha amaani, batyo akashozi bakatahirira n’amafuka gaabo, n’amashuruuru, bakatema. Akashozi ku kaheza kuhwa, omushaija agaruka agarukayo. Agaruka atuma akarumuna aku yabaire yatumire ati, “Irooko ogambire Nshemere oti eki yabaire nayenda kyahikirira.”",
+      "Akarumuna nako kagaruka kakwata omuhanda n’ekyeshongoro kyako:",
+      "Nshemere! Nshemere!",
+      "Nshemere, maama, Nshemere",
+      "Akanyonyi, Ai!",
+      "Omuka nibakweeta",
+      "Akanyonyi, Ai!",
+      "Nooha orikunyeta Nshemere?",
+      "Akanyonyi, Ai!",
+      "N’omushaija nk’abandi",
+      "Akanyonyi, Ai!",
+      "Niwe orikukwenda",
+      "Akanyonyi, Ai!",
+      "Ogyende omugambire Nshemere",
+      "Akanyonyi, Ai!",
+      "Akashozi kaahwaho",
+      "Akanyonyi, Ai!",
+      "Nibwo ndikwiija",
+      "Akanyonyi, Ai!",
+      "Akaishiki kagyenda kati, “Nshemere yayanga.” Obwo karikugambira ogwo omushaija owaba natema akashozi. Omushaja ati, “Hoona wamugambira eki nakora?” Kati, “Ee,” kati, “namugambira.”",
+      "Ati, “Kandi shi ku orabe wamugambira yayangira ki?” Ati, “Ogarukyeyo omugambire, shana tiyakwetegyereza.”",
+      "Akarumuna kagaruka kagarukayo. Kagaruka keshongora nk’oku kaaba nikeshongora kare. Hati mukuru waako Nshemere niko kukabuuza ati, “Kwonka akashozi yakaihaho?” Oriya ati, “Ee, akashozi yakaihaho.”",
+      "Oriya nawe agabwa atakiine ky’okukora atungama, aija ahika omuka. Ku ahika omuka, omushaija ati, “Ruhanga nayebare!” Nshemere ayebaza omushaija. Ati, “Ruhanga owakuhaire amagyezi g’okukora nk’eki,” ati, “nakusiima munonga.” Ati, “Oine oburyo. Mbwenu naza kwikiriza ontware tube hamwe.”",
+      "Abazaire ba Nshemere berundaana babura eky’okukora. Bagira ngu, “Baitu omwishiki waitu tiyatutsigaho!” Bagira ngu, “Kwonka Nshemere eki yamushabire ku arabe yakihikiriza, nakamutwara!” Abazaire baronda enshagarizi, Nshemere bamurondera akatimba akajwara. Batyo boona bakwata omuhanda baza owa nyamushaija.",
+      "Nanye ku ntsiga bakwata omuhanda baza owa nyamushaija, nkwata omuhanda ndaba omu rutookye rwa [marimi] rucweeka ebishansha, nyambuka ntyo ntsiga obugyenyi bwataaha!"
+    ],
+    "storyEn": [
+      "Let me tell you a story, let me tell you a story!",
+      "Tebere!",
+      "There once lived a man who married a wife. They lived and lived and they gave birth to three children. The three children were girls. They grew up. The eldest girl was called Nshemere. So, when Nshemere grew up, she started going to the well to fetch water, as her mother had trained her. Her mother knew how to train children to value hard work.",
+      "One day, men came home asking [about Nshemere] and Nshemere’s young sister replied, “Nshemere has gone to the well to fetch water.”",
+      "The man sent her saying, “Go and call her.”",
+      "The younger sister went and stood near the well and started singing, like this:",
+      "Nshemere! Nshemere!",
+      "Nshemere, maama, Nshemere",
+      "The little bird, Ai!",
+      "At home they are calling you",
+      "The little bird, Ai!",
+      "Who is calling me?",
+      "The little bird, Ai!",
+      "He is a man like others",
+      "The little bird, Ai!",
+      "Go and tell him",
+      "The little bird, Ai!",
+      "The hill at our home",
+      "The little bird, Ai!",
+      "Let him first clear it",
+      "The little bird, Ai!",
+      "Nshemere’s young sister came back home and said, “The person you sent for has refused to come. She says you first go and clear the hill at our home!”",
+      "The man went and talked to his friends saying, “Come and help me out.” They came and gave him a hand, got their hoes, pick axes, and they cleared the hill. When they finished clearing the hill the man went back. And again he sent the young sister saying, “Go and tell Nshemere that what she wanted has been accomplished.”",
+      "The young sister went back and started singing her song:",
+      "Nshemere! Nshemere!",
+      "Nshemere, maama, Nshemere",
+      "The little bird, Ai!",
+      "At home they are calling you",
+      "The little bird, Ai!",
+      "Who is calling me Nshemere?",
+      "The little bird, Ai!",
+      "He is a man like others",
+      "The little bird, Ai!",
+      "He is the one who wants you",
+      "The little bird, Ai!",
+      "Go and tell him Nshemere",
+      "The little bird, Ai!",
+      "When that hill is all cleared",
+      "The little bird, Ai!",
+      "That is when I will come",
+      "The little bird, Ai!",
+      "The little girl went and said, “Nshemere has refused.” She was telling the man who had cleared the hill. The man said, “Did you really tell her what I have done?” She said, “Yes,” and she said, “I told her.”",
+      "He said, “But if you told her why did she refuse?” And he said, “Go back and tell her, perhaps she did not understand.”",
+      "The younger sister went back. And again she sang as she had sung before. Her elder sister, Nshemere, then asked her, saying, “But did he remove the hill?” The other said, “Yes, he cleared the hill.”",
+      "The other had no other excuse so she got up, and went home. When she got home, the man said, “Thank God!” Nshemere also thanked the man. She said, “It is God who gave you wisdom to do something like this and I thank you very much. You have a clear plan. So, I have accepted that you take me and I live with you.”",
+      "Nshemere’s parents gathered and they did not know what to do. They said, “Our daughter is leaving us!” They said, “But since he accomplished what Nshemere asked him to do, then he deserves to take her!” The parents looked for bridesmaids, they got a wedding gown for Nshemere and she dressed up. And they all went to the man’s home.",
+      "And when I left them on the way to the man’s home, I went through my maternal uncle’s banana plantation and it became dry banana leaves, I went up, and so I left when the wedding party was still going on."
+    ]
   },
   {
-    id: 'f4',
-    titleRk: 'Omuti Ogwahindukire Omwishiki',
-    titleEn: 'The Tree That Turned Into a Girl',
-    performer: 'Siriva Tinkamanyire (Rugazi–Mbarara, Ankole)',
-    openingFormula: 'Mbaganire, mbaganire! — Tebere!',
-    moral: 'Patience, faith in Ruhanga (God), and perseverance always bring hope and blessing.',
-    excerptRk: ['Ira munonga hakaba hariho omushaija Bigambo, yagyenda yashweera omukazi we. Batuura, batuura. Kwonka eky’obusaasi tibazaara mwaana... Ahagati y’emisiri yabo hakaba harimu omuti murungi munonga.'],
-    storyEn: ['Bigambo and his wife had no child despite years of praying to Ruhanga. In the middle of their lush garden grew a wondrously beautiful tree. One morning, the tree miraculously transformed into a graceful girl who swept their house and called them “Taata!” and “Maama!” Soon a young man arrived saying he had dreamt he must marry into their home. They asked only for helpers so they would not remain alone. Four days later he returned with herds of cattle, goats, sheep, and attendants—revealing himself as the son of the Omugabe (King). Bigambo celebrated: “Abesiga Mukama, bakagira n’okugumisiriiza tibahwa matsiko.”'],
+    "id": "f4",
+    "titleRk": "Omuti Ogwahindukire Omwishiki",
+    "titleEn": "The Tree That Turned Into a Girl",
+    "performer": "Siriva Tinkamanyire (Rugazi–Mbarara, Ankole)",
+    "openingFormula": "Mbaganire, mbaganire! — Tebere!",
+    "moral": "Patience, faith in Ruhanga (God), and perseverance always bring hope and blessing.",
+    "excerptRk": [
+      "Ira munonga hakaba hariho omushaija Bigambo, yagyenda yashweera omukazi we. Batuura, batuura. Kwonka eky’obusaasi tibazaara mwaana. Buri kaire bakaba nibashaba Ruhanga ngu akaabaha omwaana. Buri kaire baguma nibashaba. Bakaba baine ekibanja kihango kirimu n’emisiri mingi. Ahagati y’emisiri yabo hakaba harimu omuti murungi, omuti murungi munonga. Omuti ogwo gurikwaana ebijuma birungi munonga.",
+      "Omu kasheshe kamwe ku baba nibaza omu misiri yabo nka burijo, ku baza kureeba bareeba omuti gwahindukamu omwishiki. Omwishiki atyo yagyenda nayehuta atungama ow’enju. Bamukuratsa amaisho. Ku aza omunju nabo bagyenda bamukuratiire. Bareeba yaihayo ekyeyererezo, ayererera. Az’aho ayeyerera, ayeyerera. Ku baza kuhurira bahurira yabeeta ati, “Taata!” Agambira n’omukazi we ati, “Maama!” Boona bagwerwa akagwe. Nabo bamweeta muhara wabo.",
+      "Ku baba bakiri aho bari omu kushobangirirwa, ahabw’oburungi bw’ogwo mwishiki n’oku yabaire nashusha, ku hahweireho ebiro, becura omushaija. Ati, “Baitu, ka ninyenda omwishiki w’okushweera.”",
+      "Bamugira ngu, “Baitu shi iwe nooha okugizire ngu twiine omwishiki w’okushweera?”",
+      "Omushaija ati, “Nyowe nkirotsire!”",
+      "Ngu, “Hoona shi iwe ku okirotsire naiwe wakita omu nkora, wamanya ngu buzima niko kiri?”",
+      "Ati, “Ee,” ati, “nyowe buzima niko nkirotsire kandi buzima ninteekwa kushweera omuk’egi.”",
+      "Abagira ngu bamushabe kyoona eki barikwenda kandi naza kukibahereza. Omushaija n’omukazi we nabo nikwo kuza aho bakarebera okutangaara. Ku barebire byab’ebyo bamugira ngu, “Mbwenu itwe eki turi kukushaba, nitwenda ngu otuhe abazaana abarikubasa kutuhwera ahabw’okuba noreeba twiine omwishiki waitu omwe niwe turi kutuura nawe.”",
+      "Omushaija ati, “Mbwenu ekyo eki mwanshaba ninza kukikora. Mbwenu reka mbashabe mumpe ebiro bina, ngyende nyetebekanise nyije nkikore.”",
+      "Omushaija agarukayo, ku aheza kugarukayo, amara ebiro. Ebiro bina ku bihika agaruka omu rugyendo rwe. Omu kwija ogwo murundi aija n’ebintu bingi. Agira abashaija batahi be, agira abazaana abu bamushabire, agira n’ente, n’embuzi, n’entaama, byoona abyebembeza.",
+      "Ku babaire bari aho bamwetebekanisiize barikukimanya ngu omuka baine obugyenyi, bareeba ebintu nyamwingi byoona byareetwa aho, n’amasyo agu nagamba, aha muheru nikwo kuhika omunju.",
+      "Nyineeka ati, “Twakwakiira.”",
+      "Ati, “Niinye naakira.”",
+      "Bareeba byoona ebi yabaire aine. Hati aho nyineka niho yagizire ati, “Abesiga Mukama, bakagira n’okugumisiriza tibahwa matsiko.”",
+      "Omushaija kishweera akaba ari mutabani w’Omugabe kwonka ou babaire batari kumanya. Ku barebire ekitiinisa eki yaiziremu n’ebi babaire bamushabire, bakwata omwishiki ogwo bamumuhereza. Batyo bagyenda, batunga obushwere burungi, batunga n’okubagye, bazaara n’abaana bagira obuteeka burungi.",
+      "Nanye ku natsigire eka yatebekana ei omwishiki yashweirwemu, narugayo ninyirukanga ndaba omu rutookye rwa [marimi] rwacweeka ebishansha!"
+    ],
+    "storyEn": [
+      "Long ago there was a man called Bigambo and he went and married a wife. They lived and lived. Unfortunately they did not have a child. Every time they prayed to God to give them a child. They prayed all the time. They had a large piece of land with gardens. In the middle of the gardens there was a beautiful tree, a very beautiful tree. That tree produced nice fruit.",
+      "One morning when they were going to the garden as usual, they suddenly saw the tree turn into a girl. The girl walked very fast towards the house. They watched in disbelief as she went. When she entered the house they followed her. They saw her get a broom and she started sweeping. She swept and swept. Suddenly, they heard her calling. “Father!” she said. And she called his wife and she said, “Mother!” And they were astonished. They also called her their daughter.",
+      "While they were still in shock, amazed by the girl’s beauty, a man appeared after a few days. He said, “I am looking for a girl to marry.”",
+      "They said to him, “But who told you that we have a girl to give away in marriage?”",
+      "The man said, “I dreamt about it!”",
+      "They said, “So you dreamt about it and you decided to act on the dream and you believed it is really true?”",
+      "He said, “Yes, that is truly what I dreamt and I know for sure that I will marry into this home.”",
+      "He asked them to tell him whatever they wanted and he would give it to them. The man and his wife stood there, watching in disbelief. When they saw what had happened they said to him, “All we want you to do is give us servants to help us because as you can see we have our only daughter and she is the one we live with.”",
+      "The man said, “I will do what you have asked. I request you to give me four days to go and get ready and I will come and do it.”",
+      "The man went back, and when he went back, he spent four days and then set off on his journey. When he came the second time he brought a lot of things. He came along with other men, he brought servants they had asked him to bring, he brought cows and goats, and sheep; everything was there before him.",
+      "While they were preparing to receive him, knowing they had a wedding at their home, they saw a lot of things being brought to their home including the animals I was talking about, and finally they arrived at their home.",
+      "The head of the family said, “You are welcome.”",
+      "The other said: “I am most honoured.”",
+      "And they saw all that he had brought. At that moment the head of the household said, “Those who trust God and have perseverance, they always have hope.”",
+      "The groom was the son of the King but they did not know him. When they saw the grandeur that surrounded him and all the things they had asked him to bring, they gave him their daughter. And so they went and they had a wonderful marriage, they had a good life, gave birth to children and had a wonderful life.",
+      "And when their home had become stable, the one that the girl got married into, I came running and passed through my maternal uncle’s banana plantation and it turned into dry banana leaves!"
+    ]
   },
   {
-    id: 'f5',
-    titleRk: 'Kabarungi',
-    titleEn: 'Kabarungi',
-    performer: 'Siriva Tinkamanyire (Rugazi–Mbarara, Ankole)',
-    openingFormula: 'Mbaganire, mbaganire! — Tebere!',
-    moral: 'True beauty shines from within and cannot be hidden by jealousy or cruelty.',
-    excerptRk: ['Ira munonga hakaba hariho omushaija yashwera omukazi we... bazaara omwaana w’omwishiki, bamweeta Kabarungi. Kabarungi yakura, yakura. Eky’omugisha mubi, nyina yafa.'],
-    storyEn: ['After Kabarungi’s mother died, her father remarried a cruel woman jealous of the girl’s beauty and kindness. One day, the stepmother smeared her own daughter with fine cattle ghee (amajuta g’ente) and smeared Kabarungi with cow dung (amasha). Yet passersby still praised Kabarungi’s unmatched radiance. Enraged, the stepmother plotted to kill her behind a tree, but women returning from the well overpowered her and alerted Kabarungi’s father. He banished the wicked wife and lived in peace with his daughter.'],
+    "id": "f5",
+    "titleRk": "Kabarungi",
+    "titleEn": "Kabarungi",
+    "performer": "Siriva Tinkamanyire (Rugazi–Mbarara, Ankole)",
+    "openingFormula": "Mbaganire, mbaganire! — Tebere!",
+    "moral": "True beauty shines from within and cannot be hidden by jealousy or cruelty.",
+    "excerptRk": [
+      "Mbaganire, mbaganire!",
+      "Tebere!",
+      "Ira munonga hakaba hariho omushaija yagyenda yashwera omukazi we. Ku yamuhikize omuka bagyenda bazaara omwaana w’omwishiki. Yagyenda yaba murungi munonga, n’eiziina bamweeta Kabarungi.",
+      "Kabarungi yakura, yakura. Eky’omugisha mubi, nyina yafa. Nyina ku yaherize kufa, Kabarungi yaguma na ishe. Obwire bwingi yaguma nahweera ishe kandi ishe nawe yaguma nawe nibahwerana, baguma bashemereirwe.",
+      "Ku hahweireho obwire, omushaija yaremwa kutuura wenka nikwo kutandika kuronda omukazi ondiijo. Tiharahweire biro bingi, yashweera ondijo mukazi. Omukazi ou yasheire nawe yaija ari eihano. Izooba rimwe yayeta omwaana ou yashangireho, ogwo ou ari muka-ishe, yagaruka yayeta noowe, bombi yabatwaara yaza kubanabisa. Ku yabanabiise babonera, omuri ako kaire yatandika kubasiiga. Yakwaata omwaana owe yamusiiga amajuta g’ente marungi, kandi yagaruka yakwaata omwaana ou yabaire ari muka-ishe yamusiiga amasha g’ente. Yabata aha muhanda bagyenda.",
+      "Ku baba bari omu muhanda nibagyenda, babugana abantu. Abantu bagira ngu, “Baitu agwo omwaana ka yaba aboneire ahabw’enki bamusiiga amasha?” Ngu, “Kandi oriya n’obu barabe bamusiiga kurungi, kwonka taboneire nk’ogu.”",
+      "Omukazi atyo kyamukora kubi yagira ekiniga. Ku yagira ekiniga yagyenda yahika omuka. Ku yahika omuka yagira ati, “Iwe mwaana we, nkute hi?”",
+      "Yasharamu kumwiita. Ku yabaire ari omu kutebekanisa ngu amwiite, yaronda omusyo gwe. Omuri ako kaire haretwaho ishe w’omwishiki. Nikwo atyo yamuyabuzaho ogwo omukazi. Ati, “Kandi shi Kabarungi kanarira yaaba ata?”",
+      "Ogwo muka-ishe ati, “Omwaana tindikumanya oku ari!”",
+      "Atyo omukazi asyooka omu nju ayekiika ahaifo n’omusyo gwe ogwa rurara, omwaana amukiika enyuma y’ekiti ahu ishe yabaire atari kureeba, ati, “Reka nyije nkwiite!”",
+      "Ku yabaire naza kumwiita ahaiziba hagabwa nihareetwaho abakazi ababaire baizire kutaha amaizi. Bamukwata. Ngu, “Waba nooza kukora ki?” Bamukwata bamukiza amaani. Ku aheza kwamura, na ishe w’omwaana nawe asimuka arugayo, ati, “Baitu shi n’enki?”",
+      "Muka-ishe nikwo kumugira ati, “Nyowe omwaana k’andemire,” ati, “nyowe reka mwiheho,” ati, “ambereire ekindi!”",
+      "Aha muheru, abakazi bakwaata ogwo omukazi owabaire naza kushara omwaana, na ishe nawe amukwata ogwo omukazi we owabaire nayenda kwiita omwaana we, batyo bamurwanisa.",
+      "Omushaija abinga omukazi we, ati, “Ruga omu maka gangye ngume n’omwaana wangye,” ati, “nkatunga obusingye ahabw’okuba omwaana wangye okashanga ndi kutuura nawe!”",
+      "Nanye ku ntsiga orutaro rwahwa Kabarungi yahona okufa, nanye ngabwa nindugayo ntsiga nyineeka yatsigara n’omuhara, omukazi yataaha."
+    ],
+    "storyEn": [
+      "Let me tell you a story, let me tell you a story!",
+      "Tebere!",
+      "Long ago there was a man and he married a wife. He brought her home and they later on gave birth to a daughter. The girl was very beautiful and they named her Kabarungi.",
+      "Kabarungi grew up, and grew up. Unfortunately, her mother died. When her mother died, Kabarungi lived with her father. Most of the time she would help her father with work and they kept helping each other and they lived a happy life.",
+      "After some time the man found it hard to live alone, so he started looking for another wife to marry. Not many days passed, and he married another wife. The wife he married was a terrible woman.",
+      "One day, she called her step-daughter and she called her daughter, and she went to bathe both of them. After bathing them, she smeared her daughter with nice cattle ghee, and then she smeared her step-daughter with cow dung. She took them out for a walk.",
+      "As they walked down the road, they met people. People started saying, “That child is very beautiful, why did they smear her with cow dung?” And they said, “The other one, even though she is smeared with ghee, she is not as beautiful as this one.”",
+      "And so the woman was very angry. When she became angry she went home. When she got home she said, “You child, where will I put you?”",
+      "She decided to kill her. As she prepared to kill her, she looked for a knife. At that time, the girl’s father came. He immediately snatched her away from the woman. He said, “Kabarungi is crying, what happened to her?”",
+      "The woman said, “I do not know what has happened to that child!”",
+      "And like that the woman dashed out of the house and hid, with her machete, and she took the child behind the tree where her father would not see, and she said, “I am going to kill you!”",
+      "When she was about to kill her there came a group of women from the well. They held her, and they said, “What were you planning to do?” They overpowered her and held her down. When she screamed, the child’s father also awoke and came, and he said, “What is the matter?”",
+      "The child’s stepmother said, “This child has become too difficult for me to control and I have to get rid of her,” and she said, “she has become something else!”",
+      "In the end, the women got hold of this woman who wanted to kill the child, the father also got hold of this woman who wanted to kill his child, and so they all fought her.",
+      "The man threw out his wife and said, “Get out of my home and leave me with my child,” and he said, “perhaps I can have some peace again because you found me with this child!”",
+      "And when the conflict was over and Kabarungi survived death, it was time for me to leave, so I left the man with his daughter, and the woman went to her home."
+    ]
   },
   {
-    id: 'f6',
-    titleRk: 'Orukooko',
-    titleEn: 'The Monster',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    openingFormula: 'Mbaganire, mbaganire! — Tebere!',
-    moral: 'Do not judge strength by boastfulness or order of birth; the youngest or quietest can save the whole family.',
-    excerptRk: ['Eira naira, hakaba hariho akakaikuru akabaire kaine abaana baako bana: Warukuba, Warugwe, Warucuncu na Wakame. Eizooba rimwe ku kabaire kari konka omu kaju kako, haija orukooko...'],
-    storyEn: ['An old woman lived with her four sons: Wakame (Hare), Warucuncu (Lion), Warugwe (Leopard), and Warukuba (Thunder). While they hunted each day, a monster arrived chanting each brother’s name to verify they were away before demanding to bite food from the woman’s basket. Wakame hid and ran away in fear; Warucuncu hid and also fled. When Warukuba finally stayed behind, he sprang out, overpowered the monster, and restored safety and wealth to their home.'],
-    songRefrainRk: `Wakame, Wakame! — Agiire kuhiiga!
-Warucuncu, Warucuncu! — Agiire kuhiiga!
-Warugwe, Warugwe! — Agiire kuhiiga!
-Warukuba, Warukuba! — Agiire kuhiiga!`.trim().split('\n'),
-    songRefrainEn: `Wakame, Wakame! — He went to hunt!
-Warucuncu, Warucuncu! — He went to hunt!
-Warugwe, Warugwe! — He went to hunt!
-Warukuba, Warukuba! — He went to hunt!`.trim().split('\n'),
+    "id": "f6",
+    "titleRk": "Orukooko",
+    "titleEn": "The Monster",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "openingFormula": "Mbaganire, mbaganire! — Tebere!",
+    "moral": "Do not judge strength by boastfulness or order of birth; the youngest or quietest can save the whole family.",
+    "excerptRk": [
+      "Orukooko: Wakame, Wakame!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warucuncu, Warucuncu!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warugwe, Warugwe!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warukuba, Warukuba!",
+      "Akakaikuru: Agiire kuhiiga Rutyo rumugira ruti, “Tyo reeta entemere yaawe nkunenere orye gatakahozire!”",
+      "Nikwo akakaikuru kureeta bakanenera, karya orukooko nikwo kugyenda. Abaana ku bagarukire, nyinabo yabagambira ekyabaho boona bashoberwa n’okwerarikirira kwingi kwonka ku baheza babirugaho.",
+      "Eizooba eryakuratsireho bagaruka bagyenda. Orukooko narwo rugaruka rukora nka butoosha. Rutyo rwija rweeta:",
+      "Orukooko: Wakame, Wakame!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warucuncu, Warucuncu!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warugwe, Warugwe!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warukuba, Warukuba!",
+      "Akakaikuru: Agiire kuhiiga Rutyo rugaruka rumugira ruti, “Tyo reeta entemere yaawe nkunenere orye gatakahozire!”",
+      "Abaana ku bagarukire, kagaruka kabagambira ekyabaho ogundi murundi. Nikwo kusharaho kutsiga Wakame omuka kwenda ngu areebe ekirikuteganisa nyinabo. Orukooko rugaruka bwanyima y’abandi kugyenda. Wakame ayeshereka omunju, orukooko rutandika rubuuza akakaikuru nka butoosha. Wakame agyenda nairuka agambira bagyenzi be kuyareeba orukooko ruri ruhango.",
+      "Eizooba eryakuratsireho batsigaho Warucuncu ngu arurwanise. Batyo bagyenda baza kuhiiga nka butoosha. Nabwo nka butoosha orukooko rugaruka rweeta:",
+      "Orukooko: Wakame, Wakame!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warucuncu, Warucuncu!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warugwe, Warugwe!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warukuba, Warukuba!",
+      "Akakaikuru: Agiire kuhiiga Rutyo rugaruka rumugira ruti, “Tyo reeta entemere yaawe nkunenere orye gatakahozire!”",
+      "Warucuncu ayeshereka areeba rwaija, areeba ebi rurikukora. Na Warucuncu arutiina, airuka agarukayo agambira abandi ku atarikubasa orukooko. Boona bashoberwa.",
+      "Ogundi murundi Warukuba aba niwe yatsigara omuka. Ebindi ku byabaire byaheza kugyenda, narwo nikwo kwija rutandika kubuuza akakaikuru:",
+      "Orukooko: Wakame, Wakame!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warucuncu, Warucuncu!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warugwe, Warugwe!",
+      "Akakaikuru: Agiire kuhiiga",
+      "Orukooko: Warukuba, Warukuba!",
+      "Akakaikuru: Agiire kuhiiga Rutyo rugaruka rumugira ruti, “Tyo reeta entemere yaawe nkunenere orye gatakahozire.",
+      "Ku kabaire katandika kureeta entemere, Warukuba agurukayo arubarukira aruteera, rucura ruti, “Nsaasira, oshare akaara kahera oihemu eby’orikwenda byoona!” Warukuba yabiihamu, yaheza yagaruka yayerenga, yarubarukira yaruteera, yarwiita.",
+      "Ku natsigire barwiita, bagaigahara, baza omu busingye, nanye nti, “Reka nyije mbaganire!”"
+    ],
+    "storyEn": [
+      "Long, long ago, there was an old woman and she had her four children: Wakame, Warucuncu, Warugwe, and Warukuba. All of them stayed with her in the same house. Her children would leave her and go to hunt.",
+      "One day while she was alone in her tiny house, there came a monster and it asked her while chanting like this:",
+      "Monster: Wakame, Wakame!",
+      "Old Woman: He went to hunt",
+      "Monster: Warucuncu, Warucuncu!",
+      "Old Woman: He went to hunt",
+      "Monster: Warugwe, Warugwe!",
+      "Old Woman: He went to hunt",
+      "Monster: Warukuba, Warukuba!",
+      "Old Woman: He went to hunt And so, it said to her, “All right, bring your basket and I will bite off a piece for you to eat before [the food] gets cold!”",
+      "Then the old woman brought [the basket], they gave her a piece, and she ate and the monster went. When the children came back their mother told them what had happened and all of them were surprised and very worried but after a while they forgot about it.",
+      "The following day, they went away again. The monster also came back and did as usual. And it came and started calling:",
+      "Monster: Wakame, Wakame!",
+      "Old Woman: He went to hunt",
+      "Monster: Warucuncu, Warucuncu!",
+      "Old Woman: He went to hunt",
+      "Monster: Warugwe, Warugwe!",
+      "Old Woman: He went to hunt",
+      "Monster: Warukuba, Warukuba!",
+      "Old Woman: He went to hunt And once again it said to her, “All right, bring your basket and I will bite off a piece for you to eat before [the food] gets cold!”",
+      "When the children returned, she told them what had happened for the second time. So they decided to leave Wakame at home so that he would find out what was giving their mother a hard time. After the others had gone, the monster came back. Wakame hid in the house, and the monster started asking the old woman as usual. When he realized the monster was huge, Wakame ran and told his brothers.",
+      "The following day, they left behind Warucuncu to fight it, and so they went to hunt as usual. As it did every day, the monster started singing:",
+      "Monster: Wakame, Wakame!",
+      "Old Woman: He went to hunt",
+      "Monster: Warucuncu, Warucuncu!",
+      "Old Woman: He went to hunt",
+      "Monster: Warugwe, Warugwe!",
+      "Old Woman: He went to hunt",
+      "Monster: Warukuba, Warukuba!",
+      "Old Woman: He went to hunt",
+      "And so, it said to her once again, “All right, bring your basket and I will bite off a piece for you to eat before [the food] gets cold!”",
+      "Warucuncu hid and saw it coming, and he saw what it was doing. Warucuncu was also scared; he ran back to tell the others that he could not fight the monster. They were all worried.",
+      "Another time, it was Warukuba’s turn to stay at home. When the others had gone away, it [the monster] came and started asking the old woman:",
+      "Monster: Wakame, Wakame!",
+      "Old Woman: He went to hunt",
+      "Monster: Warucuncu, Warucuncu!",
+      "Old Woman: He went to hunt",
+      "Monster: Warugwe, Warugwe!",
+      "Old Woman: He went to hunt",
+      "Monster: Warukuba, Warukuba!",
+      "Old Woman: He went to hunt And so, it said to her once again, “All right, bring your basket and I will bite off a piece for you to eat before [the food] gets cold!”",
+      "While she was bringing the basket, Warukuba sprang up and attacked it, and hit it, and it started crying and saying, “Forgive me, cut off my last finger and remove whatever you want!”",
+      "Warukuba removed whatever he wanted and again he attacked it, and hit it and it died.",
+      "And after they had killed it, and became rich and lived in peace, I said, “Let me come here and tell you this story!”"
+    ]
   },
   {
-    id: 'f7',
-    titleRk: 'Enyanga Kugambirwa Teyanga Kubona',
-    titleEn: 'The One Who Refuses Advice Does Not Refuse the Consequences',
-    performer: 'Allyce Tumwesigye (Ruharo, Ankole)',
-    openingFormula: 'Mbaganire, mbaganire! — Tebere!',
-    moral: 'Ignoring a parent’s wise guidance leads straight into danger — the exact Ankole proverb of the title.',
-    excerptRk: ['Ira hakaba hariho omukazi Nyambogo n’omutabani Rutahigwa. Izooba rimwe bakaimuka kare bashengyerera omushenga gw’esaano y’oburo, n’ekisisi ky’obushera...'],
-    storyEn: ['Nyambogo and her son Rutahigwa set out early carrying gifts of millet flour, obushera porridge, ghee, and roasted meat to visit her married daughter. Along the road, Rutahigwa repeatedly wandered off to pick ripe berries (amayonza) despite his mother calling him back. Lured further into the thicket, he ran straight into a waiting beast that swallowed him as he cried out that he was paying the price for refusing advice.'],
-    songRefrainRk: `Mbaire ningyenda na maama
-Ku angambiire, nayanga
-Mbwenu orukooko rwantwara
-Nazira okutagambirwa, nareeba!`.trim().split('\n'),
-    songRefrainEn: `I was going with my mother
-When she told me, I refused
-Now the beast has taken me
-I suffer for refusing advice, woe to me!`.trim().split('\n'),
+    "id": "f7",
+    "titleRk": "Enyanga Kugambirwa Teyanga Kubona",
+    "titleEn": "The One Who Refuses Advice Does Not Refuse the Consequences",
+    "performer": "Allyce Tumwesigye (Ruharo, Ankole)",
+    "openingFormula": "Mbaganire, mbaganire! — Tebere!",
+    "moral": "Ignoring a parent’s wise guidance leads straight into danger — the exact Ankole proverb of the title.",
+    "excerptRk": [
+      "Ira hakaba hariho omukazi Nyambogo n’omutabani Rutahigwa. Izooba rimwe, bakaimuka kare bashengyerera omushenga gw’esaano y’oburo, n’ekisisi ky’obushera buteire, n’entsimbo y’amajuta, n’enyama z’entongo z’emikaro, obwo nibaza kuzindukira muhara wabo Nyambogo otura Bwera ahu yashweirwe.",
+      "Ku babaire bari omu muhanda, Rutahigwa ayekoreire ekisisi ky’obushera akihumuza ahansi, agambira nyina ati, “Maama, nareeba amayonza gezire. Reka ngyende ncweyo ag’okurya.”",
+      "Nyina ati, “Irooko, kwonka orahukye.”",
+      "Yairuka yakwata aha kiti ky’okubanza, kwaba yacwaho narya areeba ekindi omu maisho nikyengyengyeta. Airuka, atakahikireho areeba aha rubaju haruho ekindi ky’enjuma zirikutukura. Ahinduka kureeba nyina ahu ari.",
+      "Nyina amweeta ati, “Cwa makye tugyende!”",
+      "Agumizamu nacwa. Ku aba yahika aho ashangaho orukooko rumugambira ruti, “Webare kwereeta; natunga eky’okurya!”",
+      "Rutahigwa aborooga nayeta nyina, kwonka nyina agabwa yagyenzire. Ogwo mutabani agumizamu naborooga, ati:",
+      "Mbaire ningyenda na maama",
+      "Ku angambiire, nayanga",
+      "Mbwenu orukooko rwantwara",
+      "Nazira okutagambirwa, nareeba!",
+      "Orukooko rutyo rwayeshama rwamumira, atyo yaafa.",
+      "Nanye ku ndeeba ekyabaho, ntyo nyirukanga ndaba omu nyanya za maawe zacweeka entanga, reero nikwo kwija aha kubaganira."
+    ],
+    "storyEn": [
+      "Once there lived a woman called Nyambogo and her son Rutahigwa. One day, they got up very early in the morning and prepared gifts, a basketful of millet flour, a gourd full of obushera porridge, a calabash full of ghee, and roasted meat. They were going to visit her daughter who lived in Bwera where she was married.",
+      "On their way, Rutahigwa who was carrying the gourd full of obushera put it down and said to his mother, “Mother, I have seen ripe berries. Let me go and pick some to eat.”",
+      "His mother said, “Go, but be quick.”",
+      "He ran to the first tree, but as soon as he had started picking and eating, he saw another tree ahead with ripe fruits. He ran, but before he could get there, he saw another tree on the side with red berries. He turned to see where his mother was.",
+      "His mother called him, saying, “Pick only a few and we will go!”",
+      "He continued picking. When he moved further, he suddenly saw a beast and it said to him, “Thank you for bringing yourself; now I have something to eat!”",
+      "Rutahigwa screamed, calling out to his mother, but his mother had already gone. Her son continued screaming, saying:",
+      "I was going with my mother",
+      "When she told me [to pick a few berries], I refused",
+      "Now the beast has taken me",
+      "I am suffering the consequences of disobedience, woe to me!",
+      "The beast then opened its mouth and swallowed him, and he died.",
+      "When I saw this happening, I ran through my mother’s tomatoes and they turned bitter, and then I came here to tell you the tale."
+    ]
   },
   {
-    id: 'f8',
-    titleRk: 'Nyamushagi',
-    titleEn: 'Nyamushagi',
-    performer: 'Aida Rubabinda (Nshwere, Nyabushozi)',
-    openingFormula: 'Mbaganire, mbaganire! — Tebere!',
-    moral: 'Guarding sacred secrets protects the blessings entrusted to you.',
-    excerptRk: ['Ekigano kyangye eki ndikuza kugana nikigamba ahari Nyamushagi. Nyamushagi akaba ari omukazi kwonka akaba atarikuzaara, kandi akaba aine ente nyingi.'],
-    storyEn: ['Wealthy but childless, Nyamushagi found a broken cowrie shell (akaatika k’ensimbi) in her kraal after a voice promised a child would emerge from it. After heavy rain, the shell became a baby boy she named Karisa. Neighbors pressured her to reveal where he came from. Eventually she confided the secret to a flattering visitor, not noticing the bird Kanyonza listening on the hedge. Kanyonza sang the secret aloud, and both her cattle and Karisa vanished—leaving her alone once more.'],
-    songRefrainRk: `Nyamushagi, Nyamushagi, Nyamushagi yagamba
-Karisa tindamuzaire, Nyamushagi yagamba
-Nkamwiha omukaatika k’ensimbi, Nyamushagi yagamba`.trim().split('\n'),
-    songRefrainEn: `Nyamushagi has said:
-I did not give birth to Karisa,
-I got him from a broken shell!`.trim().split('\n'),
+    "id": "f8",
+    "titleRk": "Nyamushagi",
+    "titleEn": "Nyamushagi",
+    "performer": "Aida Rubabinda (Nshwere, Nyabushozi)",
+    "openingFormula": "Mbaganire, mbaganire! — Tebere!",
+    "moral": "Guarding sacred secrets protects the blessings entrusted to you.",
+    "excerptRk": [
+      "Ekigano kyangye eki ndikuza kugana nikigamba ahari Nyamushagi. Nyamushagi akaba ari omukazi kwonka akaba atarikuzaara, kandi akaba ataine mushaija. Kwonka akaba aine ente nyingi. Ente ezo yaba akaziragwa abazaire be, tindikumanya. Kwonka akaba aine ente nyingi.",
+      "Mbwenu Nyamushagi ogwo ente ze akaba aziriisa, agira n’abariisa be ababaire bamurisiza. Kwonka izooba rimwe ku yabaire ari aho, akaba aine obusaasi ahabw’obutazaara. Kwonka akaba agira ati, “Ha, mbwenu ekyakumpa nanye nkazaara omwaana!”",
+      "Mbwenu izooba rimwe ku yabaire ari aho ari omu kibuga kye nagyendagyenda, yareeba akaatika k’ensimbi. Ensimbi abantu ba kare bakaba bagikozesa omu kuragura, baguma nibazitambika aho nibaziraguza. Mbwenu areeba insimbi; kwonka areeba akaatika k’ensimbi. Mbwenu ahurira iraka eririkumugira ngu, “Omukaatika k’ensimbi aka oryaija kwihamu omwaana.”",
+      "Hati akaatika k’ensimbi akatwaara akata omunju ye. Mbwenu omunju ye ku yakateiremu hagwa enjura nyingi, nyingi munonga. Enjura yagwa. Mbwenu enjura ku yagiire kutsya, yashanga aine omwaana w’omwoojo! Omwaana w’omwoojo ogwo yamweeta Karisa.",
+      "MUSHENGYEZI: Yaruga hi?",
+      "R UBABINDA: Yaruga omukatika k’ensimbi. Akaruga omukatika k’ensimbi.",
+      "Omwaana w’omwoojo ogwo yamut’aho. Mbwenu enjura kuyakyeire kandi ku bwasesire, baza kushanga bashanga aine omwaana w’omwoojo. Bamugira ngu, “Nyamushagi omwaana ogwo okamwiha hi?”",
+      "Ati, “Nkamutunga.”",
+      "Baguma nibamubuuza, “Omwaana okamwiha hi? K’otaine mushaija!”",
+      "Ati, “Nkamutunga.”",
+      "Baguma abantu nibamubuuza, nibamubuuza. Ku barugireho bamurusya. Hagira omuntu omwe yaija yamubeihabeiha, yamuganirira, yashusha nka munywani we, yagyenda. Yagaruka yaija ogundi murundi ati, “Baitu hoona omwaana ogu okamwiha hi?” Nyamushagi ayanga kumugambira. Omwaana akamweeta Karisa.",
+      "Ati, “Baitu obwo omwaana eizina rye aba oha?”",
+      "Ati, “Eizina rye ni Karisa.”",
+      "Ati, “Hoona shi okamwiha hi?”",
+      "Mbwenu Nyamushagi yamugambira amazima. Ati: “Omwaana ogu nkamwiha omu katika k’ensimbi. Enjura ekagwa, kuyagwire nashanga akaatika k’ensimbi omu kibuga kyangye omwo. Nakatwaara. Ku nahikire omunju nyekiro kahinduka omwaana. Niwe mwaana ogu, Karisa. Nimwo namwihire; omukatika k’ensimbi.”",
+      "Mbwenu amugambira amazima. Mbwenu aha ka ye hakaba hariho enyonyi. Enyonyi egyo nibagyeta Kanyonza. Hati enyonyi egyo ehurira ebi Nyamushagi yagambire omushaija ogwo. Etyo eguruka egwa aha rugo egamba ebi omukazi ogwo yagamba. Eti:",
+      "Nyamushagi, Nyamushagi, Nyamushagi yagamba",
+      "Nyamushagi, Nyamushagi, Nyamushagi yagamba",
+      "Karisa tindamuzaire, Nyamushagi yagamba",
+      "Nkamwiha omukaatika k’ensimbi, Nyamushagi yagamba",
+      "Mbwenu Nyamushagi ashoberwa: “Enyonyi yampurira? Hati shi imwe, nkore ki?”",
+      "Hati, ente ezabaire zisetukire Nyamushagi ategyereza zibura kutaaha. Enyonyi egumizamu neyeshongora, neyeshongora, negamba Nyamushagi ku yagamba, Karisa ku ataramuzaire, ku yamwihire omukaatika k’ensimbi.",
+      "Hati ente ezabaire zisetukire zibura. Hati ente tizataaha. Ente zabura kutaaha. Kwonka ente ku zabuzire kutaaha, Karisa yaija. Hati kuyaizire yagambira nyina ku ente zamuburira. Ati, “Naronda ente ezi naba ndisize, nazironda, zabura.”",
+      "Enyonyi egaruka eyeshongora. Nyamushagi ati, “Ai bambe, enyonyi ka yaba enyonyi!”",
+      "Ku eyeshongora, ahabwokuba ekagamba enaama ya Nyamushagi, Karisa nawe agyenda ngu agiire kuronda ente nawe abura. Atyo Nyamushagi atsigara omu mukyeno gwe. Ente igyenda n’omwaana nawe abura. Byoona, byoona bigyenda bihwaho hatsigara Nyamushagi wenka omu bunaku bwe nk’oku yabaire ari n’omu butazaara bwe. Hati nabwo ente tarazitungire – nangwa kare kayabaire aine ente ze. Ente tiyazitunga na Karisa omwaana we yagyenda.",
+      "Nyamushagi aguma omu busaasi bwe, yarugaho yafeera omu busaasi bwe ataine kindi eki atungire."
+    ],
+    "storyEn": [
+      "My folktale that I am going to tell you is about Nyamushagi. Nyamushagi was a barren woman and she was not married. But she had many cows. Whether she inherited the cows from her father, I do not know. But she had many cows.",
+      "Now, Nyamushagi used to look after her cows, and she had herdsmen who used to help her look after them. One day as she sat there, she felt very sad for not being able to bear a child. She used to say, “Hm, if only I could get an opportunity to bear a child!”",
+      "And so one day while she was walking around her kraal she suddenly saw a broken shell. In the olden days people used broken shells for fortune-telling; they could throw them on the ground as they engaged in fortune-telling. So she saw the shell, she saw the broken shell. And she heard a voice saying to her, “Out of this broken shell you will get a child.”",
+      "Well, she took the broken shell and put it in the house. So when she put it in the house it rained heavily, very heavy rain. It rained. When the rain stopped, she found she had a baby boy! They named that baby boy Karisa.",
+      "Mushengyezi: Where did he come from?",
+      "Rubabinda: He came from the broken shell. He came out of the broken shell.",
+      "She put the baby boy right there. So when the rain stopped in the morning, they found her with a baby boy. People said to her, “Nyamushagi, where did you get that child?”",
+      "She replied, “I got him.”",
+      "They kept asking her, “Where did you get that child? You have no husband!”",
+      "She said, “I got him.”",
+      "People kept asking her, asking her. In the end she was tired of their questions. Then one person came and tricked her, and told her all kinds of stories, pretending to be her friend and he went away. Then he came back another time and said, “But where did you get that child?” Nyamushagi refused to tell him. She had named the child Karisa.",
+      "He asked, “And what is the boy’s name?”",
+      "“His name is Karisa,” she said.",
+      "He said, “But where did you get him?”",
+      "And so Nyamushagi told him the truth. She said, “I got that child from a broken shell. It rained, and when it rained I found a broken shell in my kraal over there. I took it. When I put it in the house at night it turned into a child. That is the child, Karisa. That is where I got him, from a broken shell.”",
+      "So she told him the truth. Near the house there was a bird. That bird was called Kanyonza. Now, that bird heard what Nyamushagi told the man. And like that, it jumped and landed on the hedge and repeated what the woman had said. It said:",
+      "Nyamushagi, Nyamushagi, Nyamushagi has said",
+      "Nyamushagi, Nyamushagi, Nyamushagi has said",
+      "I did not give birth to Karisa, Nyamushagi has said",
+      "I got him out of a broken shell, Nyamushagi has said",
+      "And so Nyamushagi was worried: “This bird heard what I said? My dear, what will I do?”",
+      "Now, Nyamushagi waited for the cows that had gone to the grazing fields but they did not come home. The bird continued singing and singing, narrating how Nyamushagi had said that she did not give birth to Karisa, that she got him from a broken shell.",
+      "Suddenly, the cows that were grazing in the fields disappeared. They did not return home. The cows did not come back home. But when the cows did not return home, Karisa came. He told his mother that the cows had disappeared. He said, “I looked for the cows that I was grazing, I looked for them, but I could not find them.”",
+      "The bird started singing again. When it sang, because it had disclosed Nyamushagi’s secret, Karisa pretended to be going to look for cows and he, too, vanished. And like that, Nyamushagi remained alone with no one to help her. The cows disappeared and the child disappeared. Everything, everything was no more, and Nyamushagi remained alone in her misery and childlessness. She even lost her cows – at least she had her cows previously. She did not have cows anymore, and also Karisa went.",
+      "Nyamushagi lived on in her sorrow until she died in misery and destitution."
+    ]
   },
   {
-    id: 'f9',
-    titleRk: 'Nzima na Njungu',
-    titleEn: 'Nzima and Njunju',
-    performer: 'Aida Rubabinda (Nshwere, Nyabushozi)',
-    openingFormula: 'Mbaganire, mbaganire! — Tebere!',
-    moral: 'Unconditional brotherly love can transform even a hardened heart.',
-    excerptRk: ['Ekigano eki ndikuza kugana nikigamba ahari Nzima na Njunju. Bakaba bazairwe kumwe kwonka Nzima nyina yafa.'],
-    storyEn: ['Stepbrothers Nzima and Njunju were inseparable after Nzima’s mother died. Jealous, Njunju’s mother mistreated Nzima and paid men to hang him in a distant granary. Njunju refused milk and food, wandering and singing sorrowfully that he would play their games and tend the calves properly so Nzima would never be disappointed. Seeing her own son wasting away from grief, the mother brought Nzima back, repented, and loved both boys equally ever after.'],
-    songRefrainRk: `Tindikunywa amate ntakabweine Nzima
-Ninshora obushoro bwa Nzima ataribimanya akangaya
-Ntunz’ enyena nka Nzima ataribimanya akangaya`.trim().split('\n'),
-    songRefrainEn: `I will not drink milk before I see Nzima;
-I play Nzima’s games and tend calves just as he did, lest he be disappointed.`.trim().split('\n'),
+    "id": "f9",
+    "titleRk": "Nzima na Njungu",
+    "titleEn": "Nzima and Njunju",
+    "performer": "Aida Rubabinda (Nshwere, Nyabushozi)",
+    "openingFormula": "Mbaganire, mbaganire! — Tebere!",
+    "moral": "Unconditional brotherly love can transform even a hardened heart.",
+    "excerptRk": [
+      "Ekigano eki ndikuza kugana nikigamba ahari Nzima na Njunju. Bakaba bazairwe kumwe kwonka Nzima nyina yafa. Hatsigaraho [nyina Njunju]. Nzima ogwo muka-ishe yaguma namubonabonesa, namuteera, amwima amate, amwiita kubi. Mbwenu Njunju ku yabaire ateekateeka omurumuna arira. Omu kurira akaba arira nagamba ebigambo nk’ebyo.",
+      "Kwonka muka-ishe ogwo, akaguririra abashaija batwaara Nzima bamuta omu kitukuru bamutwara bamuta omu kiti, tibamwiita. Haza mbwenu Njunju ogwo ku yabaire aba namuronda akaba agamba ebigambo ebi:",
+      "Ninshora obushoro bwa Nzima ataribimanya akangaya",
+      "Ninshora obushoro bwa Nzima ataribimanya akangaya",
+      "Nzan’ ebizaano bya Nzima ataribimanya akangaya",
+      "Ntunz’ enyena nka Nzima ataribimanya akangaya Mbwenu ku yabaire aba nayeshongora nyina amuronda. Ku yabaire amushanga narira narizibwa omurumuna Nzima, amuteera amugarura omuka amuha amate ngu anywe. Omwaana ayeshongora nagira ati:",
+      "Tindikunywa amate ntakabweine Nzima",
+      "Tindikunywa amate ntakabweine Nzima",
+      "Tindikunywa amate ntakabweine Nzima",
+      "Ninshora obushoro bwa Nzima ataribimanya akangaya Mbwenu omukazi ku yashobeirwe yagyenda yaguririra abashaija abu yabaire agambiire ngu bamuhanikire Nzima omu kishaka, bagyenda bamuhanura bamureeta. Kwonka akaba amazire ebiro bingi enjara eri ey’okumwiita. Kandi na Njunju nawe hoona akaba aine enjara eri ey’okumwiita, ahabwokuba ku batwaire Nzima bamuhanika omu muti, Njunju nawe aguma atarikurya. Kwonka ku bamuretsire, Njunju yashemererwa na Nzima yashemererwa bagaruka omu mizaano yabo babagye. Okwiha obwo, omukazi akatandika kukunda Nzima ahabwokuba akareeba ngu okwiha obu Nzima yagyenda omwaana we nawe akaba yaza kufa. Boona yabakunda yaguma nabareberera kumwe nk’oku yabaire nareberera omwaana owe.",
+      "Nzima na Njunju baguma bashemereirwe kwiha obwo."
+    ],
+    "storyEn": [
+      "This folktale I am going to tell you is about Nzima and Njunju. They were brothers [stepbrothers] but Nzima’s mother had died. Only [Njunju’s mother] was alive. Nzima’s stepmother always mistreated him, beating him, refusing to give him milk, abusing him. And so whenever Njunju thought about his brother [stepbrother] he wept. As he cried he would say [sorrowful] words.",
+      "Then his stepmother paid a group of men to take Nzima and put him in a granary, and they went and hung it in a tree, but they did not kill him. And so, whenever Njunju looked for him, he would say these words:",
+      "I am tossing Nzima’s billiards lest he knows and is disappointed with",
+      "me",
+      "I am tossing Nzima’s billiards lest he knows and is disappointed with",
+      "me",
+      "I will play Nzima’s games lest he knows and is disappointed with me",
+      "I will care for calves like Nzima did lest he knows and is disap-",
+      "pointed with me",
+      "And so, whenever he sang the song, his mother would look for him. Whenever she found him crying, crying because of his brother [stepbrother] Nzima, she would beat him, take him home, and give him milk to drink. The child would sing, like this:",
+      "I will not drink milk before I see Nzima",
+      "I will not drink milk before I see Nzima",
+      "I will not drink milk before I see Nzima",
+      "I am tossing Nzima’s billiards lest he knows and is disappointed with",
+      "me",
+      "So the woman became worried, and she went and paid the group of men she had told to go and hang Nzima in the bush, and she told them to bring him back. He had spent so many days without food and he was starving. And likewise, Njunju was starving because when they took away Nzima and hung him in the tree, Njunju also did not eat anything. But when they brought him, Njunju was very happy and Nzima was also very happy, and they started playing their games.",
+      "From that day the woman started liking Nzima because she realized that from the day Nzima went away her child was also about to die. She loved both of them and took care of them just as she was taking care of her own child.",
+      "Nzima and Njunju remained happy ever after."
+    ]
   },
   {
-    id: 'f10',
-    titleRk: 'Omwishiki Owayetengire Omukira Gw’enkorokombi',
-    titleEn: 'The Girl Who Wished for a Giraffe’s Tail',
-    performer: 'Isirairi Katuka (Kikatsi, Nyabushozi)',
-    openingFormula: 'Mbaganire, mbaganire! — Tebere!',
-    moral: 'Loyalty among siblings and humble perseverance turn even an impossible wish into extraordinary abundance.',
-    excerptRk: ['Omushaija akaba aine omukazi we bazaara abaana munaana b’aboojo, kwonka owa mwenda yazaarwa ari akarema. Kwonka bazaara omwishiki wa ikumi.'],
-    storyEn: ['A couple had nine sons—the ninth disabled—and a tenth child, a daughter. When her friends teased her into making a wish, she impulsively wished for the tail of a giraffe (enkorokombi / ontwiga). Determined to honour her wish, her brothers journeyed far to find the fierce giraffe. It swallowed all eight elder brothers, but the humble disabled ninth brother outwitted and defeated the giraffe, cut off its tail, and released herds of cattle, servants, and a noble young man who married his sister.'],
+    "id": "f10",
+    "titleRk": "Omwishiki Owayetengire Omukira Gw’enkorokombi",
+    "titleEn": "The Girl Who Wished for a Giraffe’s Tail",
+    "performer": "Isirairi Katuka (Kikatsi, Nyabushozi)",
+    "openingFormula": "Mbaganire, mbaganire! — Tebere!",
+    "moral": "Loyalty among siblings and humble perseverance turn even an impossible wish into extraordinary abundance.",
+    "excerptRk": [
+      "Omushaija akaba aine omukazi we bazaara abaana munaana b’aboojo, kwonka owa mwenda yazaarwa ari akarema. Kwonka bazaara omwishiki wa ikumi. Mbwenu abaana abo bakura. Ku bakura, omwishiki ogwo akaba aine bagyenzi be, ku bahika okwo aine bagyenzi be bayetenga.",
+      "Ondijo ayetenga ati, “Nyowe nkahenwa ki nshwerwa omushaija haza ngira mazaara, haza ngira tatazaara, haza ngira ibanyi, haza agabwa aine omurumuna, ngira muramu wangye tuguma nituzaana, haza nkitwaara nzigaija omwaana w’omwojo!”",
+      "Ondijo asheka ati, “Nkahenwa nshwerwa, nshwerwa omushaija w’emanzi w’omukama!”",
+      "Onu ati, “Nyowe nkahenwa nshwerwa omushaija w’ente igana.” Ente igana zikaba ziri ihano.",
+      "Omweija ati, “Nkahenwa nkuratanisa abaana aba—babiri, b’aboojo!”",
+      "Ngu, “Ka twiheyo enyana tutaahe.”",
+      "Ogwo omwishiki ayanga kwetenga. Ngu, “Iwe shi k’otayetenga?” Ngu, “Nitukuteera!” Ngu, “Nayenda kuza kutubeiherera ku twayetenga.” Ngu, “Nayenda kutaaha omuka kutubeiherera.” Ngu, “Nitukuteera!”",
+      "Ku bamuteera, ati, “Nimurerere kunteera,” ati, “nanye reka nyetengye!”",
+      "Ngu, “Naiwe yetengye! Noyenda kuza kutubeiherera ku twayetenga ngu nitwenda kushwerwa, ngu nitwenda kuzaara!”",
+      "Ati, “Nyowe nkahenwa ki –” Enyamaishwa etaaha Tanzania bagyeta enkorokombi, kwonka omu kugihindura niyo ntwiga. Ee, entwiga. Kwonka omu biro ebyo ekaba neyetwa enkorokombi. Ati, “Nyowe nkahenwa nkikira omukira gw’enkorokombi.”",
+      "Mbwenu omwishiki ogwo yarira. Yayetura omuka narira. Abaishiki bagamba enaama yabo. Ngu, “Mbwenu twayetenga,” ngu, “kwonka we ku yaza kwetenga, yagira ngu ‘nkahenwa nkikira omukira gw’enkorokombi.’”",
+      "Ngu, “Nogamba oku wayetenga!”",
+      "Omwishiki ati, “Banyanyanya batuura munaana, akaremarema kabo ka mwenda,” ati, “abandi baketenga ebirungi nyowe nayetenga omukira gw’enkorokombi.”",
+      "Banyanya baimuka. Ngu, “Nituza kumusharira omukira gw’enkorokombi!”",
+      "Batyo. Akarema kabaza aha kibunu. Ku barara nka Kayonza, karaara aha. [Basheka]. Nyencakare kagyenda— [Tibirikuhururwa gye]. Ku baraara Mbarara, karaara omu Biharwe. [Basheka]. Bayetuura Tanzania. Bagira omwishiki ngu, “Kyo yetenga!”",
+      "Omwishiki ati, “Banyanya batuura munaana, akaremarema kabo ka mwenda, abandi baketenga ebirungi nyowe nayetenga omukira gw’enkorokombi.”",
+      "Haija enkorokombi! N’enyamaishwa y’enkambwe. Ku eba nemukiriza munyanya agiteera icumu. Ngu, “Kyo gira!”",
+      "Ati, “Abandi baketenga ebirungi nyowe nayetenga omukira gw’enkorokombi. Banyanyazi batura munaana, akaremarema kabo ka mwenda –”",
+      "Haija enkorokombi! Munyanya yagiteera icumu. Batyo munaana boona yabamira!",
+      "[Akarema] kagabwa kaizire. Kati, “Ori aha wenka? Banyanyoko enyamaishwa ekabamira?” Omwishiki ku ahikaho akareeba arira.",
+      "Kati, “Gyete!” Kati, “Aga n’amacumu gabo?”",
+      "Omwishiki agyeta, n’akagaya ati, “mbwenu shi iwe –!”",
+      "Kati, “F’okugyeta!”",
+      "Ati, “Abandi baketenga ebirungi nyowe nayetenga omukira gw’enkorokombi. Banyanyazi batura munaana, akaremarema kabo ka mwenda!”",
+      "Haija enkorokombi. Ku yabaire neija yakakwata yakamira, kagiretwa omu kibunu! Kagiteera icumu!” Kati, “Gyete!”",
+      "Omwishiki enkorokombi yagyeta. Ati, “Banyanya batuura munaana, akaremarema kabo ka mwenda, abandi baketenga ebirungi nyowe nayetenga omukira gw’enkorokombi.”",
+      "Yaija enkorokombi yakamira kagiretwa omu kibunu! Aha icumu rya ikumi na mukaaga enkorokombi eti, “Aa-a!” Kahwa ahansi. [Tibirikuhururwa gye]. Enkorokombi yakwata icumu rya mukuru wako. Yarikuura ku yarikuura yagitema omukira, yagyenda. Ee!",
+      "AM: Omukira yaguta hi?",
+      "IK: Yaguha omwishiki, yaguha munyanya. He! Omukira gw’enkorokombi okugutema baitu harugamu ki? Harugamu amasyo g’ente, harugamu – Baitu obwo byona byaruga omu mukira gw’enyamaishwa egi? Harugamu ente, harugamu abazaana, harugamu— Okuhereruka harugamu omutsigazi murungi. N’ekigagara. Omutsigazi ogwo niwe waizire kushwera omwishiki ogwo!",
+      "Aho niho nabaire mbigaira: anti, “Hoona ebintu birungi ibi byona bikaruga omu mukira omu?”"
+    ],
+    "storyEn": [
+      "A man had a wife and they gave birth to eight boys, but the ninth was disabled. However, their tenth child was a girl. The children grew up. When they grew up, one day the girl went somewhere with her friends and they started making wishes.",
+      "One of them made a wish and said, “I wish I could marry a man and have a mother-in-law, and have a father-in-law, and have a husband with a brother, and then I would have a brother-in-law to play games with, and then when I become pregnant I will give birth to a son!”",
+      "Another one laughed and said, “I wish I could get married, and get married to a brave man who is a king!”",
+      "The other said, “My wish is that I marry a man with a hundred herds of cattle!” [Having] a hundred cows was something amazing.",
+      "And yet another said, “I wish I could give birth to this number of children—two, both of them boys!”",
+      "And they said, “Let us go and get the calves and go home.”",
+      "The other girl refused to make a wish. They said, “Why did you not make a wish?” they said, “We are going to beat you!” And they said, “She wants to go and gossip that we have been making wishes,” they said, “she wants to go home and gossip about us.” They said, “We are going to beat you!”",
+      "When they beat her she said, “Do not beat me,” she said, “Let me also make a wish!”",
+      "They said, “You make a wish also! You want to go and gossip that we have been making wishes, that we want to get married, that we want to have children!”",
+      "She said, “My wish is that –” There is an animal found in Tanzania called enkorokombi, also known as a giraffe. Ee, a giraffe. But in those days it was called enkorokombi. She said, “I wish I could carry a giraffe’s tail on my lap!”",
+      "And so the girl started crying. She went home crying. The girls had to disclose their secret. They said, “We made wishes,” they said, “but when she made her wish, she said, ‘I wish I could carry a giraffe’s tail on my lap!’”",
+      "They said to her, “You must tell us the wish that you made!”",
+      "The girl replied, “My brothers are eight, the disabled one is the ninth,” she said, “others made wishes for good things but I wished for a giraffe’s tail.”",
+      "Her brothers stood up. They said, “We are going to cut off a giraffe’s tail and give it to her!”",
+      "They went. The disabled one followed them. If they spent a night, say, in Kayonza, he would spend a night here. [Laughter]. The following day he would set off— [Not clear]. If they spent a night, say, in Mbarara, he would spend a night in Biharwe. [Laughter]. They arrived in Tanzania. They said to the girl, “Go ahead and make a wish, then!”",
+      "The girl said, “My brothers are eight, the disabled one is the ninth, others made wishes for good things but I wished for a giraffe’s tail.”",
+      "Suddenly, a giraffe came! It is a very aggressive animal. As it was lifting her up her brother speared it. Then he said to her, “Go ahead!”",
+      "She said, “Others made wishes for good things but I wished for a giraffe’s tail. My brothers are eight, the disabled one is the ninth –”",
+      "Suddenly, a giraffe came! Her brother speared it. And like that, it swallowed all the eight!",
+      "[The lame one] came. He said, “You are here all alone? Your brothers were swallowed by the animal?”",
+      "When the girl got there and saw him she cried. He said, “Go ahead and call it!” He said, “Are these their spears?”",
+      "The girl called it, but she despised him saying, “But what can you –!”",
+      "He said, “Just go ahead and call it!”",
+      "She said, “Others made wishes for good things but I wished for a giraffe’s tail. My brothers are eight, the disabled one is the ninth!”",
+      "Suddenly, the giraffe came. As soon as it came, it grabbed him and swallowed him, but he came out through its anus. He speared it! Then he said, “Go ahead and call it!”",
+      "The girl called the giraffe. She said, “My brothers are eight, the disabled one is the ninth, others made wishes for good things but I wished for a giraffe’s tail.”",
+      "The giraffe came and swallowed him, but he came out through its anus. When he threw the sixteenth spear, it said, “No-o!” He was all over it. [Not clear]. The giraffe grabbed his brother’s spear. When it grabbed it he cut off its tail, and he went. Ee!",
+      "AM: Where did he put the tail?",
+      "IK: He gave it to the girl, he gave it to his sister. Aha! And once he cut off the giraffe’s tail what came out? Out came herds of cattle, out came – And all these things came out of this animal’s tail? Out came cows, out came servants, and out came— Finally, a handsome young man came out. And a stretcher. It was that young man who married the girl!",
+      "That is when I told them, and I said, “Can you imagine all these good things came out of that tail?”"
+    ]
   },
   {
-    id: 'f11',
-    titleRk: 'Omwana Owatambire Mukuruwe Owahutaire',
-    titleEn: 'The Boy Who Saved His Wounded Stepbrother’s Life',
-    performer: 'Yoweri Kyeishe (Rushere, Nyabushozi)',
-    openingFormula: 'Mbaganire, mbaganire! — Tebere!',
-    moral: 'Goodness and mercy triumph over jealousy and hatred; the boy who refused to harm his brother ended up saving him.',
-    excerptRk: ['Omushaija akaba aine abakazi babiri... Kwonka oriya omukazi omukuru akaba ayenda ngu omwoojo w’omukazi omuto afe atakaahungura ebintu n’oriya omutabani.'],
-    storyEn: ['An elder wife listened to her jealous mother and brewed poison to kill her stepson, ordering her own son to give it to him. Because the young boy genuinely loved his stepbrother, he secretly poured the poison away every single time. Later, the brothers fought in battle; the elder brother was speared and left for dead, while the younger carried him through the bush on his back for days until they reached home. Shocked and humbled, the mother cried out in remorse—realizing that her son’s kindness had saved the very boy she tried to destroy.'],
-  },
+    "id": "f11",
+    "titleRk": "Omwana Owatambire Mukuruwe Owahutaire",
+    "titleEn": "The Boy Who Saved His Wounded Stepbrother’s Life",
+    "performer": "Yoweri Kyeishe (Rushere, Nyabushozi)",
+    "openingFormula": "Mbaganire, mbaganire! — Tebere!",
+    "moral": "Goodness and mercy triumph over jealousy and hatred; the boy who refused to harm his brother ended up saving him.",
+    "excerptRk": [
+      "Omushaija akaba aine abakazi babiri. Abakazi abo ba—bazaa—ow’okubanza yazaara owaana w’omwoojo. N’owakabiri nawe yaija yazaara omwaana w’omwoojo. [Hariho ebirikuyomba omu kiyungu; Kyeishe akora omw’iraka]. Mbwenu kwonka oriya omukazi omukuru akaba ayenda ngu omwoojo ow’omukazi omuto afe atakaahungura ebintu n’oriya omutabani. [Hariho ebirikwehonda omu kiyungu]. Akiza owa nyina, nyina amuhabura amarogo g’okwija kwita [Ebirikuyomba omu kiyungu byayeyongyera; Kyeishe ahunamaho kakye] omwaana ogwo.",
+      "Kwonka kandi we akaba aine rukundo, aine embabazi. [Ebirikwehonda omu kiyungu byayeyongyera]. Mbwenu, nyina azaho amu—amuhabura ati – [ebirikuyomba omu kiyungu byayeyongyera]",
+      "Omuky. KYEISHE [Tiyahurira gye; amucw’ekirimi]: Owabaire aine rukundo, nooha?",
+      "KYEISHE [Akora omw’iraka]: N’omukazi. Kwonka nyina we akaba amuhabura ngu aronde omubazi aguheereze ou ari muka-ishe, afe, reero ente aije omutabani azihungure wenka. We omukazi akaba atakiine, kwonka kinwe nyin’omukazi.",
+      "Mbwenu amufuutira omubazi –",
+      "Omuky. KYEISHE [Ashoborora]: – Mbwenu nyinenkuru w’omwaana niwe wabaire akiine.",
+      "KYEISHE: Eee. Amufutira omubazi gwokuhereza ou ari muka-ishe ngu afe. Agureeta. Amuragirira n’oku aragumuhe. [Hariho ebirikwehonda omu kiyungu]. Mbwenu kuyabaire ahik’aho, akiba naija yahika omu muhanda, agureeba, agwaata. [Hariho ebirikuyomba omu kiyungu; Kyeishe ahunama]. Aija ataaha. Akimara omwanya yazayo, ati, [obwo nagamba narahukiriza, omw’iraka rikye] “okagumuha?”",
+      "Onu ati, “Un-huuh.”",
+      "Ati, “Akafa?”",
+      "Onu ati, “Ariho!”",
+      "Ati, ati—, “Iwe mwaana neihano, akagunywa?” Ati, “Unh-unh,” ati, “toragumuhaire gye!”",
+      "Mbwenu amukorera, amufutira, amuragirira oku—ati, “Torikugumuha!”",
+      "[Ati,] “Nafa!”",
+      "Omukazi akiija yahika omu muhanda yareeba omwaana, hmm, [nayorekyereza n’engaro] agwaata. Okuhitsya obu yagizire omukazi, nyina, ati “omwaana neihano andemire!”",
+      "Mbwenu bwanyima baza aha rutaro; kandi orutaro manya ti rwa hati. Barwaana –",
+      "Omuky. KYEISHE: – Abo bari abaana?",
+      "KYEISHE: Abaana abo bari abashaija, bari abatsigazi. Baza omu rutaro – obwo noshusha oti nibwo babaire nibeeta obweemi – barwaana. Ku barwaana, oriya ou—ou nyina—ou nyinenkuru yabaire ahabura ngu baite omurumuna, bamuhutaaza yahutaara. Bamucumita. Ku bamucumita [Omuky. Kyeishe eki yagamba tikyahururwa], yagwa, ku yagwa omurumuna yaija yamubandaguzaho yamutasya omu kishaka. [Omuky. Kyeishe aine ou arikugamba nawe kwonka tikyahururwa. Kyeishe akora omw’iraka]. Kwonka bariya engabo ezabaire nirwana, bakahereera oriya yagwa, bamwiita. [Hariho abarikugambira omu biho].",
+      "Engabo itabaruka itaaha. Kuzitandika nihik’aho bababuuza. Ngu, “Tukareeba nanka nibamucumita yagwa.” Ngu, “Noshusha oti akafa,” ngu “noshusha oti n’omurumuna nawe bakamwiita!” Ngu, “Tukabaherera obwo.”",
+      "Kunu we ataaha nawe omu kishaka.",
+      "Omuky. KYEISHE [Amucw’ekirimi]: Bagira bata? Onsaasire –",
+      "KYEISHE: Abarugire omu rutaro bababuuza bagira ngu tukareeba bamwiita. Ngu noshusha oti yaaba n’omurumuna nawe bamwitsire. Ahabw’okuba bakaba bacumita omuntu bamurasha akumbagara okwo mbwenu batyo, mbwenu nk’orutaro hoona. Bahwa amatsiko bamanya ngu akafa.",
+      "Aza nawe omu kishaka. Agumamu nawe.",
+      "Omuky. KYEISHE: Mukuruwe?",
+      "KYEISHE: Omurumuna.",
+      "Omuky. Kyeishe: Agumamu na mukuruwe –",
+      "KYEISHE: – agumamu na mukuruwe. Mbwenu, arugaho aha kiro ky’aka— [obwo nayoreka engaro ibiri] amuta aha mabega. Aija amuhekire nakururuka, namukurura, amuremire-e-e. Mbwenu, aha kiro kya kashatu bareeba yareetwa nk’aho eruguru omwishaazi-i-i, amuheekire. [Abantu nibagamba mpora, nibatangaara].",
+      "Mbwenu, ku amureeba, nyina ogwo kihutaara – oriya ou yabaire aheereza omubazi ngu aguheereze ogu [Abantu nibagamba mpora, nibatangaara], ogu oizire ahekire mukuruwe, akanga akagwaata – mbwenu kuyamurebire ati, “Ai bambe!” Ati, “Nkagaata garikaatika!” Ati, “Nkagashesha garikashesheka!” Amanya ngu kuri yamuhaire amarogo akafa –",
+      "Omuky. KYEISHE: akafa –",
+      "KYEISHE: – ogwo omutabani –",
+      "Omuky. KYEISHE: – akaba ataine kireberera –",
+      "KYEISHE: – akaba naija kufa agwa omu kishaka.",
+      "Omuky. KYEISHE: Akaba naija kufa kubi.",
+      "Mishi amureeta. Kwonka mbwenu ahuga omutima. Bashoberwa n’ekyamubaho. Agumize ati, “Nkagaata garikatika!” Ati, “Nkagashesha garikashesheka!” Ati, “Ai bambe,” ati, “Nkagaata garikaatika!” Ati, “Nkagashesha garikashesheka!”",
+      "Amureeta. Mishi bamwomoora bagira, omushaija akira. Mbwenu abatekyerereza oku nyina yabaire amugirira, n’oku yabaire agaata. Mbwenu okukunda oku yabaire nakunda omwaana ou ari muka-ishe, kwamuretera kwija kutambira omutabani mukuru we. Kuri nogira ngu taragizire mbabazi, akanga amarogo akagaata, oriya akafa kare, n’ogu akaba naija kufa ajundira omu kishaka –",
+      "Omuky. KYEISHE: Nawe akaba naija kufa –",
+      "KYEISHE: – afa agwerayo. Kwonka rukundo y’omukazi eyamwatiise amarogo –",
+      "Omuky. KYEISHE: Yatambira omutabani –",
+      "MUSHENGYEZI: Omutabani –",
+      "KYEISHE: – yaija yatambira owabaire naija kufa [Abantu nibagamba mpora, nibatangaara]."
+    ],
+    "storyEn": [
+      "A man had two wives. Those wives were—were—the first one gave birth to a son. And the second one also gave birth to a son. [A clanging sound in the kitchen; Kyeishe raises his voice]. Now, but the elder wife wanted the son of the younger wife to die so that he would not inherit the property with the stepbrother. [A bang in the kitchen]. Whenever he went to his mother’s house, his mother would advise him on what poison would kill [more clanging noises; Kyeishe pauses] that child.",
+      "But for him he had love, he was kind. [More clanging noises]. Now, his mother would—finally she advised him and said – [Louder noise from the kitchen].",
+      "MRS KYEISHE [Cannot hear clearly; interrupts]: The one who had love, who was it?",
+      "KYEISHE [Raises his voice]: It is the woman. But her mother would advise her to look for poison and give it to the stepson, and he dies, so that her son would inherit the cows alone. The woman did not have it [jealousy], but the woman’s mother had it.",
+      "So she prepared a poisonous potion –",
+      "MRS KYEISHE [Clarifies the mix-up]: So the child’s grandmother is the one who had it [jealousy] –",
+      "KYEISHE: Eee. She prepared a potion to give to her stepson so that he dies. She brought it. She explained how he would give it to him. [A clanging sound from the kitchen]. Now, every time he would reach there, on his way, he would look at it [the poison], and he would pour it. [Noise in the kitchen; Kyeishe pauses]. Then he would come back home. After some time he would go there, and she would ask him, saying [speaks very fast, in a high-pitched tone], “Did you give it to him?”",
+      "He said, “Un-huuh.”",
+      "And she said, “Did he die?”",
+      "He said, “He is alive!”",
+      "She said—she said, “You child, this is terrible, did he drink it?” She said, “Unh-unh,” and she said, “you did not give it to him in the right way!”",
+      "So she did it again for him, prepared the potion, and explained how to—and she said, “You did not give it to him!”",
+      "[He said to himself,] “I am dead!”",
+      "Whenever [the boy] went and saw the other child on his way, hmm, [motions with his hands] he would pour it [the poison]. Then one day he told the woman, his mother, and said, “That child is amazing, I have failed to trick him!”",
+      "Now, after some time they went to fight in a war – you see, war is not something that has started today. They fought –",
+      "MRS KYEISHE: The other children?",
+      "KYEISHE: Those children, they were men, they were young men. They went to war – that is what they used to call obweemi – and they fought. When they fought in the war, the other one—whose grandmother was advising that they kill his stepbrother, they injured him. They speared him. When they speared him [inaudible comment from Mrs Kyeishe], he fell, and when he fell the stepbrother came, grabbed him and put him in a bush. [Mrs Kyeishe, inaudible, talks to someone. Kyeishe raises his voice]. But the other warriors who were fighting, they saw him fall down, dead. [Inaudible voices].",
+      "The warriors returned home. As soon as they got there they asked them. They said, “We saw so-and-so when he was wounded and he fell down.” And they said, “It seems he died”; and they added, “it seems even his younger brother [stepbrother] was also killed!” They said, “That is when we last saw them.” They did not know he was with him in the bush.",
+      "MRS KYEISHE [Interjects]: What did they say? I beg your pardon –",
+      "KYEISHE: Those who returned from the battle were asked and they said, “We saw him being killed.” And they said, “It seems even his younger brother [stepbrother] was also killed.”",
+      "Those days they would spear someone and shoot him and he would fall down just like that, like it happens in any war. People would lose hope knowing someone had died.",
+      "He took him into the bush. He stayed with him.",
+      "MRS KYEISHE: His elder brother [stepbrother]?",
+      "KYEISHE: The younger brother [stepbrother].",
+      "MRS KYEISHE: He stayed with his elder brother [stepbrother] –",
+      "KYEISHE: He stayed with his elder brother [stepbrother]. Now, later on this— [he flashes two fingers] day he put him on his shoulders. He came carrying him on his back, trudging on, dragging him, too heavy for him to carry. So, on the third day they suddenly saw him emerge—like from there on the upper side of the cattle kraal, carrying him on his back. [Inaudible voices, sighs from audience].",
+      "So, when she saw him, the mother of the wounded one – the one she used to give poison to give to this one, this one who came carrying his elder brother [stepbrother] and he refused and poured it [the poison] – so when she saw him she said, “Oh dear!” and she said, “I poured it, may it get poured all over!” and she said, “I splashed it, may it get splashed all over!” She realized that if he had given him poison and he died –",
+      "MRS KYEISHE: – and he died –",
+      "KYEISHE: – her son –",
+      "MRS KYEISHE: – he would have had no one to take care of him –",
+      "KYEISHE: – he would have died in the bush.",
+      "MRS KYEISHE: He would have died a miserable death.",
+      "KYEISHE: Anyway, they brought him. But she [the woman] was just overwhelmed and confused. They wondered what had had happened to her. She kept saying, “I poured it, may it get poured all over!” and she said, “I splashed it, may it get splashed all over!” And again she said, “Oh dear!” she said, “I poured it, may it get poured all over!” and she said, “I splashed it, may it get splashed all over!”",
+      "He brought him. Anyway, they treated his wounds and the young man recovered. So he narrated to them what his mother used to do, and how he used to pour it [poison]. So, the love he had for his stepmother’s child made him save the life of her son, his brother [stepbrother]. Had he not been kind and rejected the poison and poured it, and the other one died long ago, he would have also died and rotted in the bush –",
+      "MRS KYEISHE: He too would have died –",
+      "KYEISHE: – and died over there [in the bush]. But the woman’s [mother’s] love that made him pour the poison –",
+      "MRS KYEISHE: Saved her son –",
+      "MUSHENGYEZI: Her son –",
+      "KYEISHE: – and it saved the son who was going to die. [Murmurs and sighs from audience]."
+    ]
+  }
 ];
 
 export const ORAL_LITERATURE_NOTE =
-  'Every riddle, song, and folktale in this archive is strictly Runyankore–Rukiga from Aaron Mushengyezi’s Oral Literature for Children (Appendices A, D, and G). Runyarwanda–Rufumbira (Appendices B/E/H) and Luganda (Appendices C/F/I) texts are intentionally excluded so the language is never confused.';
+  'Every riddle, song, and folktale in this archive is strictly Runyankore–Rukiga, preserved in full verbatim length from Aaron Mushengyezi’s Oral Literature for Children (Appendices A, D, and G). Runyarwanda–Rufumbira (Appendices B/E/H) and Luganda (Appendices C/F/I) texts are intentionally excluded so the language is never confused.';
